@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "stages": [
+    {
+      "stage": "dec",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "stage": "pat",
+      "ok": true,
+      "errors": [],
+      "n_pat": 6
+    }
+  ],
+  "project": "D:\\Codex\\KEIL\\_codex_build\\adc_all50_gen_20261103\\craft_validation",
+  "PLN_compiled": false,
+  "hardware_verified": false
+}

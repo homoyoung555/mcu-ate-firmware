@@ -1,0 +1,27 @@
+[
+  {
+    "path": "D:\\Codex\\KEIL\\PCD102\\03_芯片资料\\PY32F430系列参考手册_V0.1.pdf",
+    "sha256": "6e1245f2927317926882e24fbfc5d755fad72c676be63cd7f7adeeb690aa0d9f",
+    "locations": "p287,289-290,306-307,309-310,320"
+  },
+  {
+    "path": "D:\\Codex\\KEIL\\PCD102\\03_芯片资料\\PY32F430系列数据手册_V0.1.docx",
+    "sha256": "612973176582f5291f21ae8aebeed65b54f36b68fd8eef9ff946edf1dfb0b694",
+    "locations": "table5-32 and5-37 DAC and VREFBUF timing/load"
+  },
+  {
+    "path": "D:\\Codex\\KEIL\\PCD102\\03_芯片资料\\PCD102 CP 测试SPEC.xlsx",
+    "sha256": "a667accbd03f6f4a624990d36e0caf60ddda704753b5697dc70f7d2da82fe2f0",
+    "locations": "CP3 B50 / CP3 pattern B12"
+  },
+  {
+    "path": "D:\\Codex\\KEIL\\PCD102\\03_芯片资料\\pcd102_iomux_v1.7.4.xlsx",
+    "sha256": "870d12cc5a4bc141a8d04c8378136f2b210d39333464e087c7ca000b9f5e1fb5",
+    "locations": "IOMUX K35/AC35 K36/AC36; PAD names only"
+  },
+  {
+    "path": "D:\\Codex\\KEIL\\PT104_PY32F420\\02_验证工程\\ATE_420_Verify_V01_00\\Legacy\\CASE\\dac_test.c",
+    "sha256": "5e767de1c573634c5792092f683b193129e365622aee66cc3704f7d5a57b4a73",
+    "locations": "five-field protocol and same-configuration DHR update; not copied PA7/PA13/PA14/APB1MHz"
+  }
+]

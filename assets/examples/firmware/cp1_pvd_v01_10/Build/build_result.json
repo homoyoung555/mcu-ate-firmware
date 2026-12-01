@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "target": "PCD102_ATE_430_CP_PD10_PC1",
+  "compiler": "ARM Compiler6.7 installed toolchain",
+  "source_files": 17,
+  "warnings": 0,
+  "method": "direct ARM tools from saved Keil target",
+  "firmware_downloaded": false
+}

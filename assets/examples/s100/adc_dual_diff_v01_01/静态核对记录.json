@@ -1,0 +1,21 @@
+{
+  "status": "STATIC_REVIEW_PASS",
+  "source_prg_sha256": "035aa40f72c0236b93825076dd58287143aecb3f59e755e2177ca951abc5ef22",
+  "source_prj_sha256": "85c89d1e9c985117116a93d649897bdb11462f7048f5505cd35d76af851615be",
+  "encoding": "utf-8-sig",
+  "original_files_unchanged": true,
+  "new_plans": [
+    "ADC_DUAL_VCC_Test",
+    "ADC_DIFF_VCC_Test"
+  ],
+  "pattern_names_and_capture_labels_checked": true,
+  "multi_site_bit_layout_checks": true,
+  "compiler_run": false,
+  "hardware_verified": false,
+  "missing_referenced_timing": true,
+  "version": "V01_01",
+  "DAQ_window_calls_per_plan": 1,
+  "dual_user_reported_pass": true,
+  "differential_verified": false,
+  "INIT_SWS_fix_included": true
+}

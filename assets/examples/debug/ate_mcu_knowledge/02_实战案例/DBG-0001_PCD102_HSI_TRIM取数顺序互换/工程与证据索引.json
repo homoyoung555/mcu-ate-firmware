@@ -1,0 +1,67 @@
+{
+  "case_id": "DBG-0001",
+  "created": "2026-11-04",
+  "scope": "Current four HSI Trim result slots: observed BADC from CPU-ordered ABCD; raw capture internal cause not established",
+  "formal_trim_HEX": {
+    "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\HSI_TRIM\\PCD102_HSI_TRIM_V01_00_20261102\\PCD102_HSI_TRIM_V01_00.hex",
+    "sha256": "c2dbdf577391bef1787f4b439373d17bf3052310821e6a1f1d2b6982b1afbd38",
+    "modified_for_knowledge_base": false
+  },
+  "debug_reference_delivery": {
+    "result": "PASS",
+    "HEX": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\HSI_TRIM\\PCD102_HSI_TRIM_ABCD_DEBUG_V01_02_20261104\\PCD102_HSI_TRIM_ABCD_1K.hex",
+    "HEX_sha256": "1d6cf60f93a4faa96a49a45c92bc817410aa9c8a25b7288d1071c7b3bd852f11",
+    "ZIP": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\HSI_TRIM\\PCD102_HSI_TRIM_ABCD_DEBUG_V01_02_20261104.zip",
+    "ZIP_sha256": "89674a75bfbff65229d47d75faf2203b7aae25203c8bcf7e24256b9173f1dfb1",
+    "files": 57,
+    "hardware_status": "NOT_TESTED"
+  },
+  "actual_field_debug_HEX_identity": "Screenshot PAT label PCD102_HSI_TRIM_ABCD_DEBUG; exact embedded HEX not independently identified",
+  "field_result": {
+    "expected": [
+      "000A",
+      "000B",
+      "000C",
+      "000D"
+    ],
+    "observed": [
+      "000B",
+      "000A",
+      "000D",
+      "000C"
+    ],
+    "correction": "Swap current output slots 0/1 and 2/3 exactly once"
+  },
+  "field_frequency_retest": "PENDING",
+  "ATE_source_project_path": "Not provided; correction snippet supplied, actual ATE project not modified here",
+  "original_analysis_record": "D:\\Codex\\KEIL\\PCD102\\99_过程记录\\HSI_TRIM_24_48偏差分析_20261104.json",
+  "analysis_snapshot": "02_实战案例\\DBG-0001_PCD102_HSI_TRIM取数顺序互换\\证据\\诊断记录快照.json",
+  "snapshot_note": "Preserved original diagnostic history, including earlier assumptions. Current conclusion and remaining work are stated in case narrative and confirmed_mapping.",
+  "correction_source": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\HSI_TRIM\\FBIST_CAPTURE_ORDER_FIX_20261104\\ATE_取数修正.txt",
+  "evidence": [
+    {
+      "file": "02_实战案例\\DBG-0001_PCD102_HSI_TRIM取数顺序互换\\证据\\01_Trim后MCO偏差.png",
+      "original": "C:\\Users\\39628\\AppData\\Local\\Temp\\codex-clipboard-fa956582-99c9-4fb2-847b-2694a03a9b01.png",
+      "sha256": "757c8d066e3ffb3de6b4278fa5d3411c4aa7a0bd7eed6f7d0b47f3d0aea27687",
+      "meaning": "24M偏低、48M偏高的现场频率日志"
+    },
+    {
+      "file": "02_实战案例\\DBG-0001_PCD102_HSI_TRIM取数顺序互换\\证据\\02_原ATE取数代码.png",
+      "original": "C:\\Users\\39628\\AppData\\Local\\Temp\\codex-clipboard-40da4df6-9cc9-4b26-8347-f7442845a68b.png",
+      "sha256": "bea9f89d712fc92eec1916c9b1d9b884402dcdc991107cc28ba93ec8f6bc6190",
+      "meaning": "历史取数代码截图；后续实际48M索引未另行取得源码，不据此推定当前索引"
+    },
+    {
+      "file": "02_实战案例\\DBG-0001_PCD102_HSI_TRIM取数顺序互换\\证据\\03_OTP写入值.png",
+      "original": "C:\\Users\\39628\\AppData\\Local\\Temp\\codex-clipboard-d7f5235c-c021-4c5f-ba03-eedeeeb6fa5c.png",
+      "sha256": "270d26a4f6e090e92787e69c0d733b9606be5cd015a87a4acabcc802f909c7f0",
+      "meaning": "用户提供的OTP地址和值截图；写入意图正确不能独立证明来源档位正确"
+    },
+    {
+      "file": "02_实战案例\\DBG-0001_PCD102_HSI_TRIM取数顺序互换\\证据\\04_ABCD实测BADC.png",
+      "original": "C:\\Users\\39628\\AppData\\Local\\Temp\\codex-clipboard-81cb4125-dff5-497e-b0d2-42d19e4a7062.png",
+      "sha256": "c7091b9cc0a30da5114b1253db3557a269a58709f22af8a1ab91bb52e815666c",
+      "meaning": "决定性证据：四档依次打印000B、000A、000D、000C"
+    }
+  ]
+}

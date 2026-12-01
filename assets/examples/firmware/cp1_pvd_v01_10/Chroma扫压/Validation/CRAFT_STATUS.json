@@ -1,0 +1,11 @@
+{
+  "status": "NOT_RUN_COMPILER_UNAVAILABLE",
+  "PLN_compiled": false,
+  "PAT_compiled": false,
+  "searched": [
+    "PATH",
+    "C:/CRAFT/bin",
+    "MCU_Workbench_WORKSPACE/toolchains/chroma/bin"
+  ],
+  "ATE_measured": false
+}

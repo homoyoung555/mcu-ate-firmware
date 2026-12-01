@@ -1,0 +1,114 @@
+{
+  "version": "V01_01_ALL50",
+  "date": "2026-11-03",
+  "scope": "27 external+23 internal single-ended channels",
+  "resolution_bits": 14,
+  "word_K": 16,
+  "physical_HCLK_PCLK_MHz": 16,
+  "ADC_clocks_MHz": {
+    "external_debug": 8,
+    "internal": 16
+  },
+  "sample_cycles": {
+    "external": 2.5,
+    "internal": 247.5
+  },
+  "CKMODE": {
+    "PCLK": 3,
+    "PCLK_div2": 1
+  },
+  "patterns": [
+    {
+      "name": "PCD102_SWD_ADC1_ALL",
+      "file": "PCD102_SWD_ADC1_ALL.pat",
+      "ADC": 1,
+      "role": "config_all",
+      "capture_K": 0,
+      "expanded_vectors": 7798,
+      "timeset": "TS2",
+      "period_ns": 2000,
+      "nominal_ms": 15.596,
+      "sha256": "effcbb2154d01f70a72afdc2fc4e0472870245f7d34024542bc718d44f702b22"
+    },
+    {
+      "name": "PCD102_ADC1_ALL_capture",
+      "file": "PCD102_ADC1_ALL_capture.pat",
+      "ADC": 1,
+      "role": "capture_all",
+      "capture_K": 240,
+      "expanded_vectors": 13106,
+      "timeset": "TS2",
+      "period_ns": 2000,
+      "nominal_ms": 26.212,
+      "sha256": "0806c0f8e3c7ffe09ee3ce62340d74972ea8a4ffb1183f6c8b46f717383aa504"
+    },
+    {
+      "name": "PCD102_SWD_ADC2_ALL",
+      "file": "PCD102_SWD_ADC2_ALL.pat",
+      "ADC": 2,
+      "role": "config_all",
+      "capture_K": 0,
+      "expanded_vectors": 11848,
+      "timeset": "TS2",
+      "period_ns": 2000,
+      "nominal_ms": 23.696,
+      "sha256": "fca7c58f8b7799d4c8ad0f7a0000495beddb758527313671f6bb9429bb834e94"
+    },
+    {
+      "name": "PCD102_ADC2_ALL_capture",
+      "file": "PCD102_ADC2_ALL_capture.pat",
+      "ADC": 2,
+      "role": "capture_all",
+      "capture_K": 240,
+      "expanded_vectors": 13106,
+      "timeset": "TS2",
+      "period_ns": 2000,
+      "nominal_ms": 26.212,
+      "sha256": "0236683240fa4f5cc329f97ec47afa775da06061b7effd55a9df834b3a873b45"
+    },
+    {
+      "name": "PCD102_SWD_ADC3_ALL",
+      "file": "PCD102_SWD_ADC3_ALL.pat",
+      "ADC": 3,
+      "role": "config_all",
+      "capture_K": 0,
+      "expanded_vectors": 7798,
+      "timeset": "TS2",
+      "period_ns": 2000,
+      "nominal_ms": 15.596,
+      "sha256": "bad56926df33577bf90c841cf645b025029fdf51e8cfc92f1e054e5dcdff27b5"
+    },
+    {
+      "name": "PCD102_ADC3_ALL_capture",
+      "file": "PCD102_ADC3_ALL_capture.pat",
+      "ADC": 3,
+      "role": "capture_all",
+      "capture_K": 320,
+      "expanded_vectors": 16871,
+      "timeset": "TS2",
+      "period_ns": 2000,
+      "nominal_ms": 33.742,
+      "sha256": "66a7a867576a3998ba79657297c2ec994fdf8f9751fdbe32c8c8e5bb12251b04"
+    }
+  ],
+  "all50_real_conversions": true,
+  "padding": false,
+  "hardware_verified": false,
+  "PGA_inputs": [
+    "PB0",
+    "PB5",
+    "PC1",
+    "PC11"
+  ],
+  "PGA3_ADC3_V": 2.5,
+  "PGA4_ADC3_V": 0.1,
+  "SRAM_helper_ranges": [
+    "0x20000100..0x20000123",
+    "0x20000140..0x20000163"
+  ],
+  "limitations": [
+    "External8MHz debug, not SPEC64MHz speed acceptance",
+    "Read parity X under fixed16K contract",
+    "One sample per channel; no10-sample trimmed mean/dual/differential"
+  ]
+}

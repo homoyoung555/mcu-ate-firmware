@@ -1,0 +1,76 @@
+{
+  "result": "PASS",
+  "AXF_sha256": "29ad949e2369ab7d9c230a6972d5fcf5f02facebd0e6a6417ca10827c9d459d4",
+  "successful_dividers": [
+    {
+      "divider": 1,
+      "ARR": 1023,
+      "sleep_irq_restore_HH": true
+    },
+    {
+      "divider": 2,
+      "ARR": 1023,
+      "sleep_irq_restore_HH": true
+    },
+    {
+      "divider": 4,
+      "ARR": 1023,
+      "sleep_irq_restore_HH": true
+    },
+    {
+      "divider": 8,
+      "ARR": 1023,
+      "sleep_irq_restore_HH": true
+    },
+    {
+      "divider": 16,
+      "ARR": 1023,
+      "sleep_irq_restore_HH": true
+    },
+    {
+      "divider": 32,
+      "ARR": 1023,
+      "sleep_irq_restore_HH": true
+    },
+    {
+      "divider": 64,
+      "ARR": 1023,
+      "sleep_irq_restore_HH": true
+    },
+    {
+      "divider": 128,
+      "ARR": 1023,
+      "sleep_irq_restore_HH": true
+    }
+  ],
+  "faults_rejected": [
+    "arr_readback",
+    "early_event",
+    "arrok_only",
+    "wrong_wake",
+    "wrong_irq_event",
+    "no_irq",
+    "no_count_holds_for_ATE_timeout",
+    "parameter_5_1",
+    "parameter_5_3",
+    "parameter_7_2",
+    "parameter_8_2",
+    "parameter_9_2",
+    "parameter_10_0",
+    "parameter_10_3",
+    "parameter_11_2",
+    "entry_budget_D1_ARR0",
+    "entry_budget_D1_ARR1",
+    "entry_budget_D1_ARR62",
+    "missing_last_byte_waits_no_start_no_HH",
+    "no_lsi",
+    "no_arrok",
+    "stale_flag"
+  ],
+  "actual_vector_and_ISR": true,
+  "RTC_BKP_independent": true,
+  "HAL_legacy_EXTI24_not_used": true,
+  "fault_timeout_stack_counters_shortened_to": 8,
+  "transport": "byte input fixture; full production dispatcher, MMIO, ISR and result code executed",
+  "limits": "Synthetic register/IRQ and WFI completion injection; not silicon current, clock-domain or physical Stop dwell proof. New V01_10 awaits ATE; V01_07 LPTIM has separate user PASS feedback."
+}

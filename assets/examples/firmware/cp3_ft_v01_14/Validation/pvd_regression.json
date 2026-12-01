@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "AXF_sha256": "a30175a5b6d0cac1c4bf795fd98a1e760a5b845809123f5154c650eb8fc858f4",
+  "reports": [
+    "Levels 01..07, initial PVDO 0/1, readback, unrelated-bit preservation, filter disabled, no PVDL write PASS",
+    "Actual ARM loop maps changing PVDO to PE3/PE5 LL/HH; initial output follows PVDO, no COMPLETE/PASS diagnostic PASS",
+    "Invalid level, preexisting irreversible PVDL, blocked CR2 write, HSI fault, stopped settle timer: fail before SWD GPIO takeover PASS"
+  ],
+  "scope": "Executed actual linked ARM code; transport, PVDO and peripheral timing are synthetic. No silicon/analog threshold or propagation time evidence.",
+  "PVD_settle_us": 100,
+  "ATE_first_observation_us": 1000,
+  "timing_status": "CANDIDATE_NOT_HARDWARE_VERIFIED"
+}

@@ -1,0 +1,10 @@
+﻿PCD009 S100 FT V01_01 更新（2026-11-04）
+
+本次用户反馈双ADC已好，问题是ATE程序采集区间写法，按CAP_00到CAP_13_END一次连续设置即可。
+双ADC：LOGIC_SET_AC_DATALOG(PT104_FT_DUAL_CAP:CAP_00,PT104_FT_DUAL_CAP:CAP_13_END,LOG_ENABLE_ALL,AC_IGNORE_FAIL);
+仍按PTN_TRIG过滤，读448bit，拆28个16bit结果，ADC2反序还原CH号不变。
+差分同类代码也改为CAP_00到CAP_01_END一次设置，读32bit；该项没有获得新的机台通过反馈。
+连续窗口内含中间协议/状态比较拍，AC_IGNORE_FAIL沿现场DAQ做法；撤回旧版“只忽略数据拍、窗口内其他比较均保留独立判定”的描述。
+本版同时带入此前INIT SWS bit[5:4]修正及V01_01 Excel，避免重新使用错误的旧INIT。
+保留原始PRG/PRJ和V01_00快照，交付以本目录副本为准。未编译、未上机操作。
+用户反馈仅登记本轮实际双ADC测试，不扩大到差分ADC、其他封装/site/温压矩阵。

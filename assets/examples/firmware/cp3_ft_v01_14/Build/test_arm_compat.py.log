@@ -1,0 +1,4 @@
+09: all four legacy choices, continuous one-byte changes, FT PD10/PA13 triggers, PA8 /128, no final HH, no PLL config write PASS
+09: invalid selector, PA8 trigger collision and incomplete frame cannot publish output-ready/PASS PASS
+12: HCLK/PCLK1/PCLK2, true maximum divisions, /1 aliases, H5ms/L then next four fields, no early restore or HH PASS
+12: invalid width/source, incomplete frame, PA8 collision and short restore rejected; conflicting legacy PLL 0A remains unsupported PASS

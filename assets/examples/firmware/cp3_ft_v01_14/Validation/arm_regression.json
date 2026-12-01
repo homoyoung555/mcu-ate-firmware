@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "AXF_sha256": "a30175a5b6d0cac1c4bf795fd98a1e760a5b845809123f5154c650eb8fc858f4",
+  "reports": [
+    "Real FT reader: 6 separate32bit port words, invalid marker/address and no fixed fallback PASS",
+    "Real common flow: F0 HH, invalid FT/no fixed fallback, SWD/nonexistent PF trigger rejection, unimplemented command no-HH PASS",
+    "Real single FT table: legacy01/02/DE frame aliases, selected-mask roundtrip and full 88 GPIO mask PASS",
+    "Real EXTI dispatch/ISRs: independent lines, duplicate/missing IRQ rejection, groups/trigger/SWD conflicts, PA13 FT trigger PASS",
+    "Real LPTIM dispatch/ISR: LSI /2 ARR30, sync then armed ARRM, stale/no-IRQ/no-count/no-ready faults PASS",
+    "Real Clock Check: HSI four points, LSI/HSE/LSE, PLL HSI4/16 and HSE12, MCO AF/divider/switch, invalid/timeout faults PASS",
+    "Real RCC buses: true HCLK /512 held until ATE handshake; HCLK/PCLK1/PCLK2 H5ms/L restore then next frame; short pulse rejected PASS"
+  ],
+  "scope": "Linked ARM functions with synthetic transport and modeled MMIO/interrupt dispatch. Not cycle-accurate interrupt timing or silicon proof.",
+  "RCC_low_clock_continuation": "User-confirmed H5ms/L on the FT trigger restores communication after measurement; no extra command bytes."
+}

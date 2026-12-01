@@ -1,0 +1,20 @@
+PCD102 CP3/FT 集合固件V01_14：新增DAC17共享输出
+下载：PCD102_CP3_FT_V01_14_DAC_RM.hex
+HEX SHA256：903605bee4bd3f4356c73669426aa7e5ca793134c59b2067eb3bb8cb22e8c44c
+
+本版按用户决定采用参考手册：EXTCH00共享输出，EXTSRC0/1选CH1/2，EXTEN10/01关/开Buffer。
+保留五参数，不额外发送OUT或EXTCH；首次01 17 CH BUFFER VREF HIGH LOW，连续下一组只有五字段。
+示例：01 17 01 00 00 04 00 = CH1 / Buffer关 / VCC / 0x400，3.3V时理论约0.82520V。
+01后500us，其余中间字节200us；末字节后首次/改模式先等2ms，同配置改码先等1ms。
+由ATE测真实电压，不比较HH；首次同时测PC0/PC1确认实际跟随的PAD，尚无该连接的机台记录。
+
+内部2.5V例：01 17 01 01 03 08 00 = CH1 / Buffer开 / 2.5V / 0x800。
+按手册PA0用于VREFBUF，内部参考模式不能沿用PA0触发；推荐FT和机台均改PD10。
+FT配置示例/FT_CP3_PIN_DEC_V04_PD10.bin可直接从1FFF1900写48字节。
+PC0/PC1必须FT可用，使用内参时PA0也必须可用。SWD PE3/PE5保留。
+
+完整参数、38条SPEC发送表、测量顺序、等待、参考条件及诊断：DAC_ATE流程.txt。
+机器表：DAC_发送矩阵.json。总集合：README_ATE.txt第18节。
+使用当前已加载Trim，不自动校准，不写持久区域。DAC自动Trim仍pending。
+继承V13 COMP外部、V12 PLL READY、V11 IWDG/ADC64；POWER和原测试接口不变。
+编译0错0警告，14套软件回归通过；本HEX待ATE验证。

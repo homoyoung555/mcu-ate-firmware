@@ -1,0 +1,144 @@
+{
+  "platform": "S100",
+  "pins": [
+    "PA14",
+    "PA13",
+    "NRST"
+  ],
+  "timing": "TS_500K, 2us",
+  "capture": "PA13 H + PTN_TRIG, chronological LSB first",
+  "static_vector_identity": "PASS",
+  "compiler_run": false,
+  "hardware_verified": false,
+  "patterns": [
+    {
+      "name": "PT104_FT_ADC_INIT",
+      "file": "PT104_FT_ADC_INIT.sd",
+      "vectors": 8311,
+      "nominal_ms": 16.622,
+      "PTN_TRIG_count": 0,
+      "capture_regions": [],
+      "sha256": "bc03fba295123432b645fcc757f3a842797a16cdb7119b395377795d7341b99e"
+    },
+    {
+      "name": "PT104_FT_DIFF_CAP",
+      "file": "PT104_FT_DIFF_CAP.sd",
+      "vectors": 2033,
+      "nominal_ms": 4.066,
+      "PTN_TRIG_count": 32,
+      "capture_regions": [
+        {
+          "start": "CAP_00",
+          "end": "CAP_00_END",
+          "bits": 16
+        },
+        {
+          "start": "CAP_01",
+          "end": "CAP_01_END",
+          "bits": 16
+        }
+      ],
+      "sha256": "5c1b08be80534dce729063305facf4747be0c7665000fcbee580937ceb94e633"
+    },
+    {
+      "name": "PT104_FT_DIFF_CFG",
+      "file": "PT104_FT_DIFF_CFG.sd",
+      "vectors": 1606,
+      "nominal_ms": 3.212,
+      "PTN_TRIG_count": 0,
+      "capture_regions": [],
+      "sha256": "5f00e420f411b2a7124ba497490a2c81b8d543b5ae3a050d6eed80ed7ec4dc7a"
+    },
+    {
+      "name": "PT104_FT_DUAL_CAP",
+      "file": "PT104_FT_DUAL_CAP.sd",
+      "vectors": 26261,
+      "nominal_ms": 52.522,
+      "PTN_TRIG_count": 448,
+      "capture_regions": [
+        {
+          "start": "CAP_00",
+          "end": "CAP_00_END",
+          "bits": 32
+        },
+        {
+          "start": "CAP_01",
+          "end": "CAP_01_END",
+          "bits": 32
+        },
+        {
+          "start": "CAP_02",
+          "end": "CAP_02_END",
+          "bits": 32
+        },
+        {
+          "start": "CAP_03",
+          "end": "CAP_03_END",
+          "bits": 32
+        },
+        {
+          "start": "CAP_04",
+          "end": "CAP_04_END",
+          "bits": 32
+        },
+        {
+          "start": "CAP_05",
+          "end": "CAP_05_END",
+          "bits": 32
+        },
+        {
+          "start": "CAP_06",
+          "end": "CAP_06_END",
+          "bits": 32
+        },
+        {
+          "start": "CAP_07",
+          "end": "CAP_07_END",
+          "bits": 32
+        },
+        {
+          "start": "CAP_08",
+          "end": "CAP_08_END",
+          "bits": 32
+        },
+        {
+          "start": "CAP_09",
+          "end": "CAP_09_END",
+          "bits": 32
+        },
+        {
+          "start": "CAP_10",
+          "end": "CAP_10_END",
+          "bits": 32
+        },
+        {
+          "start": "CAP_11",
+          "end": "CAP_11_END",
+          "bits": 32
+        },
+        {
+          "start": "CAP_12",
+          "end": "CAP_12_END",
+          "bits": 32
+        },
+        {
+          "start": "CAP_13",
+          "end": "CAP_13_END",
+          "bits": 32
+        }
+      ],
+      "sha256": "3c6ad83528cbad6ada5b5d821724b0a0144a67ffa35544f4a358bc5aea4b33cd"
+    },
+    {
+      "name": "PT104_FT_DUAL_CFG",
+      "file": "PT104_FT_DUAL_CFG.sd",
+      "vectors": 1606,
+      "nominal_ms": 3.212,
+      "PTN_TRIG_count": 0,
+      "capture_regions": [],
+      "sha256": "ab6a98ee18572dd307016395a6c455e20cae4193c51ca15266ba05e4d6d441bd"
+    }
+  ],
+  "version": "V01_01",
+  "INIT_SWS_fix_included": true
+}

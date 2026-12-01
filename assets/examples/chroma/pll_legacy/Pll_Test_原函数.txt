@@ -1,0 +1,119 @@
+Pll_Test()
+{
+  TEST_NUM=19400;
+  TEST_NO(TEST_NUM);DATALOG_MSG="PLL_Test";
+
+  POWER_ON(VCC_TYP);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PT104_PLL_8_X6";
+  JUDGE_PAT(PT104_PLL_8_X6,__PT104_PLL_8_X6);
+
+  ////////////////////pll_hsi8_pllx6////////////////////
+  SET_TFTM_MODE(PA8, SCHMITT_ON);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="pll_hsi8_pllx6";
+  JUDGE_FREQ(PA8, , , ,0.373MHz, 0.377MHz, @1MHZ, , 50mS, );
+  SET_TFTM_MODE(PA8, SCHMITT_OFF);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PT104_PLL_8_X9";
+  JUDGE_PAT(PT104_PLL_8_X9,__PT104_PLL_8_X9);
+
+  ////////////////////pll_hsi8_pllx9////////////////////
+  SET_TFTM_MODE(PA8, SCHMITT_ON);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="pll_hsi8_pllx9";
+  JUDGE_FREQ(PA8, , , ,0.56MHz, 0.565MHz, @1MHZ, , 50mS, );
+  SET_TFTM_MODE(PA8, SCHMITT_OFF);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PT104_PLL_16_X3";
+  JUDGE_PAT(PT104_PLL_16_X3,__PT104_PLL_16_X3);
+
+  ////////////////////pll_hsi16_pllx3////////////////////
+  SET_TFTM_MODE(PA8, SCHMITT_ON);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="pll_hsi16_pllx3";
+  JUDGE_FREQ(PA8, , , ,0.373MHz, 0.377MHz, @1MHZ, , 50mS, );
+  SET_TFTM_MODE(PA8, SCHMITT_OFF);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PT104_PLL_24_X2";
+  JUDGE_PAT(PT104_PLL_24_X2,__PT104_PLL_24_X2);
+
+  ////////////////////pll_hsi24_pllx2////////////////////
+  SET_TFTM_MODE(PA8, SCHMITT_ON);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="pll_hsi24_pllx2";
+  JUDGE_FREQ(PA8, , , ,0.373MHz, 0.377MHz, @1MHZ, , 50mS, );
+  SET_TFTM_MODE(PA8, SCHMITT_OFF);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PT104_PLL_24_X3";
+  JUDGE_PAT(PT104_PLL_24_X3,__PT104_PLL_24_X3);
+
+  ////////////////////pll_hsi24_pllx3////////////////////
+  SET_TFTM_MODE(PA8, SCHMITT_ON);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="pll_hsi24_pllx3";
+  JUDGE_FREQ(PA8, , , ,0.56MHz, 0.565MHz, @1MHZ, , 50mS, );
+  SET_TFTM_MODE(PA8, SCHMITT_OFF);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PT104_PLL_16_X8";
+  JUDGE_PAT(PT104_PLL_16_X8,__PT104_PLL_16_X8);
+
+  ////////////////////pll_hsi16_pllx8////////////////////
+  SET_TFTM_MODE(PA8, SCHMITT_ON);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="pll_hsi16_pllx8";
+  JUDGE_FREQ(PA8, , , ,0.995MHz, 1.005MHz, @1MHZ, , 50mS, );
+  SET_TFTM_MODE(PA8, SCHMITT_OFF);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PT104_PLL_24_X6";
+  JUDGE_PAT(PT104_PLL_24_X6,__PT104_PLL_24_X6);
+
+  ////////////////////pll_hsi24_pllx6////////////////////
+  SET_TFTM_MODE(PA8, SCHMITT_ON);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="pll_hsi24_pllx6";
+  JUDGE_FREQ(PA8, , , ,1.119MHz, 1.131MHz, @5MHZ, , 50mS, );
+  SET_TFTM_MODE(PA8, SCHMITT_OFF);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PT104_PLL_48_X3";
+  JUDGE_PAT(PT104_PLL_48_X3,__PT104_PLL_48_X3);
+
+  ////////////////////pll_hsi48_pllx3////////////////////
+  SET_TFTM_MODE(PA8, SCHMITT_ON);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="pll_hsi48_pllx3";
+  JUDGE_FREQ(PA8, , , ,1.119MHz, 1.131MHz, @5MHZ, , 50mS, );
+  SET_TFTM_MODE(PA8, SCHMITT_OFF);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PT104_PLL_HSE_X4";
+  JUDGE_PAT(PT104_PLL_HSE_X4,__PT104_PLL_HSE_X4);
+  
+  PIN_MODE(PD0,FCLK,EDGE,MASK,IO_ON,OFF);
+  FRUN_CLK(PD0,31.25nS,0nS,15.625nS);
+
+  FRUN_CLK_MODE(PD0,1,0,ON);
+
+  ////////////////////pll_hse32_pllx4////////////////////
+  SET_TFTM_MODE(PA8, SCHMITT_ON);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="pll_hse32_pllx4";
+  JUDGE_FREQ(PA8, , , ,0.995MHz, 1.005MHz, @1MHZ, , 50mS, );
+  SET_TFTM_MODE(PA8, SCHMITT_OFF);
+  
+  FRUN_CLK_MODE(PD0,1,0,OFF);
+  
+  SOCKET_INC(FRZ_OFF)
+  {
+    PLAN_RESULT_MS[SOCKET] = PASS;
+  }
+  POWER_OFF();
+}

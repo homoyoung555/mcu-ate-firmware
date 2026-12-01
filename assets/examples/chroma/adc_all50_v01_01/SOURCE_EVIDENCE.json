@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-03",
+  "files": [
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\03_芯片资料\\PCD102 寄存器列表.xlsx",
+      "sha256": "8cec03f39359acc6faac39f0ca383d0f3602f1351356979237d4df58625df4be"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\03_芯片资料\\pcd102_iomux_v1.7.4.xlsx",
+      "sha256": "870d12cc5a4bc141a8d04c8378136f2b210d39333464e087c7ca000b9f5e1fb5"
+    },
+    {
+      "path": "D:\\Codex\\MCU\\MCU_Workbench_WORKSPACE\\input\\workbook\\program_PCD009_V1.0.xlsx",
+      "sha256": "9ec2fcd0fc3536af6cc219d85b0496c2c0715f6e8179ee13bf9b0f454c002a15"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\99_过程记录\\SWD_ADC跨会话确认_20261103.txt",
+      "sha256": "b9cec8ecc1c3667d197d277d97a3765a6ee4765ea50b632bd614ed40cdd9085e"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\05_SWD调试\\ADC_新表14bit测试矩阵_20261102.json",
+      "sha256": "1963202d6f80296588f8e020262204bde7d00d17a5c9430b0639d7aafba66916"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\CP3_FT共用\\V01_09_RTC_BYPASS_20261102\\Firmware\\ATE_430_CP3_FT\\Drivers\\Device\\Include\\py32f430xc.h",
+      "sha256": "6518ab4eea3ddf6f2b7a895f05783f582eee1483e1a9fb06ba930e35474cd5d3"
+    }
+  ],
+  "locators": [
+    "IOMUX B19/B24/B36/B46: OPA input routes; A112:B115 cleared; A116:B124 real internal sources",
+    "ADC C34/K34:O35: approved shared-pad inputs and table tolerances",
+    "ADC C31/K31:O31: TS corrected0.762V +/-172",
+    "Register ADC!R246: CKMODE01=PCLK/2,10=PCLK/4,11=PCLK; only write when disabled",
+    "PCD009 IOMUX A3:E38: physical OPA input routes with slash-separated ADC mappings"
+  ],
+  "generator_modified": false,
+  "hardware_verified": false
+}

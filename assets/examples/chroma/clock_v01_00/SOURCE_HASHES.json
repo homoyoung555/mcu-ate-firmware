@@ -1,0 +1,32 @@
+{
+  "sources": [
+    {
+      "path": "D:\\Codex\\TEMP\\pattern.xlsx",
+      "sha256": "60328eb73337d41174ccbe298627a9bcb9babba1377db0150e79ec94e3c6bf77"
+    },
+    {
+      "path": "D:\\Codex\\MCU\\TEMP\\PT104_ADC1_CAL_INIT.pat",
+      "sha256": "ca2cfdae7480e089c9b85fd688963734c1564684024772268445b2ffe8614d5b"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\05_SWD调试\\SWD_CLOCK_PROD_V01_00_20261029\\tools\\baseline_hsi8m.reference.txt",
+      "sha256": "6dd1bd54fa0c9663c598420f62edbda9b071889847469d87240c7f4b26d79933"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\_codex_build\\pcd102_material_audit\\PCD102 寄存器列表.xlsx.txt",
+      "sha256": "7ee1408d78aeceba85da064b0aed2ef7c3bc906d45f53472f01f350d65262a91"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\ATE_430_FAST_V01_03_20261029\\Drivers\\Device\\Include\\py32f430xc.h",
+      "sha256": "6518ab4eea3ddf6f2b7a895f05783f582eee1483e1a9fb06ba930e35474cd5d3"
+    }
+  ],
+  "user_direction": "Production time first; follow supplied PT104 examples, remove agent-added debug flow",
+  "worksheet": "Sheet1 HSE711..731, PLL733..743 and790..1007, LSI745..755, LSE757..779, HSI814..833/883..902/976..995",
+  "PWR_reset_source": "PWR rows5..17: HSION_CTRL bit25 reset1, MR_VSEL bit16 reset0; fixed POR config02010000/02000100",
+  "transport": "Reuse actual verified activation vectors0..292; PE5/PE3 TS2=2us; AP CSW03000002; original TAR/DRW ordered writes with ACK and final sticky check",
+  "CPU": "Original PT104 HSI low16 load helper; 32-bit RMW only where unknown LSI trim must be preserved; original1000us execution wait",
+  "waits": "HSE/PLL656us from PT104; no HAL timeout used as fixed wait; no added LSI/LSE oscillator wait",
+  "hardware_test": "NOT RUN",
+  "ATE_compilation": "NOT RUN"
+}

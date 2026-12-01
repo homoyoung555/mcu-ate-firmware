@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "cases": 7,
+  "points": 28,
+  "wire_decode": {
+    "01": 1155200,
+    "0E": 1155200,
+    "02": 1155200,
+    "03": 1155200,
+    "04": 1155200,
+    "05": 1155200,
+    "06": 1155200,
+    "07": 1155200
+  },
+  "handshake": "PA0 H5ms/L5ms TS1=200ns",
+  "result_pins": "PE3/PE5, compare H/L vectors without strong drive",
+  "entry": "01 0E level,500us/200us/1ms gaps",
+  "actual_ARM_AXF_sha256": "a30175a5b6d0cac1c4bf795fd98a1e760a5b845809123f5154c650eb8fc858f4",
+  "actual_ARM_PVDO_sequence": "7levels x LL/HH/HH/LL -> actual GPIOE output",
+  "limits": "PVDO and threshold physics synthetic; not silicon evidence; no exact trip voltage measured",
+  "original_sources_unchanged": true
+}

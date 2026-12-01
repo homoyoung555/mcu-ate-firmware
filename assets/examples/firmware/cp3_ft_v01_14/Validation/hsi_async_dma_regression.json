@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "AXF_sha256": "a30175a5b6d0cac1c4bf795fd98a1e760a5b845809123f5154c650eb8fc858f4",
+  "cases": {
+    "1ticks/instruction": 80,
+    "2ticks/instruction": 80,
+    "4ticks/instruction": 80,
+    "CPU_200us_delay": 80
+  },
+  "scope": "Actual linked ARM; independent perfect100kHz DMA events, optimistic/sensitivity instruction costs. No silicon timing claim."
+}

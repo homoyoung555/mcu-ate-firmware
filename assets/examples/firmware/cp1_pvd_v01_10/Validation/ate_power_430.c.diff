@@ -1,0 +1,13 @@
+--- V01_09/ate_power_430.c
++++ V01_10/ate_power_430.c
+@@ -500,8 +500,8 @@
+     __DSB();
+ }
+ 
+-__attribute__((naked, noinline)) static void gpio_wake_time_edge(volatile uint32_t *bsrr,
+-                                                              uint32_t mask)
++__attribute__((naked, noinline)) static void gpio_wake_time_edge(volatile uint32_t *bsrr __attribute__((unused)),
++                                                              uint32_t mask __attribute__((unused)))
+ {
+     /* r0/r1在睡前已装好。醒后第一条指令必须就是STR，不先跑C分支、
+      * 诊断、MR恢复、HSI切换或函数序言。最终AXF还要逐条验证。 */

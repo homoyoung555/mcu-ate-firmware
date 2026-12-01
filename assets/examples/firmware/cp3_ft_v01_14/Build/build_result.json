@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "target": "PCD102_CP3_FT",
+  "compiler": "ARM Compiler6.7 installed toolchain",
+  "source_files": 25,
+  "warnings": 0,
+  "method": "direct ARM tools from saved Keil target",
+  "firmware_downloaded": false
+}

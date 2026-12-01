@@ -1,0 +1,10 @@
+{
+  "base": "V01_13_COMP_EXT_20261123",
+  "base_HEX_sha256": "28d5d335045354a2f7ff072a2fa1708247de7edfdd1166ec79728618f05aa449",
+  "changed_source_and_header_files": [
+    "Firmware/ATE_430_CP3_FT/Src/ate_board_430.c",
+    "Firmware/ATE_430_CP3_FT/Src/ate_stage430.c",
+    "Firmware/ATE_430_CP3_FT/Src/ate_dac_430.c",
+    "Firmware/ATE_430_CP3_FT/Inc/ate_dac_430.h"
+  ]
+}

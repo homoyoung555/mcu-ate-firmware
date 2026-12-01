@@ -1,0 +1,4 @@
+interface:
+  display_name: "MCU ATE测试开发"
+  short_description: "编写MCU固件、SWD PAT及Chroma/S100测试代码，适配Excel并核对采集判限"
+  default_prompt: "使用 $mcu-ate-firmware，依据本产品SPEC和实际工程选择Chroma或S100，借鉴已有示例完成本次固件、PAT或ATE代码及必要Excel接入，并说明编译、软件验证和机台实测状态。"

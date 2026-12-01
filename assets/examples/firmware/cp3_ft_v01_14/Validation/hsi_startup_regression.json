@@ -1,0 +1,75 @@
+{
+  "result": "PASS",
+  "AXF_sha256": "a30175a5b6d0cac1c4bf795fd98a1e760a5b845809123f5154c650eb8fc858f4",
+  "reports": [
+    "V01_07 single full27ADC-pad FT table also runsHSI case PC4/PC5; extra ADC/candidate pads ignored; unused FT tail poison has no effect PASS",
+    "Actual FT group roles/dispatch: three tolerance choices, supported TIM3 AF pairs, HSI8 MR run -> LPR Stop1, prearmed dual DMA, 16-bit wrap and complete -> HH PASS",
+    "Actual first-window evaluator: inclusive +/-15/20/25% boundaries; bad cycle1/2/3 cannot be rescued by later good cycles; incomplete/tied/reversed/duplicate samples rejected PASS",
+    "V01_04: pre-WFE pending event (including long awake delay) cannot HH; low-clock witness faults rejected; phases1..79 pass, exact same-tick remains coverage error; no CPU CCR reads PASS",
+    "Actual failure paths: missing reference/wake stamp, early/wrong wake, DMA/overcapture/full buffer, ambiguous boundary, invalid FT roles/tolerance/options; no stimulus remains asleep with no HH PASS"
+  ],
+  "sleep_snapshots": [
+    {
+      "PWR_CR1": "0x110",
+      "TIM3_PSC": 0,
+      "TIM3_DIER": "0x600",
+      "EXTI_EMR": "0x10",
+      "DMA_map": "0x2524",
+      "before_count": 2,
+      "SystemCoreClock": 8000000,
+      "SCB_SCR": "0x4"
+    },
+    {
+      "PWR_CR1": "0x110",
+      "TIM3_PSC": 0,
+      "TIM3_DIER": "0x600",
+      "EXTI_EMR": "0x10",
+      "DMA_map": "0x2524",
+      "before_count": 2,
+      "SystemCoreClock": 8000000,
+      "SCB_SCR": "0x4"
+    },
+    {
+      "PWR_CR1": "0x110",
+      "TIM3_PSC": 0,
+      "TIM3_DIER": "0x600",
+      "EXTI_EMR": "0x10",
+      "DMA_map": "0x2524",
+      "before_count": 2,
+      "SystemCoreClock": 8000000,
+      "SCB_SCR": "0x4"
+    },
+    {
+      "PWR_CR1": "0x110",
+      "TIM3_PSC": 0,
+      "TIM3_DIER": "0x600",
+      "EXTI_EMR": "0x10",
+      "DMA_map": "0x2524",
+      "before_count": 2,
+      "SystemCoreClock": 8000000,
+      "SCB_SCR": "0x4"
+    },
+    {
+      "PWR_CR1": "0x110",
+      "TIM3_PSC": 0,
+      "TIM3_DIER": "0x600",
+      "EXTI_EMR": "0x10",
+      "DMA_map": "0x2524",
+      "before_count": 2,
+      "SystemCoreClock": 8000000,
+      "SCB_SCR": "0x4"
+    },
+    {
+      "PWR_CR1": "0x110",
+      "TIM3_PSC": 0,
+      "TIM3_DIER": "0x600",
+      "EXTI_EMR": "0x10",
+      "DMA_map": "0x2524",
+      "before_count": 2,
+      "SystemCoreClock": 8000000,
+      "SCB_SCR": "0x4"
+    }
+  ],
+  "scope": "Actual linked ARM code. Synthetic GPIO/Stop resume/TIM/DMA events. Not cycle-accurate silicon/Flash restart/input synchronizer proof.",
+  "hardware_gate": "ATE must validate paired timestamp behavior on Stop1 restart and confirm first reference edge coverage/power transition; no hardware verification yet."
+}

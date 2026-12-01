@@ -1,0 +1,12 @@
+﻿
+    // PCD009_ADC_ADD_V01_00_LOG_BEGIN
+    for(int adc_add_ch=0;adc_add_ch<14;adc_add_ch++)
+    {
+        sprintf(_C_LOG_MSG_ADC_DUAL_ADD,"ADC_DUAL_A1_CH%d_%s_Verify",adc_add_ch,_C_ADC_DUAL_A1_pin[adc_add_ch]);
+        SET_CSV_LOG_ALIAS(LOG_ALIAS=_C_LOG_MSG_ADC_DUAL_ADD,DOWN_LIMIT=_C_ADC_DUAL_A1_low[adc_add_ch],UP_LIMIT=_C_ADC_DUAL_A1_high[adc_add_ch],LOG_UNIT=NA);
+        sprintf(_C_LOG_MSG_ADC_DUAL_ADD,"ADC_DUAL_A2_CH%d_%s_Verify",adc_add_ch,_C_ADC_DUAL_A2_pin[adc_add_ch]);
+        SET_CSV_LOG_ALIAS(LOG_ALIAS=_C_LOG_MSG_ADC_DUAL_ADD,DOWN_LIMIT=_C_ADC_DUAL_A2_low[adc_add_ch],UP_LIMIT=_C_ADC_DUAL_A2_high[adc_add_ch],LOG_UNIT=NA);
+    }
+    SET_CSV_LOG_ALIAS(LOG_ALIAS="ADC_DIFF_A1_PC3_PA1_Verify",DOWN_LIMIT=1878,UP_LIMIT=2218,LOG_UNIT=NA);
+    SET_CSV_LOG_ALIAS(LOG_ALIAS="ADC_DIFF_A2_PD4_PD5_Verify",DOWN_LIMIT=2685,UP_LIMIT=3025,LOG_UNIT=NA);
+    // PCD009_ADC_ADD_V01_00_LOG_END

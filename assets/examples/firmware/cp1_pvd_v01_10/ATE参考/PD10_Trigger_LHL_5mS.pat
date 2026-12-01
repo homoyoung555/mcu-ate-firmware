@@ -1,0 +1,12 @@
+SET_DEC_FILE "pin.dec"
+
+HEADER
+PD10;
+
+SPM_PATTERN(PD10_Trigger_LHL_5mS) {
+  *X*TS1;
+  *0*RPT 25000;
+  *1*RPT 25000;
+  *0*RPT 25000;
+  *X*STOP;
+}

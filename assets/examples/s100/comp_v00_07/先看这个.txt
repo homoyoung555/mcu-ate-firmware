@@ -1,0 +1,21 @@
+﻿PT104 / PCD009 FT COMP 三封装共用 V00_07，2026-11-05
+
+先看01_COMP_Test_三封装共用.txt。此版本一份PRG覆盖原R1、C1、C2封装。
+仍为for+switch；一份FUNC.sd按CASE标签调用；offset仍为两点卡限，不扫描。
+
+四个COMP必测代表路径改为三种封装共有引脚：
+COMP1：共享COMP2正输入，PA1(+)/PA0(-)。
+COMP2：PA1(+)/PA2(-)。
+COMP3：PA5(+)/PA6(-)。
+COMP4：PB0驱动OPA4作为固定正端参考，PB10读取实际参考；PA0负端两点判断。
+COMP4延迟固定OPA4参考，只翻转PA0负端；不把OPA4动态响应算进COMP延迟。
+
+WINDOW12：Vin=PA1，下限=PA0，上限=PA2，OUT=PD1/PA7。
+WINDOW34：Vin=PB0经OPA4，下限=PA6，上限=PA0，OUT=PB2/PD1。
+三种封装均保留四个offset、四个延迟、两组窗口。必测路径缺失报NO_VALID_ROUTE，不静默跳过。
+额外外部输入组合仍按checkPortBit筛选。按用户确认的“物理脚参与过COMP比较即覆盖”，三种封装已全部安排；不要求每个INP×INN路径穷举。
+
+电压仍是示例，直接改代码。两个手动确认标志仍默认0，改好电压和TIM后设1。
+包内34份S100 .sd、配套SWD记录、ATE说明、PRJ追加片段和已合并评审PRG/PRJ。
+新增选路及部分同名SD内容已变化，应按本包整体更新COMP资源，不与V00_06混用。
+没有编译、没有上机。已静态核对三种封装掩码、SWD位流、GPIO/AF、比较极性及模型。

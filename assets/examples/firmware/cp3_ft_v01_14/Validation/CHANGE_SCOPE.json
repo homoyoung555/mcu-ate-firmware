@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-23",
+  "base": "V01_13_COMP_EXT_20261123",
+  "release": "V01_14_DAC_RM_20261123",
+  "user_quote": "按照参考手册来",
+  "changed_source_and_header_files": [
+    "Firmware/ATE_430_CP3_FT/Src/ate_board_430.c",
+    "Firmware/ATE_430_CP3_FT/Src/ate_stage430.c",
+    "Firmware/ATE_430_CP3_FT/Src/ate_dac_430.c",
+    "Firmware/ATE_430_CP3_FT/Inc/ate_dac_430.h"
+  ],
+  "changed_manifest_inputs": [
+    "Firmware/ATE_430_CP3_FT/Src/ate_board_430.c",
+    "Firmware/ATE_430_CP3_FT/readme.txt",
+    "Firmware/ATE_430_CP3_FT/Src/ate_stage430.c",
+    "Firmware/ATE_430_CP3_FT/MDK-ARM/PCD102_CP3_FT.uvprojx",
+    "Firmware/ATE_430_CP3_FT/Src/ate_dac_430.c",
+    "Firmware/ATE_430_CP3_FT/Inc/ate_dac_430.h"
+  ],
+  "DAC": "17 uses original five-field layout, EXTCH00 shared route; no OUT parameter/noHH",
+  "old_other_wire_protocols_unchanged": true,
+  "not_changed": [
+    "independent SWD PATs",
+    "CP1 frozen firmware",
+    "ADC1/3 deferred",
+    "DAC automatic Trim user pending"
+  ],
+  "hardware": "NOT_TESTED"
+}

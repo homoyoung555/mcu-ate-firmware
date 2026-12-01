@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "new_inputs_only": true,
+  "generator_modified": false,
+  "files": [
+    {
+      "path": "D:\\Codex\\MCU\\MCU_Workbench_WORKSPACE\\input\\chroma\\pat_temp\\PCD102_ADC1_ALL_capture.pat",
+      "sha256": "0806c0f8e3c7ffe09ee3ce62340d74972ea8a4ffb1183f6c8b46f717383aa504"
+    },
+    {
+      "path": "D:\\Codex\\MCU\\MCU_Workbench_WORKSPACE\\input\\chroma\\pat_temp\\PCD102_ADC2_ALL_capture.pat",
+      "sha256": "0236683240fa4f5cc329f97ec47afa775da06061b7effd55a9df834b3a873b45"
+    },
+    {
+      "path": "D:\\Codex\\MCU\\MCU_Workbench_WORKSPACE\\input\\chroma\\pat_temp\\PCD102_ADC3_ALL_capture.pat",
+      "sha256": "66a7a867576a3998ba79657297c2ec994fdf8f9751fdbe32c8c8e5bb12251b04"
+    },
+    {
+      "path": "D:\\Codex\\MCU\\MCU_Workbench_WORKSPACE\\input\\chroma\\pat_temp\\PCD102_SWD_ADC1_ALL.pat",
+      "sha256": "effcbb2154d01f70a72afdc2fc4e0472870245f7d34024542bc718d44f702b22"
+    },
+    {
+      "path": "D:\\Codex\\MCU\\MCU_Workbench_WORKSPACE\\input\\chroma\\pat_temp\\PCD102_SWD_ADC2_ALL.pat",
+      "sha256": "fca7c58f8b7799d4c8ad0f7a0000495beddb758527313671f6bb9429bb834e94"
+    },
+    {
+      "path": "D:\\Codex\\MCU\\MCU_Workbench_WORKSPACE\\input\\chroma\\pat_temp\\PCD102_SWD_ADC3_ALL.pat",
+      "sha256": "bad56926df33577bf90c841cf645b025029fdf51e8cfc92f1e054e5dcdff27b5"
+    },
+    {
+      "path": "D:\\Codex\\MCU\\MCU_Workbench_WORKSPACE\\input\\workbook\\program_PCD102_V0.4_ADC_SINGLE_ALL50_20261103.xlsx",
+      "sha256": "92b2a2c612cef41dafa46c5a8d62d08b4b876ba1628668c05669371d2fb36b7f"
+    }
+  ]
+}

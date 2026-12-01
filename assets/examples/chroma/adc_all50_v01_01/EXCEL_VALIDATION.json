@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "source_sha256": "aa1f349f046c4c6d47168d9d8e7b98af71822977162e61e99b2f6197690af1bf",
+  "output_sha256": "92b2a2c612cef41dafa46c5a8d62d08b4b876ba1628668c05669371d2fb36b7f",
+  "IOMUX_filled": true,
+  "OPA_input_routes": {
+    "B19": "ADC123_IN0",
+    "B24": "ADC123_IN1",
+    "B36": "ADC3_IN14/ADC123_IN2",
+    "B46": "ADC3_IN4/ADC123_IN3"
+  },
+  "no_duplicate_PGA_placeholders": true,
+  "unchanged_package_parts": 25,
+  "unaffected_cells_and_styles_preserved": true,
+  "only_ADC_IOMUX_and_pattern_links_modified": true,
+  "scoped_row_heights": {
+    "IOMUX": [
+      36,
+      46,
+      117,
+      118
+    ]
+  },
+  "numeric_inputs": true,
+  "visual_review": true
+}

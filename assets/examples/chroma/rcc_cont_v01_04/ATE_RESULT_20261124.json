@@ -1,0 +1,50 @@
+{
+  "date_local": "2026-11-24",
+  "timezone": "Asia/Shanghai",
+  "product": "PCD102/PY32F430",
+  "version": "V01_04_TS2_RPT_20261124",
+  "status": "PASS",
+  "source": "用户机台反馈，Agent未直接操作机台",
+  "confirmation": "懂了，这个01 04 更新到工作台，然后记录pass",
+  "clarification": "用户确认PAT无FAIL；随后核对实测约187.49kHz符合统一输出目标，明确要求登记V01_04 PASS。此前“现象一致”不再作为本版失败结论。",
+  "reported_measurements": [
+    {
+      "user_label": "PCLK1 DIV1",
+      "frequency_Hz": 187489
+    },
+    {
+      "user_label": "PCLK1 DIV16",
+      "frequency_Hz": 187491
+    },
+    {
+      "user_label": "PCLK2 DIV8 / PCLK2 DIV16",
+      "description": "用户表示与前项相同；DIV8不是本包独立PAT名，保留原话，不推定额外覆盖。"
+    }
+  ],
+  "targets": {
+    "HCLK_DIV512": {
+      "Hz": 93750,
+      "lower_Hz": 92812.5,
+      "upper_Hz": 94687.5
+    },
+    "other_five_cases": {
+      "Hz": 187500,
+      "lower_Hz": 185625,
+      "upper_Hz": 189375
+    }
+  },
+  "configuration": "现有TS2=2us，PE5 RZ、PE3 NRZ；慢区低保持RPT9，不需要TS3。一次INIT后连续切档。",
+  "scope": "按用户确认登记当前V01_04 RCC连续测试PASS；未单列的温压/site/排列矩阵及HCLK512实测数值未补造。",
+  "range_change": "已说明当前PAT的正确目标和±1%上下限；未取得现场旧上下限，不认定已确认某Excel/PLN限值填写错误，未修改现场判限。",
+  "total_nominal_PAT_ms": 42.808,
+  "PAT_sha256": {
+    "PCD102_RCC_HCLK_DIV1_PA8.pat": "93ed8708ff223fb2cbfb2c71c0e75791c94d89a602a7a3b981a563e0bdae04de",
+    "PCD102_RCC_HCLK_DIV512_PA8.pat": "9c82ee710aae630f832c95a08fe1a492ea269af4507fc0268459bab2461724b4",
+    "PCD102_RCC_INIT.pat": "1ef9811f39808e3a7f2f7e0257714021f7d658bf8f4f4770d9a91cd900fa08d4",
+    "PCD102_RCC_PCLK1_DIV16_PA8.pat": "071d22a03dc818b904f896f51b3cbcc0e135a793fde544f9e0fb374779c0d376",
+    "PCD102_RCC_PCLK1_DIV1_PA8.pat": "013197671a5b1c65a433ba251dfcd9e8622fa179ba6490e957abbd4b5c3a55bf",
+    "PCD102_RCC_PCLK2_DIV16_PA8.pat": "56a26d5cc9639a5125a548ca2f4cf57fcca36f71429a0ec8cb1b493792a6cd75",
+    "PCD102_RCC_PCLK2_DIV1_PA8.pat": "6ef42cd595ad91f676035098a9b8895c65f12a715013e113a5fc080cb6e453a7"
+  },
+  "hardware_matrix": "NOT_SPECIFIED_BY_USER"
+}

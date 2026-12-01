@@ -1,0 +1,34 @@
+--- V01_09/ate_dispatch_430.c
++++ V01_10/ate_dispatch_430.c
+@@ -17,7 +17,7 @@
+     uint8_t passed;
+ 
+     if (command != 0x13U && command != 0x11U && command != 0x15U &&
+-        command != 0x0CU && command != 0x0DU && command != 0x1AU && command != 0x1BU)
++        command != 0x0CU && command != 0x0DU && command != 0x0EU && command != 0x1AU && command != 0x1BU)
+     {
+         return 0U;
+     }
+@@ -25,8 +25,8 @@
+     /* 不改420共享分派。返回1只表示本平台已处理，绝不代表检查一定通过。 */
+     g_ate_diag.stage = ATE_STAGE_PARAMETERS;
+     ATE_PlatformSetStatus(ATE_STATUS_BUSY);
+-    /* 0C的A5是持续监测结束字节，1B固定CP1 144MHz；两者没有前置参数。 */
+-    mode = (command == 0x0CU || command == 0x0DU || command == 0x1BU) ? 0U : ATE_ReceiveByte();
++    /* 0C/0D/0E由执行体收参数，1B固定CP1 144MHz；不在此多收字节。 */
++    mode = (command == 0x0CU || command == 0x0DU || command == 0x0EU || command == 0x1BU) ? 0U : ATE_ReceiveByte();
+     if (command == 0x15U)
+     {
+         /* 预期复位/ATE重上电期间不能走通用PASS；结果在启动续测完成后发布。 */
+@@ -36,6 +36,11 @@
+     if (command == 0x0DU)
+     {
+         passed = ATE430_Cp1PowerRun();
++    }
++    else if (command == 0x0EU)
++    {
++        /* 正常选档后持续映射PVDO不返回；只有配置失败才走公共FAIL。 */
++        passed = ATE430_Cp1PvdRun();
+     }
+     else if (command == 0x0CU)
+     {

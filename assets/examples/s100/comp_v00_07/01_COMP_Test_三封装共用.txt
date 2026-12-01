@@ -1,0 +1,367 @@
+﻿@@PLAN COMP_Test
+    SITE_SEQUENCE = OFF;
+    DISABLE_BY_MARK_NO = NULL;
+    S_SETUP_FILE = c:\set.dat;
+    REMARK = COMP_Test;
+
+    // 沿用原checkPortBit；PINA_MAX等应已由原流程按封装设置。
+    // 公共SWD脚PA13/PA14或输出PD1缺失时，按设置未就绪处理，不运行本项。
+    if(_C_COMP_VOLTAGES_EDITED==0 || _C_COMP_TIMING_READY==0 || checkPortBit(3,0x1D,0x1E,0x41)==0)
+    {
+        for(int site=0;site<Sys_TEST_DIE;site++)
+        {
+            if(Sys_ActiveSite[site])GBX[1+1024*site]=1;
+        }
+        C_COMPARE(GBX2,DOWN_LIMIT=0,UP_LIMIT=0,LOG_ALIAS="COMP_SETTING_NOT_READY");
+    }
+    else
+    {
+        CALL_MACRO POWER_ON(_C_VCC_TYP);
+        LOGIC_DISCONNECT_PPMU_PIN(COMP_ALL_USED);
+        LOGIC_CLOSE_PE_RELAY(IO_ALLPINS,WAIT=3MS);
+        LOGIC_DRIVE_PIN(COMP_ALL_USED,DRIVE_DISABLE,LOW,ALL_SITE_ON);
+        LOGIC_SET_DRIVE_MODE_PIN(COMP_ALL_USED,NORMAL,ALL_SITE_ON);
+        LOGIC_SET_CMP_LEVEL(PD1,_C_COMP_VOH,_C_COMP_VOL,VR1);
+        LOGIC_SET_CMP_LEVEL(PA7,_C_COMP_VOH,_C_COMP_VOL,VR1);
+        LOGIC_SET_CMP_LEVEL(PB2,_C_COMP_VOH,_C_COMP_VOL,VR1);
+        RUN_PATTERN(PT104_FT_COMP_INIT:START,PT104_FT_COMP_INIT:END,1,TS_500K);
+
+
+
+        char _C_comp_st[96],_C_comp_sp[96];
+        char _C_comp_p[16],_C_comp_n[16];
+
+        //////////////////// 功能、小压差：20个组合循环 ////////////////////
+        // case只配置通道和电压，等待与FUNC调用统一写在switch后。
+        for(int item=1;item<=20;item++)
+        {
+            LOGIC_DRIVE_PIN(COMP_STIM_PINS,DRIVE_DISABLE);
+            switch(item)
+            {
+            case 1: // COMP1 PC2(+) / PC3(-)
+                pin_check=checkPortBit(3,0x32,0x33,0x41); // PC2,PC3,PD1
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP1_PC2_PC3:START,PT104_FT_COMP1_PC2_PC3:END,1,TS_500K);
+                LOGIC_SET_DRV_LEVEL(PC3,0.500V,0.500V,0.0V,VR1);
+                LOGIC_DRIVE_PIN(PC3,DRIVE_ENABLE,HIGH);
+                LOGIC_SET_DRV_LEVEL(PC2,0.550V,0.450V,0.0V,VR1);
+                break;
+            case 2: // COMP1 PC1(+) / DAC1(-)
+                pin_check=checkPortBit(2,0x31,0x41); // PC1,PD1
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP1_PC1_DAC1:START,PT104_FT_COMP1_PC1_DAC1:END,1,TS_500K);
+                LOGIC_SET_DRV_LEVEL(PC1,0.875V,0.775V,0.0V,VR1);
+                break;
+            case 3: // COMP1 PC0(+) / DAC2(-)
+                pin_check=checkPortBit(2,0x30,0x41); // PC0,PD1
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP1_PC0_DAC2:START,PT104_FT_COMP1_PC0_DAC2:END,1,TS_500K);
+                LOGIC_SET_DRV_LEVEL(PC0,0.875V,0.775V,0.0V,VR1);
+                break;
+            case 4: // COMP1 OPA1(+) / PA0(-)
+                pin_check=checkPortBit(3,0x32,0x10,0x41); // PC2,PA0,PD1
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP1_OPA1_PA0:START,PT104_FT_COMP1_OPA1_PA0:END,1,TS_500K);
+                LOGIC_SET_DRV_LEVEL(PA0,1.500V,1.500V,0.0V,VR1);
+                LOGIC_DRIVE_PIN(PA0,DRIVE_ENABLE,HIGH);
+                LOGIC_SET_DRV_LEVEL(PC2,1.550V,1.450V,0.0V,VR1);
+                break;
+            case 5: // COMP1 TS(+) / PA0(-)
+                pin_check=checkPortBit(2,0x10,0x41); // PA0,PD1
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP1_TS_PA0:START,PT104_FT_COMP1_TS_PA0:END,1,TS_500K);
+                LOGIC_SET_DRV_LEVEL(PA0,1.077V,0.700V,0.0V,VR1);
+                break;
+            case 6: // COMP2 PA1(+) / PA2(-)
+                pin_check=checkPortBit(3,0x11,0x12,0x41); // PA1,PA2,PD1
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP2_PA1_PA2:START,PT104_FT_COMP2_PA1_PA2:END,1,TS_500K);
+                LOGIC_SET_DRV_LEVEL(PA2,1.500V,1.500V,0.0V,VR1);
+                LOGIC_DRIVE_PIN(PA2,DRIVE_ENABLE,HIGH);
+                LOGIC_SET_DRV_LEVEL(PA1,1.550V,1.450V,0.0V,VR1);
+                break;
+            case 7: // COMP2 OPA1(+) / DAC1(-)
+                pin_check=checkPortBit(2,0x32,0x41); // PC2,PD1
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP2_OPA1_DAC1:START,PT104_FT_COMP2_OPA1_DAC1:END,1,TS_500K);
+                LOGIC_SET_DRV_LEVEL(PC2,0.875V,0.775V,0.0V,VR1);
+                break;
+            case 8: // COMP2 OPA2(+) / DAC2(-)
+                pin_check=checkPortBit(2,0x11,0x41); // PA1,PD1
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP2_OPA2_DAC2:START,PT104_FT_COMP2_OPA2_DAC2:END,1,TS_500K);
+                LOGIC_SET_DRV_LEVEL(PA1,0.875V,0.775V,0.0V,VR1);
+                break;
+            case 9: // COMP2 COMP1_INP2(+) / PA0(-)
+                pin_check=checkPortBit(3,0x30,0x10,0x41); // PC0,PA0,PD1
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP2_COMP1_INP2_PA0:START,PT104_FT_COMP2_COMP1_INP2_PA0:END,1,TS_500K);
+                LOGIC_SET_DRV_LEVEL(PA0,1.500V,1.500V,0.0V,VR1);
+                LOGIC_DRIVE_PIN(PA0,DRIVE_ENABLE,HIGH);
+                LOGIC_SET_DRV_LEVEL(PC0,1.550V,1.450V,0.0V,VR1);
+                break;
+            case 10: // COMP2 TS(+) / PA0(-)
+                pin_check=checkPortBit(2,0x10,0x41); // PA0,PD1
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP2_TS_PA0:START,PT104_FT_COMP2_TS_PA0:END,1,TS_500K);
+                LOGIC_SET_DRV_LEVEL(PA0,1.077V,0.700V,0.0V,VR1);
+                break;
+            case 11: // COMP3 PA5(+) / PA6(-)
+                pin_check=checkPortBit(3,0x15,0x16,0x41); // PA5,PA6,PD1
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP3_PA5_PA6:START,PT104_FT_COMP3_PA5_PA6:END,1,TS_500K);
+                LOGIC_SET_DRV_LEVEL(PA6,0.500V,0.500V,0.0V,VR1);
+                LOGIC_DRIVE_PIN(PA6,DRIVE_ENABLE,HIGH);
+                LOGIC_SET_DRV_LEVEL(PA5,0.550V,0.450V,0.0V,VR1);
+                break;
+            case 12: // COMP3 PA4(+) / DAC1(-)
+                pin_check=checkPortBit(2,0x14,0x41); // PA4,PD1
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP3_PA4_DAC1:START,PT104_FT_COMP3_PA4_DAC1:END,1,TS_500K);
+                LOGIC_SET_DRV_LEVEL(PA4,0.875V,0.775V,0.0V,VR1);
+                break;
+            case 13: // COMP3 PD5(+) / DAC2(-)
+                pin_check=checkPortBit(2,0x45,0x41); // PD5,PD1
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP3_PD5_DAC2:START,PT104_FT_COMP3_PD5_DAC2:END,1,TS_500K);
+                LOGIC_SET_DRV_LEVEL(PD5,0.875V,0.775V,0.0V,VR1);
+                break;
+            case 14: // COMP3 OPA3(+) / PA0(-)
+                pin_check=checkPortBit(3,0x15,0x10,0x41); // PA5,PA0,PD1
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP3_OPA3_PA0:START,PT104_FT_COMP3_OPA3_PA0:END,1,TS_500K);
+                LOGIC_SET_DRV_LEVEL(PA0,1.500V,1.500V,0.0V,VR1);
+                LOGIC_DRIVE_PIN(PA0,DRIVE_ENABLE,HIGH);
+                LOGIC_SET_DRV_LEVEL(PA5,1.550V,1.450V,0.0V,VR1);
+                break;
+            case 15: // COMP3 TS(+) / PA0(-)
+                pin_check=checkPortBit(2,0x10,0x41); // PA0,PD1
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP3_TS_PA0:START,PT104_FT_COMP3_TS_PA0:END,1,TS_500K);
+                LOGIC_SET_DRV_LEVEL(PA0,1.077V,0.700V,0.0V,VR1);
+                break;
+            case 16: // COMP4 PC4(+) / PC5(-)
+                pin_check=checkPortBit(3,0x34,0x35,0x41); // PC4,PC5,PD1
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP4_PC4_PC5:START,PT104_FT_COMP4_PC4_PC5:END,1,TS_500K);
+                LOGIC_SET_DRV_LEVEL(PC5,1.500V,1.500V,0.0V,VR1);
+                LOGIC_DRIVE_PIN(PC5,DRIVE_ENABLE,HIGH);
+                LOGIC_SET_DRV_LEVEL(PC4,1.550V,1.450V,0.0V,VR1);
+                break;
+            case 17: // COMP4 OPA3(+) / DAC1(-)
+                pin_check=checkPortBit(2,0x15,0x41); // PA5,PD1
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP4_OPA3_DAC1:START,PT104_FT_COMP4_OPA3_DAC1:END,1,TS_500K);
+                LOGIC_SET_DRV_LEVEL(PA5,0.875V,0.775V,0.0V,VR1);
+                break;
+            case 18: // COMP4 OPA4(+) / DAC2(-)
+                pin_check=checkPortBit(2,0x20,0x41); // PB0,PD1
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP4_OPA4_DAC2:START,PT104_FT_COMP4_OPA4_DAC2:END,1,TS_500K);
+                LOGIC_SET_DRV_LEVEL(PB0,0.875V,0.775V,0.0V,VR1);
+                break;
+            case 19: // COMP4 COMP3_INP2(+) / PA0(-)
+                pin_check=checkPortBit(3,0x45,0x10,0x41); // PD5,PA0,PD1
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP4_COMP3_INP2_PA0:START,PT104_FT_COMP4_COMP3_INP2_PA0:END,1,TS_500K);
+                LOGIC_SET_DRV_LEVEL(PA0,1.500V,1.500V,0.0V,VR1);
+                LOGIC_DRIVE_PIN(PA0,DRIVE_ENABLE,HIGH);
+                LOGIC_SET_DRV_LEVEL(PD5,1.550V,1.450V,0.0V,VR1);
+                break;
+            case 20: // COMP4 TS(+) / PA0(-)
+                pin_check=checkPortBit(2,0x10,0x41); // PA0,PD1
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP4_TS_PA0:START,PT104_FT_COMP4_TS_PA0:END,1,TS_500K);
+                LOGIC_SET_DRV_LEVEL(PA0,1.077V,0.700V,0.0V,VR1);
+                break;
+            }
+            if(pin_check==0)
+            {
+                sprintf(_C_comp_st,"COMP_FUNC_CASE%02d_SKIP_MISSING_PIN",item);
+                WRITELN(_C_comp_st);
+                continue;
+            }
+            WAIT(3MS);
+            sprintf(_C_comp_st,"PT104_FT_COMP_FUNC:CASE%02d_ST",item);
+            sprintf(_C_comp_sp,"PT104_FT_COMP_FUNC:CASE%02d_SP",item);
+            RUN_PATTERN(_C_comp_st,_C_comp_sp,1,TS_COMP100);
+        }
+
+
+        //////////////////// OFFSET：四个COMP，三封装共同路径 ////////////////////
+        // 示例两点±10mV。COMP4实测正端参考后扫负端，排除OPA4自身offset。
+        LOGIC_DRIVE_PIN(COMP_STIM_PINS,DRIVE_DISABLE);
+        for(int comp=1;comp<=4;comp++)
+        {
+            switch(comp)
+            {
+            case 1: // WINMODE共享COMP2正输入，三封装均用PA1/PA0
+                pin_check=checkPortBit(3,0x11,0x10,0x41);
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP1_WIN_PA1_PA0:START,PT104_FT_COMP1_WIN_PA1_PA0:END,1,TS_500K);
+                strcpy(_C_comp_p,"PA1"); strcpy(_C_comp_n,"PA0");
+                break;
+            case 2: // 直接外部输入
+                pin_check=checkPortBit(3,0x11,0x12,0x41);
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP2_PA1_PA2:START,PT104_FT_COMP2_PA1_PA2:END,1,TS_500K);
+                strcpy(_C_comp_p,"PA1"); strcpy(_C_comp_n,"PA2");
+                break;
+            case 3: // 直接外部输入
+                pin_check=checkPortBit(3,0x15,0x16,0x41);
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP3_PA5_PA6:START,PT104_FT_COMP3_PA5_PA6:END,1,TS_500K);
+                strcpy(_C_comp_p,"PA5"); strcpy(_C_comp_n,"PA6");
+                break;
+            case 4: // OPA4固定参考，PB10实测其实际输出；PA0两点卡限
+                pin_check=checkPortBit(4,0x20,0x10,0x2A,0x41);
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP4_OPA4_PA0_REF:START,PT104_FT_COMP4_OPA4_PA0_REF:END,1,TS_500K);
+                strcpy(_C_comp_p,"PB0"); strcpy(_C_comp_n,"PA0");
+                break;
+            }
+            if(pin_check==0)
+            {
+                sprintf(_C_comp_st,"COMP%d_OFFSET_NO_VALID_ROUTE",comp);
+                C_ASSIGN(GB1,1);
+                C_COMPARE(GB1,DOWN_LIMIT=0,UP_LIMIT=0,LOG_ALIAS=_C_comp_st);
+                continue;
+            }
+            if(comp==4)
+            {
+                LOGIC_PPMU_FV(PB0,1.650V,E1,I5,WAIT=3MS);
+                LOGIC_PPMU_FI(PB10,0uA,E1,I1,WAIT=3MS);
+                LOGIC_PPMU_MV(PB10,DOWN_LIMIT=1.600V,UP_LIMIT=1.700V,MEAS_LOOP=4,AVG,LOG_ALIAS=COMP4_REF_V,LOG_UNIT=V);
+                C_ASSIGN(GB1,PB10); // 每个site自己的实测正端参考
+                C_SUB(GB1,0.010);
+                LOGIC_PPMU_FV(PA0,GB1,E1,I5,WAIT=3MS); // 负端低于正端，输出应H
+                RUN_PATTERN(PT104_FT_COMP_OFFSET_CHECK:C4_HIGH_ST,PT104_FT_COMP_OFFSET_CHECK:C4_HIGH_SP,1,TS_COMP100);
+                C_ADD(GB1,0.020);
+                LOGIC_PPMU_FV(PA0,GB1,E1,I5,WAIT=3MS); // 负端高于正端，输出应L
+                RUN_PATTERN(PT104_FT_COMP_OFFSET_CHECK:C4_LOW_ST,PT104_FT_COMP_OFFSET_CHECK:C4_LOW_SP,1,TS_COMP100);
+            }
+            else
+            {
+                LOGIC_PPMU_FV(_C_comp_n,1.650V,E1,I5);
+                LOGIC_PPMU_FV(_C_comp_p,1.640V,E1,I5,WAIT=3MS);
+                sprintf(_C_comp_st,"PT104_FT_COMP_OFFSET_CHECK:C%d_LOW_ST",comp);
+                sprintf(_C_comp_sp,"PT104_FT_COMP_OFFSET_CHECK:C%d_LOW_SP",comp);
+                RUN_PATTERN(_C_comp_st,_C_comp_sp,1,TS_COMP100);
+                LOGIC_PPMU_FV(_C_comp_p,1.660V,E1,I5,WAIT=3MS);
+                sprintf(_C_comp_st,"PT104_FT_COMP_OFFSET_CHECK:C%d_HIGH_ST",comp);
+                sprintf(_C_comp_sp,"PT104_FT_COMP_OFFSET_CHECK:C%d_HIGH_SP",comp);
+                RUN_PATTERN(_C_comp_st,_C_comp_sp,1,TS_COMP100);
+            }
+        }
+        LOGIC_DISCONNECT_PPMU_PIN(COMP_OFFSET_PINS,ALL_SITE_ON);
+        LOGIC_SET_DRIVE_MODE_PIN(COMP_OFFSET_PINS,NORMAL,ALL_SITE_ON);
+
+        //////////////////// 延迟：固定参考，只翻转比较器直接输入 ////////////////////
+        for(int comp=1;comp<=4;comp++)
+        {
+            LOGIC_DRIVE_PIN(COMP_STIM_PINS,DRIVE_DISABLE);
+            switch(comp)
+            {
+            case 1: // WINMODE共享COMP2正输入，三封装均用PA1/PA0
+                pin_check=checkPortBit(3,0x11,0x10,0x41);
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP1_WIN_PA1_PA0:START,PT104_FT_COMP1_WIN_PA1_PA0:END,1,TS_500K);
+                strcpy(_C_comp_p,"PA1"); strcpy(_C_comp_n,"PA0");
+                break;
+            case 2: // 直接外部输入
+                pin_check=checkPortBit(3,0x11,0x12,0x41);
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP2_PA1_PA2:START,PT104_FT_COMP2_PA1_PA2:END,1,TS_500K);
+                strcpy(_C_comp_p,"PA1"); strcpy(_C_comp_n,"PA2");
+                break;
+            case 3: // 直接外部输入
+                pin_check=checkPortBit(3,0x15,0x16,0x41);
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP3_PA5_PA6:START,PT104_FT_COMP3_PA5_PA6:END,1,TS_500K);
+                strcpy(_C_comp_p,"PA5"); strcpy(_C_comp_n,"PA6");
+                break;
+            case 4: // OPA4固定参考，PB10实测其实际输出；PA0两点卡限
+                pin_check=checkPortBit(3,0x20,0x10,0x41);
+                if(pin_check==0)break;
+                RUN_PATTERN(PT104_FT_COMP4_OPA4_PA0_REF:START,PT104_FT_COMP4_OPA4_PA0_REF:END,1,TS_500K);
+                strcpy(_C_comp_p,"PA0"); strcpy(_C_comp_n,"PB0");
+                break;
+            }
+            if(pin_check==0)
+            {
+                sprintf(_C_comp_st,"COMP%d_DELAY_NO_VALID_ROUTE",comp);
+                C_ASSIGN(GB1,1);
+                C_COMPARE(GB1,DOWN_LIMIT=0,UP_LIMIT=0,LOG_ALIAS=_C_comp_st);
+                continue;
+            }
+            LOGIC_SET_DRV_LEVEL(_C_comp_n,1.650V,1.650V,0.0V,VR1);
+            LOGIC_DRIVE_PIN(_C_comp_n,DRIVE_ENABLE,HIGH);
+            LOGIC_SET_DRV_LEVEL(_C_comp_p,1.750V,1.550V,0.0V,VR1);
+            WAIT(3MS);
+            LOGIC_DRIVE_PIN(_C_comp_p,DRIVE_DISABLE);
+            sprintf(_C_comp_st,"PT104_FT_COMP_DELAY%d:START",comp);
+            sprintf(_C_comp_sp,"PT104_FT_COMP_DELAY%d:END",comp);
+            RUN_PATTERN(_C_comp_st,_C_comp_sp,1,TS_COMP100);
+        }
+        //////////////////// WINDOW：两组均采用三封装共有引脚 ////////////////////
+        if(checkPortBit(5,0x11,0x10,0x12,0x41,0x17)==1)
+        {
+            LOGIC_DRIVE_PIN(COMP_STIM_PINS,DRIVE_DISABLE);
+            RUN_PATTERN(PT104_FT_COMP_WIN12_CFG:START,PT104_FT_COMP_WIN12_CFG:END,1,TS_500K);
+            LOGIC_SET_DRV_LEVEL(PA0,1.000V,1.000V,0.0V,VR1);
+            LOGIC_DRIVE_PIN(PA0,DRIVE_ENABLE,HIGH);
+            LOGIC_SET_DRV_LEVEL(PA2,2.000V,2.000V,0.0V,VR1);
+            LOGIC_DRIVE_PIN(PA2,DRIVE_ENABLE,HIGH);
+            LOGIC_SET_DRV_LEVEL(PA1,0.950V,0.950V,0.0V,VR1);
+            LOGIC_DRIVE_PIN(PA1,DRIVE_ENABLE,HIGH);
+            WAIT(3MS);
+            RUN_PATTERN(PT104_FT_COMP_WIN12_CHECK:BELOW_ST,PT104_FT_COMP_WIN12_CHECK:BELOW_SP,1,TS_COMP100);
+            LOGIC_SET_DRV_LEVEL(PA1,1.500V,1.500V,0.0V,VR1);
+            LOGIC_DRIVE_PIN(PA1,DRIVE_ENABLE,HIGH);
+            WAIT(3MS);
+            RUN_PATTERN(PT104_FT_COMP_WIN12_CHECK:INSIDE_ST,PT104_FT_COMP_WIN12_CHECK:INSIDE_SP,1,TS_COMP100);
+            LOGIC_SET_DRV_LEVEL(PA1,2.050V,2.050V,0.0V,VR1);
+            LOGIC_DRIVE_PIN(PA1,DRIVE_ENABLE,HIGH);
+            WAIT(3MS);
+            RUN_PATTERN(PT104_FT_COMP_WIN12_CHECK:ABOVE_ST,PT104_FT_COMP_WIN12_CHECK:ABOVE_SP,1,TS_COMP100);
+        }
+        else
+        {
+            C_ASSIGN(GB1,1);
+            C_COMPARE(GB1,DOWN_LIMIT=0,UP_LIMIT=0,LOG_ALIAS=COMP_WIN12_NO_VALID_ROUTE);
+        }
+        if(checkPortBit(5,0x20,0x16,0x10,0x22,0x41)==1)
+        {
+            LOGIC_DRIVE_PIN(COMP_STIM_PINS,DRIVE_DISABLE);
+            RUN_PATTERN(PT104_FT_COMP_WIN34_CFG:START,PT104_FT_COMP_WIN34_CFG:END,1,TS_500K);
+            LOGIC_SET_DRV_LEVEL(PA6,1.000V,1.000V,0.0V,VR1);
+            LOGIC_DRIVE_PIN(PA6,DRIVE_ENABLE,HIGH);
+            LOGIC_SET_DRV_LEVEL(PA0,2.000V,2.000V,0.0V,VR1);
+            LOGIC_DRIVE_PIN(PA0,DRIVE_ENABLE,HIGH);
+            LOGIC_SET_DRV_LEVEL(PB0,0.950V,0.950V,0.0V,VR1);
+            LOGIC_DRIVE_PIN(PB0,DRIVE_ENABLE,HIGH);
+            WAIT(3MS);
+            RUN_PATTERN(PT104_FT_COMP_WIN34_CHECK:BELOW_ST,PT104_FT_COMP_WIN34_CHECK:BELOW_SP,1,TS_COMP100);
+            LOGIC_SET_DRV_LEVEL(PB0,1.500V,1.500V,0.0V,VR1);
+            LOGIC_DRIVE_PIN(PB0,DRIVE_ENABLE,HIGH);
+            WAIT(3MS);
+            RUN_PATTERN(PT104_FT_COMP_WIN34_CHECK:INSIDE_ST,PT104_FT_COMP_WIN34_CHECK:INSIDE_SP,1,TS_COMP100);
+            LOGIC_SET_DRV_LEVEL(PB0,2.050V,2.050V,0.0V,VR1);
+            LOGIC_DRIVE_PIN(PB0,DRIVE_ENABLE,HIGH);
+            WAIT(3MS);
+            RUN_PATTERN(PT104_FT_COMP_WIN34_CHECK:ABOVE_ST,PT104_FT_COMP_WIN34_CHECK:ABOVE_SP,1,TS_COMP100);
+        }
+        else
+        {
+            C_ASSIGN(GB1,1);
+            C_COMPARE(GB1,DOWN_LIMIT=0,UP_LIMIT=0,LOG_ALIAS=COMP_WIN34_NO_VALID_ROUTE);
+        }
+        LOGIC_DRIVE_PIN(COMP_STIM_PINS,DRIVE_DISABLE,LOW,ALL_SITE_ON);
+        RUN_PATTERN(PT104_FT_COMP_OFF:START,PT104_FT_COMP_OFF:END,1,TS_500K);
+        LOGIC_DISCONNECT_PPMU_PIN(COMP_ALL_USED,ALL_SITE_ON);
+        CALL_MACRO POWER_OFF();
+    }
+    CONDITION
+        IF_FAIL
+            REJECT_BIN =57;
+@@END_PLAN

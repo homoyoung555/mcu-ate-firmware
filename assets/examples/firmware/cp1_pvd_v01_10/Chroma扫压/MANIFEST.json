@@ -1,0 +1,13 @@
+{
+  "version": "ATE_V01_00_20261127",
+  "firmware_version": "CP1_V01_10",
+  "code": "Pvd_Shmoo_CP1_直接加入PLN.txt",
+  "entry": "Pvd_Shmoo()",
+  "sites": 72,
+  "groups": "F0 even / F1 odd",
+  "rails": "VCC6 MLDPS, VREFP PPMU",
+  "step_mv": 10,
+  "native_CRAFT_compiled": false,
+  "ATE_tested": false,
+  "firmware_HEX_sha256": "35a482572847c584ac2fdfc87dbde3c2a0827d6e2dd99a7ab12ccf24bee980fd"
+}

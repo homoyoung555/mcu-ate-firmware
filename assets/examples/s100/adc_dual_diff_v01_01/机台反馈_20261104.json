@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-04",
+  "product": "PCD009/PT104",
+  "phase": "FT",
+  "scope": "user current dual ADC run",
+  "status": "USER_REPORTED_PASS",
+  "user_message": "好了，是程序写法的问题，00一直读到13 就可以了",
+  "adopted_dual_range": "CAP_00..CAP_13_END, one LOGIC_SET_AC_DATALOG call",
+  "dual_bits": 448,
+  "diff_range": "CAP_00..CAP_01_END, one call; no new hardware pass",
+  "INIT": "SWS[5:4] V01_01 fix included",
+  "compiler_run": false
+}

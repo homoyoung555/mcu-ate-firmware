@@ -1,0 +1,20 @@
+HEAD[PIN_NAME]:
+    PD1, PA7;
+END_HEAD;
+
+@@PATTERN_DEFINE
+                    START:XX;
+                 BELOW_ST:LL;
+                          LL;
+                          LL;
+                 BELOW_SP:XX;
+                INSIDE_ST:HL;
+                          HL;
+                          HL;
+                INSIDE_SP:XX;
+                 ABOVE_ST:HH;
+                          HH;
+                          HH;
+                 ABOVE_SP:XX;
+                      END:XX;
+@@END_PATTERN_DEFINE

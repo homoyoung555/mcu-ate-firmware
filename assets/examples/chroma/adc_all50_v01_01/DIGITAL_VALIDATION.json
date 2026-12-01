@@ -1,0 +1,596 @@
+{
+  "status": "PASS",
+  "patterns": 6,
+  "batch_replays": 81,
+  "cases": [
+    {
+      "ADC": 1,
+      "UID": 0,
+      "DAC_trim": 0,
+      "repeat": 1,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 1,
+      "UID": 0,
+      "DAC_trim": 0,
+      "repeat": 2,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 1,
+      "UID": 0,
+      "DAC_trim": 0,
+      "repeat": 3,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 0,
+      "DAC_trim": 0,
+      "repeat": 1,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 0,
+      "DAC_trim": 0,
+      "repeat": 2,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 0,
+      "DAC_trim": 0,
+      "repeat": 3,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 3,
+      "UID": 0,
+      "DAC_trim": 0,
+      "repeat": 1,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 3,
+      "UID": 0,
+      "DAC_trim": 0,
+      "repeat": 2,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 3,
+      "UID": 0,
+      "DAC_trim": 0,
+      "repeat": 3,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 1,
+      "UID": 0,
+      "DAC_trim": 31,
+      "repeat": 1,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 1,
+      "UID": 0,
+      "DAC_trim": 31,
+      "repeat": 2,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 1,
+      "UID": 0,
+      "DAC_trim": 31,
+      "repeat": 3,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 0,
+      "DAC_trim": 31,
+      "repeat": 1,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 0,
+      "DAC_trim": 31,
+      "repeat": 2,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 0,
+      "DAC_trim": 31,
+      "repeat": 3,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 3,
+      "UID": 0,
+      "DAC_trim": 31,
+      "repeat": 1,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 3,
+      "UID": 0,
+      "DAC_trim": 31,
+      "repeat": 2,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 3,
+      "UID": 0,
+      "DAC_trim": 31,
+      "repeat": 3,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 1,
+      "UID": 0,
+      "DAC_trim": 63,
+      "repeat": 1,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 1,
+      "UID": 0,
+      "DAC_trim": 63,
+      "repeat": 2,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 1,
+      "UID": 0,
+      "DAC_trim": 63,
+      "repeat": 3,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 0,
+      "DAC_trim": 63,
+      "repeat": 1,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 0,
+      "DAC_trim": 63,
+      "repeat": 2,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 0,
+      "DAC_trim": 63,
+      "repeat": 3,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 3,
+      "UID": 0,
+      "DAC_trim": 63,
+      "repeat": 1,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 3,
+      "UID": 0,
+      "DAC_trim": 63,
+      "repeat": 2,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 3,
+      "UID": 0,
+      "DAC_trim": 63,
+      "repeat": 3,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 1,
+      "UID": 33280,
+      "DAC_trim": 0,
+      "repeat": 1,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 1,
+      "UID": 33280,
+      "DAC_trim": 0,
+      "repeat": 2,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 1,
+      "UID": 33280,
+      "DAC_trim": 0,
+      "repeat": 3,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 33280,
+      "DAC_trim": 0,
+      "repeat": 1,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 33280,
+      "DAC_trim": 0,
+      "repeat": 2,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 33280,
+      "DAC_trim": 0,
+      "repeat": 3,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 3,
+      "UID": 33280,
+      "DAC_trim": 0,
+      "repeat": 1,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 3,
+      "UID": 33280,
+      "DAC_trim": 0,
+      "repeat": 2,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 3,
+      "UID": 33280,
+      "DAC_trim": 0,
+      "repeat": 3,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 1,
+      "UID": 33280,
+      "DAC_trim": 31,
+      "repeat": 1,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 1,
+      "UID": 33280,
+      "DAC_trim": 31,
+      "repeat": 2,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 1,
+      "UID": 33280,
+      "DAC_trim": 31,
+      "repeat": 3,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 33280,
+      "DAC_trim": 31,
+      "repeat": 1,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 33280,
+      "DAC_trim": 31,
+      "repeat": 2,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 33280,
+      "DAC_trim": 31,
+      "repeat": 3,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 3,
+      "UID": 33280,
+      "DAC_trim": 31,
+      "repeat": 1,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 3,
+      "UID": 33280,
+      "DAC_trim": 31,
+      "repeat": 2,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 3,
+      "UID": 33280,
+      "DAC_trim": 31,
+      "repeat": 3,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 1,
+      "UID": 33280,
+      "DAC_trim": 63,
+      "repeat": 1,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 1,
+      "UID": 33280,
+      "DAC_trim": 63,
+      "repeat": 2,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 1,
+      "UID": 33280,
+      "DAC_trim": 63,
+      "repeat": 3,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 33280,
+      "DAC_trim": 63,
+      "repeat": 1,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 33280,
+      "DAC_trim": 63,
+      "repeat": 2,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 33280,
+      "DAC_trim": 63,
+      "repeat": 3,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 3,
+      "UID": 33280,
+      "DAC_trim": 63,
+      "repeat": 1,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 3,
+      "UID": 33280,
+      "DAC_trim": 63,
+      "repeat": 2,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 3,
+      "UID": 33280,
+      "DAC_trim": 63,
+      "repeat": 3,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 1,
+      "UID": 3203339095,
+      "DAC_trim": 0,
+      "repeat": 1,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 1,
+      "UID": 3203339095,
+      "DAC_trim": 0,
+      "repeat": 2,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 1,
+      "UID": 3203339095,
+      "DAC_trim": 0,
+      "repeat": 3,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 3203339095,
+      "DAC_trim": 0,
+      "repeat": 1,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 3203339095,
+      "DAC_trim": 0,
+      "repeat": 2,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 3203339095,
+      "DAC_trim": 0,
+      "repeat": 3,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 3,
+      "UID": 3203339095,
+      "DAC_trim": 0,
+      "repeat": 1,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 3,
+      "UID": 3203339095,
+      "DAC_trim": 0,
+      "repeat": 2,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 3,
+      "UID": 3203339095,
+      "DAC_trim": 0,
+      "repeat": 3,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 1,
+      "UID": 3203339095,
+      "DAC_trim": 31,
+      "repeat": 1,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 1,
+      "UID": 3203339095,
+      "DAC_trim": 31,
+      "repeat": 2,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 1,
+      "UID": 3203339095,
+      "DAC_trim": 31,
+      "repeat": 3,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 3203339095,
+      "DAC_trim": 31,
+      "repeat": 1,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 3203339095,
+      "DAC_trim": 31,
+      "repeat": 2,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 3203339095,
+      "DAC_trim": 31,
+      "repeat": 3,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 3,
+      "UID": 3203339095,
+      "DAC_trim": 31,
+      "repeat": 1,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 3,
+      "UID": 3203339095,
+      "DAC_trim": 31,
+      "repeat": 2,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 3,
+      "UID": 3203339095,
+      "DAC_trim": 31,
+      "repeat": 3,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 1,
+      "UID": 3203339095,
+      "DAC_trim": 63,
+      "repeat": 1,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 1,
+      "UID": 3203339095,
+      "DAC_trim": 63,
+      "repeat": 2,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 1,
+      "UID": 3203339095,
+      "DAC_trim": 63,
+      "repeat": 3,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 3203339095,
+      "DAC_trim": 63,
+      "repeat": 1,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 3203339095,
+      "DAC_trim": 63,
+      "repeat": 2,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 2,
+      "UID": 3203339095,
+      "DAC_trim": 63,
+      "repeat": 3,
+      "real_conversions": 15
+    },
+    {
+      "ADC": 3,
+      "UID": 3203339095,
+      "DAC_trim": 63,
+      "repeat": 1,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 3,
+      "UID": 3203339095,
+      "DAC_trim": 63,
+      "repeat": 2,
+      "real_conversions": 20
+    },
+    {
+      "ADC": 3,
+      "UID": 3203339095,
+      "DAC_trim": 63,
+      "repeat": 3,
+      "real_conversions": 20
+    }
+  ],
+  "real_conversions_per_three_ADC_capture": 50,
+  "external": 27,
+  "internal": 23,
+  "padding": false,
+  "finite_single_conversion": true,
+  "clock_change_only_when_disabled": true,
+  "internal_clock_MHz": 16,
+  "external_clock_MHz": 8,
+  "negative_cases": [
+    "OPA internal output off",
+    "BUFOUT wrong source",
+    "VCC3 off",
+    "DAC trim lost",
+    "DAC2 data shifted as12bit",
+    "VREFBUF off",
+    "TS off",
+    "External sampling not2.5T"
+  ],
+  "config_required": true,
+  "actual_M33_helpers": "Executed real instructions across UID/DAC-trim cases; no stack writes",
+  "read_parity": "Not compared in fixed16K contract",
+  "hardware_verified": false
+}

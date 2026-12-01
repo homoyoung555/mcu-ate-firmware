@@ -1,0 +1,43 @@
+--- V01_09/ate_iwdg_430.c
++++ V01_10/ate_iwdg_430.c
+@@ -15,21 +15,25 @@
+ #define RESET_OTHER (RCC_CSR_PWRRSTF | RCC_CSR_SFTRSTF | RCC_CSR_WWDGRSTF | \
+                      RCC_CSR_LPWRRSTF | RCC_CSR_OBLRSTF | RCC_CSR_PLLULRSTF)
+ 
+-static uint32_t read_register(volatile uint32_t *reg)
++/* SDK IWDG字段声明为16位，但本产品已验证流程要求word访问。
++ * 通过void指针接受字段地址，在唯一读写点显式转为32位；保持原实际访问宽度。
++ * 不修改PR/RLR时序、喂狗或复位判据，也不全局抑制类型告警。
++ */
++static uint32_t read_register(volatile void *reg)
+ {
+ #ifdef ATE430_HOST_TEST
+-    return ATE430_IwdgHostRead(reg);
++    return ATE430_IwdgHostRead((volatile uint32_t *)reg);
+ #else
+-    return *reg;
++    return *(volatile uint32_t *)reg;
+ #endif
+ }
+ 
+-static void write_register(volatile uint32_t *reg, uint32_t value)
++static void write_register(volatile void *reg, uint32_t value)
+ {
+ #ifdef ATE430_HOST_TEST
+-    ATE430_IwdgHostWrite(reg, value);
++    ATE430_IwdgHostWrite((volatile uint32_t *)reg, value);
+ #else
+-    *reg = value;
++    *(volatile uint32_t *)reg = value;
+     __DSB();
+ #endif
+ }
+@@ -39,7 +43,7 @@
+     write_register(&IWDG->KR, 0xAAAAUL);
+ }
+ 
+-static uint8_t wait_bits(volatile uint32_t *reg, uint32_t mask, uint32_t expected,
++static uint8_t wait_bits(volatile void *reg, uint32_t mask, uint32_t expected,
+                          uint8_t keep_alive, uint8_t stage, uint8_t error)
+ {
+     uint32_t remaining = ATE430_IWDG_POLL_LIMIT;

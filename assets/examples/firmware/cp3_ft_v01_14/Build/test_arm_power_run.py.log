@@ -1,0 +1,5 @@
+8 real group01/02 POWER frames with FT PA0/PD10 triggers: Normal192MHz latency7; Boost256MHz latency9; delayed MR/PLL/SWS readiness; noHH; held NOP; timers gated
+LPR RUN remains1MHz; 16 original Sleep/Stop/Standby/RRS frames retain HSI8 or1MHz and never enable the new high-speed PLL path
+11 invalid-frame/HSI16-trim/MR-ready/ACR-readback/PLL-stop/PLL-lock/SWS faults: explicit error and never reach RUN-current hold; timeout fixtures shorten actual loop to8 reads
+Existing Flash/RWW144/160/192MHz latency5/6/7 unchanged; POWER frequencies not admitted as Flash cases; already-PLL entry rejected before any ACR write
+Inherited Stop1 PC1 GPIO wake real frame: HSI1MHz sleep, stimulus high, MR/HSI8 restored, final SWD-route HH; no new POWER PLL call

@@ -1,0 +1,3406 @@
+{
+  "version": "V00_07",
+  "style": "One PRG for R1/C1/C2: common four-COMP offset/delay and two window routes; optional external physical pads filtered by checkPortBit.",
+  "compiler_run": false,
+  "hardware_verified": false,
+  "plan_lines": 367,
+  "examples_only": [
+    {
+      "case": 1,
+      "low": 0.45,
+      "high": 0.55,
+      "ref": 0.5,
+      "status": "EXAMPLE_ONLY_USER_EDIT_REQUIRED"
+    },
+    {
+      "case": 2,
+      "low": 0.775,
+      "high": 0.875,
+      "ref": null,
+      "status": "EXAMPLE_ONLY_USER_EDIT_REQUIRED"
+    },
+    {
+      "case": 3,
+      "low": 0.775,
+      "high": 0.875,
+      "ref": null,
+      "status": "EXAMPLE_ONLY_USER_EDIT_REQUIRED"
+    },
+    {
+      "case": 4,
+      "low": 1.45,
+      "high": 1.55,
+      "ref": 1.5,
+      "status": "EXAMPLE_ONLY_USER_EDIT_REQUIRED"
+    },
+    {
+      "case": 5,
+      "low": 0.7,
+      "high": 1.077,
+      "ref": null,
+      "status": "EXAMPLE_ONLY_USER_EDIT_REQUIRED"
+    },
+    {
+      "case": 6,
+      "low": 1.45,
+      "high": 1.55,
+      "ref": 1.5,
+      "status": "EXAMPLE_ONLY_USER_EDIT_REQUIRED"
+    },
+    {
+      "case": 7,
+      "low": 0.775,
+      "high": 0.875,
+      "ref": null,
+      "status": "EXAMPLE_ONLY_USER_EDIT_REQUIRED"
+    },
+    {
+      "case": 8,
+      "low": 0.775,
+      "high": 0.875,
+      "ref": null,
+      "status": "EXAMPLE_ONLY_USER_EDIT_REQUIRED"
+    },
+    {
+      "case": 9,
+      "low": 1.45,
+      "high": 1.55,
+      "ref": 1.5,
+      "status": "EXAMPLE_ONLY_USER_EDIT_REQUIRED"
+    },
+    {
+      "case": 10,
+      "low": 0.7,
+      "high": 1.077,
+      "ref": null,
+      "status": "EXAMPLE_ONLY_USER_EDIT_REQUIRED"
+    },
+    {
+      "case": 11,
+      "low": 0.45,
+      "high": 0.55,
+      "ref": 0.5,
+      "status": "EXAMPLE_ONLY_USER_EDIT_REQUIRED"
+    },
+    {
+      "case": 12,
+      "low": 0.775,
+      "high": 0.875,
+      "ref": null,
+      "status": "EXAMPLE_ONLY_USER_EDIT_REQUIRED"
+    },
+    {
+      "case": 13,
+      "low": 0.775,
+      "high": 0.875,
+      "ref": null,
+      "status": "EXAMPLE_ONLY_USER_EDIT_REQUIRED"
+    },
+    {
+      "case": 14,
+      "low": 1.45,
+      "high": 1.55,
+      "ref": 1.5,
+      "status": "EXAMPLE_ONLY_USER_EDIT_REQUIRED"
+    },
+    {
+      "case": 15,
+      "low": 0.7,
+      "high": 1.077,
+      "ref": null,
+      "status": "EXAMPLE_ONLY_USER_EDIT_REQUIRED"
+    },
+    {
+      "case": 16,
+      "low": 1.45,
+      "high": 1.55,
+      "ref": 1.5,
+      "status": "EXAMPLE_ONLY_USER_EDIT_REQUIRED"
+    },
+    {
+      "case": 17,
+      "low": 0.775,
+      "high": 0.875,
+      "ref": null,
+      "status": "EXAMPLE_ONLY_USER_EDIT_REQUIRED"
+    },
+    {
+      "case": 18,
+      "low": 0.775,
+      "high": 0.875,
+      "ref": null,
+      "status": "EXAMPLE_ONLY_USER_EDIT_REQUIRED"
+    },
+    {
+      "case": 19,
+      "low": 1.45,
+      "high": 1.55,
+      "ref": 1.5,
+      "status": "EXAMPLE_ONLY_USER_EDIT_REQUIRED"
+    },
+    {
+      "case": 20,
+      "low": 0.7,
+      "high": 1.077,
+      "ref": null,
+      "status": "EXAMPLE_ONLY_USER_EDIT_REQUIRED"
+    }
+  ],
+  "patterns": [
+    {
+      "name": "PT104_FT_COMP1_PC2_PC3",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1481,
+      "period_ns": 2000,
+      "nominal_us": 2962.0,
+      "PTN_TRIG": 0,
+      "sha256": "8068b0707843bdb17b0794b3abb5e071cb96db43185041e4e29e436f3a3a13df",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 64
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP1_PC1_DAC1",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1579,
+      "period_ns": 2000,
+      "nominal_us": 3158.0,
+      "PTN_TRIG": 0,
+      "sha256": "39876d9fb3f6fbc81b9308b77c90ab3f5c3efc254fce4dcbe1610b73ff162b54",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 64
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073771528,
+          "value": 1024
+        },
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 265
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP1_PC0_DAC2",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1579,
+      "period_ns": 2000,
+      "nominal_us": 3158.0,
+      "PTN_TRIG": 0,
+      "sha256": "4f6b8eb0003a22a6b7ca047ab48cbe262da2344e60edb0e9015410f98625a7a2",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 64
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073771540,
+          "value": 1024
+        },
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 529
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP1_OPA1_PA0",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1579,
+      "period_ns": 2000,
+      "nominal_us": 3158.0,
+      "PTN_TRIG": 0,
+      "sha256": "5e97220f62e4237b544473ab511940db23c202225625081a4349abf4ee10fd39",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 64
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 33025
+        },
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 793
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP1_TS_PA0",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1481,
+      "period_ns": 2000,
+      "nominal_us": 2962.0,
+      "PTN_TRIG": 0,
+      "sha256": "c61c305edbc49ee9d8cdecce7fff09de887ad069b2ba1b198d674176ef704c53",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 64
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 1049
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP2_PA1_PA2",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1481,
+      "period_ns": 2000,
+      "nominal_us": 2962.0,
+      "PTN_TRIG": 0,
+      "sha256": "5ea2ad6b91d68160d2354dd0f47c9ffe4fcb1a472ddc0970c7ab0df235377657",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 80
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP2_OPA1_DAC1",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1677,
+      "period_ns": 2000,
+      "nominal_us": 3354.0,
+      "PTN_TRIG": 0,
+      "sha256": "188416a2b202f905beba3863372447ec312593a606a083a306ee2d4f9d878fb1",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 80
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 33025
+        },
+        {
+          "op": "write",
+          "address": 1073771528,
+          "value": 1024
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 265
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP2_OPA2_DAC2",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1677,
+      "period_ns": 2000,
+      "nominal_us": 3354.0,
+      "PTN_TRIG": 0,
+      "sha256": "58b81fe424752f9719afe9ebb02cd812e0798ff5153d59732369bf01e1f28440",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 80
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 33025
+        },
+        {
+          "op": "write",
+          "address": 1073771540,
+          "value": 1024
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 529
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP2_COMP1_INP2_PA0",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1579,
+      "period_ns": 2000,
+      "nominal_us": 3158.0,
+      "PTN_TRIG": 0,
+      "sha256": "f9e90d300434b75b790a23d5f871479dad8dc9f1fb7014e755555407a50fa119",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 80
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 513
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 793
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP2_TS_PA0",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1481,
+      "period_ns": 2000,
+      "nominal_us": 2962.0,
+      "PTN_TRIG": 0,
+      "sha256": "770871e26597c3dc83b276f67e2487d495ffb907623a9442fec7ba978c5c0ddc",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 80
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 1049
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP3_PA5_PA6",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1481,
+      "period_ns": 2000,
+      "nominal_us": 2962.0,
+      "PTN_TRIG": 0,
+      "sha256": "dfc58ed759d5eb00b03c1eac7c849e8b804d296e053a09a7b8514f6eee062bf8",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 96
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP3_PA4_DAC1",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1579,
+      "period_ns": 2000,
+      "nominal_us": 3158.0,
+      "PTN_TRIG": 0,
+      "sha256": "9eb5b6fb43ae00a00fdcbfa0bf5c8aedcb2189d0bac80de684d544047c5cc662",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 96
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073771528,
+          "value": 1024
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 265
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP3_PD5_DAC2",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1579,
+      "period_ns": 2000,
+      "nominal_us": 3158.0,
+      "PTN_TRIG": 0,
+      "sha256": "77d72278adf5a2f369938419083f60f3a80420db9365e7cfe7dbb0687c753023",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 96
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073771540,
+          "value": 1024
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 529
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP3_OPA3_PA0",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1579,
+      "period_ns": 2000,
+      "nominal_us": 3158.0,
+      "PTN_TRIG": 0,
+      "sha256": "393df5413edb0fe7e488e60396aedc73256ff46a7bb9ead6b91a04c0eb20c134",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 96
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 33025
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 793
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP3_TS_PA0",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1481,
+      "period_ns": 2000,
+      "nominal_us": 2962.0,
+      "PTN_TRIG": 0,
+      "sha256": "3da076edd99d085a5d1e6713b98e29ae7d67f630ca33f8df04f45a7aa0c30b90",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 96
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 1049
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP4_PC4_PC5",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1481,
+      "period_ns": 2000,
+      "nominal_us": 2962.0,
+      "PTN_TRIG": 0,
+      "sha256": "64438871d20e61c3965603aa7129fd30c536ec159b4646de3002eeb3442644fa",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 112
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP4_OPA3_DAC1",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1677,
+      "period_ns": 2000,
+      "nominal_us": 3354.0,
+      "PTN_TRIG": 0,
+      "sha256": "2b19831b870cc06f5c26cb165725b8f8122e5d75c66a8db3296518e0301ce5bc",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 112
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 33025
+        },
+        {
+          "op": "write",
+          "address": 1073771528,
+          "value": 1024
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 265
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP4_OPA4_DAC2",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1677,
+      "period_ns": 2000,
+      "nominal_us": 3354.0,
+      "PTN_TRIG": 0,
+      "sha256": "c6643963e099f85f0c0879d154d7974e78796463f849001d06b84f5cb9327b69",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 112
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 33025
+        },
+        {
+          "op": "write",
+          "address": 1073771540,
+          "value": 1024
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 529
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP4_COMP3_INP2_PA0",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1579,
+      "period_ns": 2000,
+      "nominal_us": 3158.0,
+      "PTN_TRIG": 0,
+      "sha256": "70828741e42c19f886c940385ee4c39c26c1e6cac5799c0d75be6a14d55edfed",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 112
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 513
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 793
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP4_TS_PA0",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1481,
+      "period_ns": 2000,
+      "nominal_us": 2962.0,
+      "PTN_TRIG": 0,
+      "sha256": "64e818d9eb9efd3f0522588ac7b8d377d289b8af015e05cd21aefd24a5cb070c",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 112
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 1049
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP_DELAY2",
+      "pins": [
+        "PA1",
+        "PD1"
+      ],
+      "vectors": 127,
+      "period_ns": 100,
+      "nominal_us": 12.7,
+      "PTN_TRIG": 0,
+      "sha256": "7d6bab2658e7fcb70ee95481f9f82b2831cf1933db10804c52227af65a01bde2"
+    },
+    {
+      "name": "PT104_FT_COMP_DELAY3",
+      "pins": [
+        "PA5",
+        "PD1"
+      ],
+      "vectors": 127,
+      "period_ns": 100,
+      "nominal_us": 12.7,
+      "PTN_TRIG": 0,
+      "sha256": "9921d8f936cd48f728150cb887e243f55120b995a81d5ece96fadaeb2ad7645c"
+    },
+    {
+      "name": "PT104_FT_COMP_FUNC",
+      "pins": [
+        "PC2",
+        "PC1",
+        "PC0",
+        "PA0",
+        "PA1",
+        "PA5",
+        "PA4",
+        "PD5",
+        "PC4",
+        "PB0",
+        "PD1"
+      ],
+      "vectors": 4162,
+      "period_ns": 100,
+      "nominal_us": 416.2,
+      "PTN_TRIG": 0,
+      "sha256": "799cfbf0c3bff73e89330ea7f5c5e3ffa07b2785447e6030d17b2f7946f85889"
+    },
+    {
+      "name": "PT104_FT_COMP_INIT",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 5999,
+      "period_ns": 2000,
+      "nominal_us": 11998.0,
+      "PTN_TRIG": 0,
+      "sha256": "1faeab0c1d5b3aa7b7824f50323a218674aace0f6b6f9f015e7c4cd99ee1c4fe",
+      "operations": [
+        {
+          "op": "write",
+          "address": 3758157296,
+          "value": 2690580483
+        },
+        {
+          "op": "read",
+          "address": 3758157296,
+          "value": 131073,
+          "mask": 131073,
+          "capture_mask": 0
+        },
+        {
+          "op": "write",
+          "address": 1073877108,
+          "value": 15
+        },
+        {
+          "op": "write",
+          "address": 1073877132,
+          "value": 17897473
+        },
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835012,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835028,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835060,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073877144,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073817352,
+          "value": 12582912
+        },
+        {
+          "op": "write",
+          "address": 1073889280,
+          "value": 3938451455
+        },
+        {
+          "op": "write",
+          "address": 1073889292,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073890316,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073890308,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073890312,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891340,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073891332,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073891336,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073892364,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073892356,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073892360,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073771520,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073771576,
+          "value": 536871008
+        },
+        {
+          "op": "write",
+          "address": 1073771520,
+          "value": 65537
+        },
+        {
+          "op": "write",
+          "address": 1073889284,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073889288,
+          "value": 4294967295
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP_OFF",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1285,
+      "period_ns": 2000,
+      "nominal_us": 2570.0,
+      "PTN_TRIG": 0,
+      "sha256": "16ab7c75f6695b4d105eb1d2b04a2e3fc4609a695dcd89bf5197a8456770deb4",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073889280,
+          "value": 3938451455
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP1_WIN_PA1_PA0",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1677,
+      "period_ns": 2000,
+      "nominal_us": 3354.0,
+      "PTN_TRIG": 0,
+      "sha256": "70179c3e0f0977917fc8eafd9d42a805ed971a3eac2548cd93f03c3713c62a8f",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073889280,
+          "value": 3938451455
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 64
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 1
+        },
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 524313
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP4_OPA4_PA0_REF",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1677,
+      "period_ns": 2000,
+      "nominal_us": 3354.0,
+      "PTN_TRIG": 0,
+      "sha256": "f3deeea1a6bfdaa38b29bc2496f12e384e35ac63fa0cf9468ee949f9388c70a3",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073889280,
+          "value": 3938451455
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 112
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 33537
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 537
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP_WIN12_CFG",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1873,
+      "period_ns": 2000,
+      "nominal_us": 3746.0,
+      "PTN_TRIG": 0,
+      "sha256": "882450b65558243c92185944139959c9ece14ba47f8aa08a114645b93d6bd48e",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073889280,
+          "value": 3938451455
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 64
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073889312,
+          "value": 1342177280
+        },
+        {
+          "op": "write",
+          "address": 1073889280,
+          "value": 3938435071
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 1
+        },
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 524313
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP_WIN34_CFG",
+      "pins": [
+        "PA14",
+        "PA13",
+        "NRST"
+      ],
+      "vectors": 1971,
+      "period_ns": 2000,
+      "nominal_us": 3942.0,
+      "PTN_TRIG": 0,
+      "sha256": "38012c6c8cce08f15d3e4fba07d037f3560ec9a8a9c8b383e4c9d2e88b63bbc6",
+      "operations": [
+        {
+          "op": "write",
+          "address": 1073835008,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835024,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836032,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836036,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836040,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 0
+        },
+        {
+          "op": "write",
+          "address": 1073889280,
+          "value": 3938451455
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073891328,
+          "value": 4294967295
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756543
+        },
+        {
+          "op": "write",
+          "address": 1073892384,
+          "value": 112
+        },
+        {
+          "op": "write",
+          "address": 1073892352,
+          "value": 16756539
+        },
+        {
+          "op": "write",
+          "address": 1073890336,
+          "value": 256
+        },
+        {
+          "op": "write",
+          "address": 1073890304,
+          "value": 4294967279
+        },
+        {
+          "op": "write",
+          "address": 1073836044,
+          "value": 33025
+        },
+        {
+          "op": "write",
+          "address": 1073835056,
+          "value": 537
+        },
+        {
+          "op": "write",
+          "address": 1073835040,
+          "value": 524289
+        }
+      ]
+    },
+    {
+      "name": "PT104_FT_COMP_DELAY1",
+      "pins": [
+        "PA1",
+        "PD1"
+      ],
+      "vectors": 127,
+      "period_ns": 100,
+      "nominal_us": 12.7,
+      "PTN_TRIG": 0,
+      "sha256": "e9b4b23a691e3b4151513524db19b7ac445e2faeb8af2b2bd0421db18627bf73"
+    },
+    {
+      "name": "PT104_FT_COMP_DELAY4",
+      "pins": [
+        "PA0",
+        "PD1"
+      ],
+      "vectors": 127,
+      "period_ns": 100,
+      "nominal_us": 12.7,
+      "PTN_TRIG": 0,
+      "sha256": "4a47e1a2b36a1616e47d5defe2c1267629579fe1845f2fa7b0cb6201ca5f0e62"
+    },
+    {
+      "name": "PT104_FT_COMP_WIN12_CHECK",
+      "pins": [
+        "PD1",
+        "PA7"
+      ],
+      "vectors": 14,
+      "period_ns": 100,
+      "nominal_us": 1.4,
+      "PTN_TRIG": 0,
+      "sha256": "1b79fcde6d641b4db54e77ee3657db5a669ef2dcfd2aa957d28d37fb8c226eeb"
+    },
+    {
+      "name": "PT104_FT_COMP_WIN34_CHECK",
+      "pins": [
+        "PB2",
+        "PD1"
+      ],
+      "vectors": 14,
+      "period_ns": 100,
+      "nominal_us": 1.4,
+      "PTN_TRIG": 0,
+      "sha256": "b9a5f641555720026abd3ac2ac92e7316df3f0f7562425c4afc252a7521557b1"
+    },
+    {
+      "name": "PT104_FT_COMP_OFFSET_CHECK",
+      "pins": [
+        "PD1"
+      ],
+      "vectors": 34,
+      "period_ns": 100,
+      "nominal_us": 3.4,
+      "PTN_TRIG": 0,
+      "sha256": "36365909f257709f017db3b62f53a354b58daba0aca312c53d96f7b3e27599cc"
+    }
+  ],
+  "base_prg": "D:\\Codex\\KEIL\\PT104_PY32F420\\07_ATE代码\\01_S100\\01_FT\\补充_V01_01_20261104\\Z_PY32F420A_C8_25C_V00_50_1SS_FT.prg",
+  "base_prg_sha256": "db867ef00ec40f20b9b377512350e84d6ce3709254c0a8b2177e923f13b9dc8c",
+  "base_prj": "D:\\Codex\\KEIL\\PT104_PY32F420\\07_ATE代码\\01_S100\\01_FT\\补充_V01_01_20261104\\L_PY32F420AC1CT7_25C_V00_50_8SS100_FT.prj",
+  "base_prj_sha256": "1b7a13895de8c38b4fcc3910cf2de6878b5cb4a3f8d91bdabfc0ed1bbb840c94",
+  "cases": [
+    {
+      "id": 0,
+      "comp": 1,
+      "case": 1,
+      "inp": "PC2",
+      "inn": "PC3",
+      "stim": "PC2",
+      "ref": "PC3",
+      "sign": 1,
+      "offset": true,
+      "delay": true,
+      "dac_code": null
+    },
+    {
+      "id": 1,
+      "comp": 1,
+      "case": 2,
+      "inp": "PC1",
+      "inn": "DAC1",
+      "stim": "PC1",
+      "ref": null,
+      "sign": 1,
+      "offset": false,
+      "delay": false,
+      "dac_code": 1024
+    },
+    {
+      "id": 2,
+      "comp": 1,
+      "case": 3,
+      "inp": "PC0",
+      "inn": "DAC2",
+      "stim": "PC0",
+      "ref": null,
+      "sign": 1,
+      "offset": false,
+      "delay": false,
+      "dac_code": 1024
+    },
+    {
+      "id": 3,
+      "comp": 1,
+      "case": 4,
+      "inp": "OPA1",
+      "inn": "PA0",
+      "stim": "PC2",
+      "ref": "PA0",
+      "sign": 1,
+      "offset": false,
+      "delay": false,
+      "dac_code": null
+    },
+    {
+      "id": 4,
+      "comp": 1,
+      "case": 5,
+      "inp": "TS",
+      "inn": "PA0",
+      "stim": "PA0",
+      "ref": null,
+      "sign": -1,
+      "offset": false,
+      "delay": false,
+      "dac_code": null
+    },
+    {
+      "id": 5,
+      "comp": 2,
+      "case": 1,
+      "inp": "PA1",
+      "inn": "PA2",
+      "stim": "PA1",
+      "ref": "PA2",
+      "sign": 1,
+      "offset": true,
+      "delay": true,
+      "dac_code": null
+    },
+    {
+      "id": 6,
+      "comp": 2,
+      "case": 2,
+      "inp": "OPA1",
+      "inn": "DAC1",
+      "stim": "PC2",
+      "ref": null,
+      "sign": 1,
+      "offset": false,
+      "delay": false,
+      "dac_code": 1024
+    },
+    {
+      "id": 7,
+      "comp": 2,
+      "case": 3,
+      "inp": "OPA2",
+      "inn": "DAC2",
+      "stim": "PA1",
+      "ref": null,
+      "sign": 1,
+      "offset": false,
+      "delay": false,
+      "dac_code": 1024
+    },
+    {
+      "id": 8,
+      "comp": 2,
+      "case": 4,
+      "inp": "COMP1_INP2",
+      "inn": "PA0",
+      "stim": "PC0",
+      "ref": "PA0",
+      "sign": 1,
+      "offset": false,
+      "delay": false,
+      "dac_code": null
+    },
+    {
+      "id": 9,
+      "comp": 2,
+      "case": 5,
+      "inp": "TS",
+      "inn": "PA0",
+      "stim": "PA0",
+      "ref": null,
+      "sign": -1,
+      "offset": false,
+      "delay": false,
+      "dac_code": null
+    },
+    {
+      "id": 10,
+      "comp": 3,
+      "case": 1,
+      "inp": "PA5",
+      "inn": "PA6",
+      "stim": "PA5",
+      "ref": "PA6",
+      "sign": 1,
+      "offset": true,
+      "delay": true,
+      "dac_code": null
+    },
+    {
+      "id": 11,
+      "comp": 3,
+      "case": 2,
+      "inp": "PA4",
+      "inn": "DAC1",
+      "stim": "PA4",
+      "ref": null,
+      "sign": 1,
+      "offset": false,
+      "delay": false,
+      "dac_code": 1024
+    },
+    {
+      "id": 12,
+      "comp": 3,
+      "case": 3,
+      "inp": "PD5",
+      "inn": "DAC2",
+      "stim": "PD5",
+      "ref": null,
+      "sign": 1,
+      "offset": false,
+      "delay": false,
+      "dac_code": 1024
+    },
+    {
+      "id": 13,
+      "comp": 3,
+      "case": 4,
+      "inp": "OPA3",
+      "inn": "PA0",
+      "stim": "PA5",
+      "ref": "PA0",
+      "sign": 1,
+      "offset": false,
+      "delay": false,
+      "dac_code": null
+    },
+    {
+      "id": 14,
+      "comp": 3,
+      "case": 5,
+      "inp": "TS",
+      "inn": "PA0",
+      "stim": "PA0",
+      "ref": null,
+      "sign": -1,
+      "offset": false,
+      "delay": false,
+      "dac_code": null
+    },
+    {
+      "id": 15,
+      "comp": 4,
+      "case": 1,
+      "inp": "PC4",
+      "inn": "PC5",
+      "stim": "PC4",
+      "ref": "PC5",
+      "sign": 1,
+      "offset": true,
+      "delay": true,
+      "dac_code": null
+    },
+    {
+      "id": 16,
+      "comp": 4,
+      "case": 2,
+      "inp": "OPA3",
+      "inn": "DAC1",
+      "stim": "PA5",
+      "ref": null,
+      "sign": 1,
+      "offset": false,
+      "delay": false,
+      "dac_code": 1024
+    },
+    {
+      "id": 17,
+      "comp": 4,
+      "case": 3,
+      "inp": "OPA4",
+      "inn": "DAC2",
+      "stim": "PB0",
+      "ref": null,
+      "sign": 1,
+      "offset": false,
+      "delay": false,
+      "dac_code": 1024
+    },
+    {
+      "id": 18,
+      "comp": 4,
+      "case": 4,
+      "inp": "COMP3_INP2",
+      "inn": "PA0",
+      "stim": "PD5",
+      "ref": "PA0",
+      "sign": 1,
+      "offset": false,
+      "delay": false,
+      "dac_code": null
+    },
+    {
+      "id": 19,
+      "comp": 4,
+      "case": 5,
+      "inp": "TS",
+      "inn": "PA0",
+      "stim": "PA0",
+      "ref": null,
+      "sign": -1,
+      "offset": false,
+      "delay": false,
+      "dac_code": null
+    }
+  ],
+  "date": "2026-11-05",
+  "reference_prg": "D:/Codex/TEMP/L_PY32F090C1BTH_25C_V01_00_8SS100_FT/L_PY32F090C1BTH_25C_V01_00_8SS100_FT.prg",
+  "reference_prg_sha256": "6eb77a2cbe75ef3d19e18de91bef28ccf67cba32eb33db71fcf6f0a25061bd96",
+  "required_function_pins": [
+    {
+      "case": 1,
+      "comp": 1,
+      "inp": "PC2",
+      "inn": "PC3",
+      "pins": [
+        "PC2",
+        "PC3",
+        "PD1"
+      ],
+      "codes": [
+        50,
+        51,
+        65
+      ]
+    },
+    {
+      "case": 2,
+      "comp": 1,
+      "inp": "PC1",
+      "inn": "DAC1",
+      "pins": [
+        "PC1",
+        "PD1"
+      ],
+      "codes": [
+        49,
+        65
+      ]
+    },
+    {
+      "case": 3,
+      "comp": 1,
+      "inp": "PC0",
+      "inn": "DAC2",
+      "pins": [
+        "PC0",
+        "PD1"
+      ],
+      "codes": [
+        48,
+        65
+      ]
+    },
+    {
+      "case": 4,
+      "comp": 1,
+      "inp": "OPA1",
+      "inn": "PA0",
+      "pins": [
+        "PC2",
+        "PA0",
+        "PD1"
+      ],
+      "codes": [
+        50,
+        16,
+        65
+      ]
+    },
+    {
+      "case": 5,
+      "comp": 1,
+      "inp": "TS",
+      "inn": "PA0",
+      "pins": [
+        "PA0",
+        "PD1"
+      ],
+      "codes": [
+        16,
+        65
+      ]
+    },
+    {
+      "case": 6,
+      "comp": 2,
+      "inp": "PA1",
+      "inn": "PA2",
+      "pins": [
+        "PA1",
+        "PA2",
+        "PD1"
+      ],
+      "codes": [
+        17,
+        18,
+        65
+      ]
+    },
+    {
+      "case": 7,
+      "comp": 2,
+      "inp": "OPA1",
+      "inn": "DAC1",
+      "pins": [
+        "PC2",
+        "PD1"
+      ],
+      "codes": [
+        50,
+        65
+      ]
+    },
+    {
+      "case": 8,
+      "comp": 2,
+      "inp": "OPA2",
+      "inn": "DAC2",
+      "pins": [
+        "PA1",
+        "PD1"
+      ],
+      "codes": [
+        17,
+        65
+      ]
+    },
+    {
+      "case": 9,
+      "comp": 2,
+      "inp": "COMP1_INP2",
+      "inn": "PA0",
+      "pins": [
+        "PC0",
+        "PA0",
+        "PD1"
+      ],
+      "codes": [
+        48,
+        16,
+        65
+      ]
+    },
+    {
+      "case": 10,
+      "comp": 2,
+      "inp": "TS",
+      "inn": "PA0",
+      "pins": [
+        "PA0",
+        "PD1"
+      ],
+      "codes": [
+        16,
+        65
+      ]
+    },
+    {
+      "case": 11,
+      "comp": 3,
+      "inp": "PA5",
+      "inn": "PA6",
+      "pins": [
+        "PA5",
+        "PA6",
+        "PD1"
+      ],
+      "codes": [
+        21,
+        22,
+        65
+      ]
+    },
+    {
+      "case": 12,
+      "comp": 3,
+      "inp": "PA4",
+      "inn": "DAC1",
+      "pins": [
+        "PA4",
+        "PD1"
+      ],
+      "codes": [
+        20,
+        65
+      ]
+    },
+    {
+      "case": 13,
+      "comp": 3,
+      "inp": "PD5",
+      "inn": "DAC2",
+      "pins": [
+        "PD5",
+        "PD1"
+      ],
+      "codes": [
+        69,
+        65
+      ]
+    },
+    {
+      "case": 14,
+      "comp": 3,
+      "inp": "OPA3",
+      "inn": "PA0",
+      "pins": [
+        "PA5",
+        "PA0",
+        "PD1"
+      ],
+      "codes": [
+        21,
+        16,
+        65
+      ]
+    },
+    {
+      "case": 15,
+      "comp": 3,
+      "inp": "TS",
+      "inn": "PA0",
+      "pins": [
+        "PA0",
+        "PD1"
+      ],
+      "codes": [
+        16,
+        65
+      ]
+    },
+    {
+      "case": 16,
+      "comp": 4,
+      "inp": "PC4",
+      "inn": "PC5",
+      "pins": [
+        "PC4",
+        "PC5",
+        "PD1"
+      ],
+      "codes": [
+        52,
+        53,
+        65
+      ]
+    },
+    {
+      "case": 17,
+      "comp": 4,
+      "inp": "OPA3",
+      "inn": "DAC1",
+      "pins": [
+        "PA5",
+        "PD1"
+      ],
+      "codes": [
+        21,
+        65
+      ]
+    },
+    {
+      "case": 18,
+      "comp": 4,
+      "inp": "OPA4",
+      "inn": "DAC2",
+      "pins": [
+        "PB0",
+        "PD1"
+      ],
+      "codes": [
+        32,
+        65
+      ]
+    },
+    {
+      "case": 19,
+      "comp": 4,
+      "inp": "COMP3_INP2",
+      "inn": "PA0",
+      "pins": [
+        "PD5",
+        "PA0",
+        "PD1"
+      ],
+      "codes": [
+        69,
+        16,
+        65
+      ]
+    },
+    {
+      "case": 20,
+      "comp": 4,
+      "inp": "TS",
+      "inn": "PA0",
+      "pins": [
+        "PA0",
+        "PD1"
+      ],
+      "codes": [
+        16,
+        65
+      ]
+    }
+  ],
+  "coverage_status": "User-confirmed physical-pad coverage; absent external pads skipped. Four offset, four delay and both windows share R1/C1/C2 pins; candidate hardware validation required.",
+  "FUNC_format": "Aligned labels/vectors, repeated vertical pin guide, per-CASE comments; no semantic changes.",
+  "common_routes": [
+    {
+      "comp": 1,
+      "p": "PA1",
+      "n": "PA0",
+      "cfg": "PT104_FT_COMP1_WIN_PA1_PA0",
+      "pins": [
+        "PA1",
+        "PA0",
+        "PD1"
+      ],
+      "why": "WINMODE共享COMP2正输入，三封装均用PA1/PA0"
+    },
+    {
+      "comp": 2,
+      "p": "PA1",
+      "n": "PA2",
+      "cfg": "PT104_FT_COMP2_PA1_PA2",
+      "pins": [
+        "PA1",
+        "PA2",
+        "PD1"
+      ],
+      "why": "直接外部输入"
+    },
+    {
+      "comp": 3,
+      "p": "PA5",
+      "n": "PA6",
+      "cfg": "PT104_FT_COMP3_PA5_PA6",
+      "pins": [
+        "PA5",
+        "PA6",
+        "PD1"
+      ],
+      "why": "直接外部输入"
+    },
+    {
+      "comp": 4,
+      "p": "PB0",
+      "n": "PA0",
+      "cfg": "PT104_FT_COMP4_OPA4_PA0_REF",
+      "pins": [
+        "PB0",
+        "PA0",
+        "PB10",
+        "PD1"
+      ],
+      "why": "OPA4固定参考，PB10实测其实际输出；PA0两点卡限"
+    }
+  ],
+  "common_windows": [
+    {
+      "pair": 12,
+      "vin": "PA1",
+      "low": "PA0",
+      "high": "PA2",
+      "outs": [
+        "PD1",
+        "PA7"
+      ]
+    },
+    {
+      "pair": 34,
+      "vin": "PB0",
+      "low": "PA6",
+      "high": "PA0",
+      "outs": [
+        "PB2",
+        "PD1"
+      ]
+    }
+  ],
+  "groups": {
+    "COMP_STIM_PINS": [
+      "PC2",
+      "PC3",
+      "PC1",
+      "PC0",
+      "PA0",
+      "PA1",
+      "PA2",
+      "PA5",
+      "PA6",
+      "PA4",
+      "PD5",
+      "PC4",
+      "PC5",
+      "PB0"
+    ],
+    "COMP_ALL_USED": [
+      "PC2",
+      "PC3",
+      "PC1",
+      "PC0",
+      "PA0",
+      "PA1",
+      "PA2",
+      "PA5",
+      "PA6",
+      "PA4",
+      "PD5",
+      "PC4",
+      "PC5",
+      "PB0",
+      "PD1",
+      "PA7",
+      "PB2",
+      "PB10"
+    ],
+    "COMP_OFFSET_PINS": [
+      "PA0",
+      "PA1",
+      "PA2",
+      "PA5",
+      "PA6",
+      "PB0",
+      "PB10"
+    ]
+  }
+}

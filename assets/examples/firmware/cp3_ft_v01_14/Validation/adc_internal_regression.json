@@ -1,0 +1,384 @@
+{
+  "result": "PASS",
+  "AXF_sha256": "a30175a5b6d0cac1c4bf795fd98a1e760a5b845809123f5154c650eb8fc858f4",
+  "successful_cases": 69,
+  "cases": [
+    {
+      "ADC": 1,
+      "channel": 0,
+      "count": 1
+    },
+    {
+      "ADC": 1,
+      "channel": 0,
+      "count": 10
+    },
+    {
+      "ADC": 1,
+      "channel": 0,
+      "count": 16
+    },
+    {
+      "ADC": 1,
+      "channel": 1,
+      "count": 1
+    },
+    {
+      "ADC": 1,
+      "channel": 1,
+      "count": 10
+    },
+    {
+      "ADC": 1,
+      "channel": 1,
+      "count": 16
+    },
+    {
+      "ADC": 1,
+      "channel": 2,
+      "count": 1
+    },
+    {
+      "ADC": 1,
+      "channel": 2,
+      "count": 10
+    },
+    {
+      "ADC": 1,
+      "channel": 2,
+      "count": 16
+    },
+    {
+      "ADC": 1,
+      "channel": 3,
+      "count": 1
+    },
+    {
+      "ADC": 1,
+      "channel": 3,
+      "count": 10
+    },
+    {
+      "ADC": 1,
+      "channel": 3,
+      "count": 16
+    },
+    {
+      "ADC": 1,
+      "channel": 12,
+      "count": 1
+    },
+    {
+      "ADC": 1,
+      "channel": 12,
+      "count": 10
+    },
+    {
+      "ADC": 1,
+      "channel": 12,
+      "count": 16
+    },
+    {
+      "ADC": 1,
+      "channel": 13,
+      "count": 1
+    },
+    {
+      "ADC": 1,
+      "channel": 13,
+      "count": 10
+    },
+    {
+      "ADC": 1,
+      "channel": 13,
+      "count": 16
+    },
+    {
+      "ADC": 1,
+      "channel": 14,
+      "count": 1
+    },
+    {
+      "ADC": 1,
+      "channel": 14,
+      "count": 10
+    },
+    {
+      "ADC": 1,
+      "channel": 14,
+      "count": 16
+    },
+    {
+      "ADC": 2,
+      "channel": 0,
+      "count": 1
+    },
+    {
+      "ADC": 2,
+      "channel": 0,
+      "count": 10
+    },
+    {
+      "ADC": 2,
+      "channel": 0,
+      "count": 16
+    },
+    {
+      "ADC": 2,
+      "channel": 1,
+      "count": 1
+    },
+    {
+      "ADC": 2,
+      "channel": 1,
+      "count": 10
+    },
+    {
+      "ADC": 2,
+      "channel": 1,
+      "count": 16
+    },
+    {
+      "ADC": 2,
+      "channel": 2,
+      "count": 1
+    },
+    {
+      "ADC": 2,
+      "channel": 2,
+      "count": 10
+    },
+    {
+      "ADC": 2,
+      "channel": 2,
+      "count": 16
+    },
+    {
+      "ADC": 2,
+      "channel": 3,
+      "count": 1
+    },
+    {
+      "ADC": 2,
+      "channel": 3,
+      "count": 10
+    },
+    {
+      "ADC": 2,
+      "channel": 3,
+      "count": 16
+    },
+    {
+      "ADC": 2,
+      "channel": 9,
+      "count": 1
+    },
+    {
+      "ADC": 2,
+      "channel": 9,
+      "count": 10
+    },
+    {
+      "ADC": 2,
+      "channel": 9,
+      "count": 16
+    },
+    {
+      "ADC": 2,
+      "channel": 10,
+      "count": 1
+    },
+    {
+      "ADC": 2,
+      "channel": 10,
+      "count": 10
+    },
+    {
+      "ADC": 2,
+      "channel": 10,
+      "count": 16
+    },
+    {
+      "ADC": 2,
+      "channel": 11,
+      "count": 1
+    },
+    {
+      "ADC": 2,
+      "channel": 11,
+      "count": 10
+    },
+    {
+      "ADC": 2,
+      "channel": 11,
+      "count": 16
+    },
+    {
+      "ADC": 2,
+      "channel": 12,
+      "count": 1
+    },
+    {
+      "ADC": 2,
+      "channel": 12,
+      "count": 10
+    },
+    {
+      "ADC": 2,
+      "channel": 12,
+      "count": 16
+    },
+    {
+      "ADC": 2,
+      "channel": 13,
+      "count": 1
+    },
+    {
+      "ADC": 2,
+      "channel": 13,
+      "count": 10
+    },
+    {
+      "ADC": 2,
+      "channel": 13,
+      "count": 16
+    },
+    {
+      "ADC": 2,
+      "channel": 14,
+      "count": 1
+    },
+    {
+      "ADC": 2,
+      "channel": 14,
+      "count": 10
+    },
+    {
+      "ADC": 2,
+      "channel": 14,
+      "count": 16
+    },
+    {
+      "ADC": 3,
+      "channel": 0,
+      "count": 1
+    },
+    {
+      "ADC": 3,
+      "channel": 0,
+      "count": 10
+    },
+    {
+      "ADC": 3,
+      "channel": 0,
+      "count": 16
+    },
+    {
+      "ADC": 3,
+      "channel": 1,
+      "count": 1
+    },
+    {
+      "ADC": 3,
+      "channel": 1,
+      "count": 10
+    },
+    {
+      "ADC": 3,
+      "channel": 1,
+      "count": 16
+    },
+    {
+      "ADC": 3,
+      "channel": 2,
+      "count": 1
+    },
+    {
+      "ADC": 3,
+      "channel": 2,
+      "count": 10
+    },
+    {
+      "ADC": 3,
+      "channel": 2,
+      "count": 16
+    },
+    {
+      "ADC": 3,
+      "channel": 3,
+      "count": 1
+    },
+    {
+      "ADC": 3,
+      "channel": 3,
+      "count": 10
+    },
+    {
+      "ADC": 3,
+      "channel": 3,
+      "count": 16
+    },
+    {
+      "ADC": 3,
+      "channel": 18,
+      "count": 1
+    },
+    {
+      "ADC": 3,
+      "channel": 18,
+      "count": 10
+    },
+    {
+      "ADC": 3,
+      "channel": 18,
+      "count": 16
+    },
+    {
+      "ADC": 3,
+      "channel": 19,
+      "count": 1
+    },
+    {
+      "ADC": 3,
+      "channel": 19,
+      "count": 10
+    },
+    {
+      "ADC": 3,
+      "channel": 19,
+      "count": 16
+    }
+  ],
+  "faults_rejected": [
+    "source_enable_blocked ADC1CH0",
+    "source_enable_blocked ADC1CH12",
+    "source_enable_blocked ADC1CH13",
+    "source_enable_blocked ADC2CH9",
+    "source_enable_blocked ADC2CH10",
+    "source_enable_blocked ADC2CH11",
+    "source_enable_blocked ADC2CH12",
+    "source_enable_blocked ADC2CH13",
+    "source_enable_blocked ADC2CH14",
+    "source_enable_blocked ADC3CH18",
+    "clock_route_blocked",
+    "clock_mode_blocked",
+    "sample_time_blocked",
+    "settle_timer_stuck",
+    "VCC3_EN write blocked ADC1CH14",
+    "VCC3_EN write blocked ADC3CH19",
+    "unsupported ADC1CH15",
+    "unsupported ADC2CH15",
+    "unsupported ADC3CH20",
+    "OPA input missing from FT",
+    "OPA input conflicts with FT trigger",
+    "HSI16 trim absent: preserve first error in descriptor"
+  ],
+  "implemented_internal_channels": 23,
+  "ADC_clock_hz": 16000000,
+  "sample_time_code": 6,
+  "DAC12_bits": 12,
+  "DAC34_bits": 8,
+  "ADC_CPU_DR_reads": 0,
+  "CPU_sample_writes": 0,
+  "scope": "Actual ARM configuration and DMA handoff, synthetic peripheral/stimulus model; no analog or silicon proof"
+}

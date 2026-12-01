@@ -1,0 +1,110 @@
+{
+  "result": "PASS",
+  "AXF_sha256": "29ad949e2369ab7d9c230a6972d5fcf5f02facebd0e6a6417ca10827c9d459d4",
+  "positive": [
+    {
+      "level": 1,
+      "initial_PVDO": 0,
+      "transitions": 64,
+      "diag": "0xe013100"
+    },
+    {
+      "level": 1,
+      "initial_PVDO": 1,
+      "transitions": 64,
+      "diag": "0xe013100"
+    },
+    {
+      "level": 2,
+      "initial_PVDO": 0,
+      "transitions": 64,
+      "diag": "0xe023100"
+    },
+    {
+      "level": 2,
+      "initial_PVDO": 1,
+      "transitions": 64,
+      "diag": "0xe023100"
+    },
+    {
+      "level": 3,
+      "initial_PVDO": 0,
+      "transitions": 64,
+      "diag": "0xe033100"
+    },
+    {
+      "level": 3,
+      "initial_PVDO": 1,
+      "transitions": 64,
+      "diag": "0xe033100"
+    },
+    {
+      "level": 4,
+      "initial_PVDO": 0,
+      "transitions": 64,
+      "diag": "0xe043100"
+    },
+    {
+      "level": 4,
+      "initial_PVDO": 1,
+      "transitions": 64,
+      "diag": "0xe043100"
+    },
+    {
+      "level": 5,
+      "initial_PVDO": 0,
+      "transitions": 64,
+      "diag": "0xe053100"
+    },
+    {
+      "level": 5,
+      "initial_PVDO": 1,
+      "transitions": 64,
+      "diag": "0xe053100"
+    },
+    {
+      "level": 6,
+      "initial_PVDO": 0,
+      "transitions": 64,
+      "diag": "0xe063100"
+    },
+    {
+      "level": 6,
+      "initial_PVDO": 1,
+      "transitions": 64,
+      "diag": "0xe063100"
+    },
+    {
+      "level": 7,
+      "initial_PVDO": 0,
+      "transitions": 64,
+      "diag": "0xe073100"
+    },
+    {
+      "level": 7,
+      "initial_PVDO": 1,
+      "transitions": 64,
+      "diag": "0xe073100"
+    }
+  ],
+  "rejected": [
+    "invalid_level_0",
+    "invalid_level_8",
+    "invalid_level_255",
+    "locked",
+    "config_blocked",
+    "no_timer",
+    "sender_high",
+    "trim_erased",
+    "no_hsi",
+    "missing_level_waits_without_output"
+  ],
+  "frame": "01 0E level01..07,PD10 receive; PD10/PC1 continuous state",
+  "total_following_samples": 896,
+  "reserved_pins_unchanged": true,
+  "FT_page_not_read": true,
+  "PVD_filter_disabled": true,
+  "PVDL_not_written": true,
+  "generic_PASS_not_published": true,
+  "scope": "Actual linked ARM dispatcher/configuration/timer/GPIO with synthetic byte input and PVDO. No analog threshold/current/pad-timing or ATE compiler proof."
+}

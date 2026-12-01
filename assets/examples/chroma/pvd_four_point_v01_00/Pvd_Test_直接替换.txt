@@ -1,0 +1,82 @@
+// CP3 V01_14 collection PVD. Chroma direct replacement, 2026-11-24.
+// Keep existing POWER_ON/POWER_OFF, VCC_MAX, SHMOO_LVL and TEST_NUM definitions.
+// Trigger PAT=PA0/TS1=200ns; FT[1FFF1904] must be48000000.
+// Four fixed voltage points qualify the threshold window; they do not measure an exact trip voltage.
+// HH means VCC below PVD threshold, LL means above. Neither state alone is a generic PASS.
+
+PVD_POWER_STEP(double vccVolt)
+{
+  // Preserve one continuous powered session and PVD hysteresis history.
+  // Do not call POWER_ON/OFF, RST_LVL or pulse NRST between these four points.
+  FORCE_V_MLDPS(VCC6,vccVolt,@6V,@500mA,200mA,NORM,ON,2mS);
+  FORCE_V_MLDPS(VCC_QSPI,vccVolt,@6V,@500mA,200mA,NORM,ON,2mS);
+  FORCE_V_MLDPS(VREFP,vccVolt,@6V,@500mA,200mA,NORM,ON,2mS);
+  FORCE_V_MLDPS(VCCA,vccVolt,@6V,@500mA,200mA,NORM,ON,2mS);
+  SET_LEVELN(SHMOO_LVL,IO_ALLPINS,0.0V,vccVolt,vccVolt*0.45,vccVolt*0.55,0uA,0uA,vccVolt*0.5,,);
+  LEVELS(SHMOO_LVL,3mS);
+  WAIT(10mS);  // Retained baseline supply/level settle budget, not a qualified minimum.
+}
+
+Pvd_Test()
+{
+  TEST_NUM=22800;
+  TEST_NO(TEST_NUM); DATALOG_MSG="Pvd_Test_CP3_V01_14";
+  double pvd_v[7][4]={{2.8700,2.7300,2.8300,2.9700},{3.0200,2.8800,2.9800,3.1200},{3.2700,3.1300,3.2300,3.3700},{3.7200,3.5800,3.6800,3.8200},{3.9700,3.8300,3.9300,4.0700},{4.2200,4.0800,4.1800,4.3200},{4.4700,4.3300,4.4300,4.5700}};
+  int pvd_snd[7]={1,2,3,4,5,6,7};
+  char snd_st[64],snd_sp[64],pvd_log[64];
+
+  for(int item=0;item<7;item++)
+  {
+    // Default follows all seven active cases in the existing workbook.
+    // To run only levels1 and7, uncomment the next line without changing the voltage table:
+    // if(item!=0 && item!=6) continue;
+    POWER_ON(VCC_MAX);
+
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="PVD_Trigger_HL_5mS";
+    JUDGE_PAT(Trigger_HL_5mS,__Trigger_HL_5mS);
+
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="PVD_Send_01";
+    JUDGE_PAT(Trigger_Send:S01_ST,Trigger_Send:S01_SP);
+    WAIT(500uS);
+
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="PVD_Send_0E";
+    JUDGE_PAT(Trigger_Send:S0E_ST,Trigger_Send:S0E_SP);
+    WAIT(200uS);
+
+    sprintf(snd_st,"Trigger_Send:S%02X_ST",pvd_snd[item]);
+    sprintf(snd_sp,"Trigger_Send:S%02X_SP",pvd_snd[item]);
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG=snd_st;
+    JUDGE_PAT(S:snd_st,S:snd_sp);
+    WAIT(1mS);  // Firmware PVD configuration/settle; no old100ms delay.
+
+    PVD_POWER_STEP(pvd_v[item][0]);
+    TEST_NUM++;
+    sprintf(pvd_log,"PVD:L%d:P1_DOWN_MAX:LL",pvd_snd[item]);
+    TEST_NO(TEST_NUM); DATALOG_MSG=pvd_log;
+    JUDGE_PAT(PE3_PE5_Compare:LL_ST,PE3_PE5_Compare:LL_SP);
+
+    PVD_POWER_STEP(pvd_v[item][1]);
+    TEST_NUM++;
+    sprintf(pvd_log,"PVD:L%d:P2_DOWN_MIN:HH",pvd_snd[item]);
+    TEST_NO(TEST_NUM); DATALOG_MSG=pvd_log;
+    JUDGE_PAT(PE3_PE5_Compare:HH_ST,PE3_PE5_Compare:HH_SP);
+
+    PVD_POWER_STEP(pvd_v[item][2]);
+    TEST_NUM++;
+    sprintf(pvd_log,"PVD:L%d:P3_UP_MIN:HH",pvd_snd[item]);
+    TEST_NO(TEST_NUM); DATALOG_MSG=pvd_log;
+    JUDGE_PAT(PE3_PE5_Compare:HH_ST,PE3_PE5_Compare:HH_SP);
+
+    PVD_POWER_STEP(pvd_v[item][3]);
+    TEST_NUM++;
+    sprintf(pvd_log,"PVD:L%d:P4_UP_MAX:LL",pvd_snd[item]);
+    TEST_NO(TEST_NUM); DATALOG_MSG=pvd_log;
+    JUDGE_PAT(PE3_PE5_Compare:LL_ST,PE3_PE5_Compare:LL_SP);
+
+    POWER_OFF();
+  }
+}

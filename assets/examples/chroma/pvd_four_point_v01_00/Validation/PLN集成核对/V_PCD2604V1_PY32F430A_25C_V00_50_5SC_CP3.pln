@@ -1,0 +1,4394 @@
+////////////////////////////////////////////////////////////////////////////////////////////////
+// UPDATE LOG
+// V00_50 version
+//
+////////////////////////////////////////////////////////////////////////////////////////////////
+
+// Fixed Program Baseline
+#include <time.h>
+#include <math.h>
+#include <stdint.h>
+
+SET_DEC_FILE ".\PAT\pin.dec"
+
+// Fixed Program Baseline
+const int MAX_SITE = 5;
+
+GLOBAL int LIST_TEST_TIME = 0;
+
+int BIT[64];
+int I,J,K;
+uint32_t TEMP;
+int TRIM_DIGIT;
+
+int TEST_NUM;
+int X_CO[MAX_SITE],Y_CO[MAX_SITE];
+
+bool VTEN_FLAG = false;
+
+char BUFF_W_P[32][2],BUFF_W_N[32][2],BUFF_R_P[32][2],BUFF_R_N[32][2];
+
+double VTE_Shift[MAX_SITE],VTP_Shift[MAX_SITE];
+
+int RST_LVL = 1;
+int MIN_LVL = 2;
+int TYP_LVL = 3;
+int MAX_LVL = 4;
+
+VOLTAGE VCC_MIN = 2.7V;
+VOLTAGE VCC_TYP = 3.3V;
+VOLTAGE VCC_MAX = 5.5V;
+
+// Voltage/Timing baseline
+
+TIME FSCLK_TYP = 200nS;
+TIME FSCLK_500K = 2000nS;
+
+TIME FSCLK_ERASE = 560nS;
+TIME FSCLK_PGM = 200nS;
+
+// Typed runtime declarations
+// Build UID variables
+char LOT_ID[32];
+int WAFER_SLOT;
+char WAFERID[32];
+
+// Trim DAC final
+int HSI_16M_DAC_FINAL[MAX_SITE],HSI_24M_DAC_FINAL[MAX_SITE],HSI_48M_DAC_FINAL[MAX_SITE],HSI_8M_DAC_FINAL[MAX_SITE];
+int IREF1U_DAC_FINAL[MAX_SITE],ISA_DAC_FINAL[MAX_SITE],VBL_DAC_FINAL[MAX_SITE],VCSL_DAC_FINAL[MAX_SITE];
+int VNEG2_DAC_FINAL[MAX_SITE],VNEGE_DAC_FINAL[MAX_SITE],VNEGP_DAC_FINAL[MAX_SITE],VPOSE_DAC_FINAL[MAX_SITE];
+
+
+// Addr Map page: trim1
+int REG_ANA_IP_TRIM0[MAX_SITE],REG_ANA_IP_TRIM1[MAX_SITE],REG_ANA_IP_TRIM2[MAX_SITE],REG_ANA_MUX_TRIM0[MAX_SITE];
+int REG_ANA_MUX_TRIM1[MAX_SITE],REG_ANA_MUX_TRIM2[MAX_SITE],REG_ANA_MUX_TRIM3[MAX_SITE],REG_ANA_MUX_TRIM4[MAX_SITE];
+int REG_ANA_MUX_TRIM5[MAX_SITE],REG_CLK_TRIM0[MAX_SITE],REG_CLK_TRIM1[MAX_SITE],REG_CLK_TRIM2[MAX_SITE];
+int REG_CLK_TRIM3[MAX_SITE],REG_PMU_TRIM0[MAX_SITE],REG_PMU_TRIM1[MAX_SITE],REG_PMU_TRIM2[MAX_SITE];
+int REG_PMU_TRIM3[MAX_SITE];
+
+// Addr Map page: trim0
+int REG_FLASH_OP0[MAX_SITE],REG_FLASH_OP1[MAX_SITE],REG_FLASH_OP2[MAX_SITE],REG_FLASH_OP3[MAX_SITE];
+int REG_FLASH_OP4[MAX_SITE],REG_FLASH_OP5[MAX_SITE],REG_FLASH_OP6[MAX_SITE],REG_FLASH_OP7[MAX_SITE];
+int REG_FLASH_OPVR0[MAX_SITE],REG_FLASH_OPVR1[MAX_SITE],REG_FLASH_OPVR2[MAX_SITE],REG_FLASH_OPVR3[MAX_SITE];
+int REG_FLASH_OPVR4[MAX_SITE],REG_FLASH_OPVR5[MAX_SITE];
+
+// Addr Map page: uid
+int REG_HSI_16M_TRIM[MAX_SITE],REG_HSI_24M_TRIM[MAX_SITE],REG_HSI_48M_TRIM[MAX_SITE],REG_HSI_8M_TRIM[MAX_SITE];
+int REG_TS_125C_VERIFY[MAX_SITE],REG_TS_30C_VERIFY[MAX_SITE],REG_VREFBUF1P024_VERIFY[MAX_SITE],REG_VREFBUF2P048_VERIFY[MAX_SITE];
+int REG_VREFBUF2P5_VERIFY[MAX_SITE],REG_VREFBUF2P9_VERIFY[MAX_SITE],REG_VREFBUF4P096_VERIFY[MAX_SITE],REG_VREFINT_VERIFY[MAX_SITE];
+
+// Addr Map page: factory23
+int REG_REDRA_CFG0[MAX_SITE],REG_REDRA_CFG1[MAX_SITE],REG_REDRA_CFG2[MAX_SITE],REG_REDRA_CFG3[MAX_SITE];
+int REG_REDRA_CFG4[MAX_SITE],REG_REDRA_CFG5[MAX_SITE],REG_REDRA_CFG6[MAX_SITE],REG_REDRA_CFG7[MAX_SITE];
+
+LUINT CP2_BAKEID_NEEDS_WRITE;
+int SHMOO_LVL = 5;
+int CP_VERNO=1;
+int PROJECT_NAME=102;
+int PROJECT_VERSION=26;
+int TESTING_HOUSE_ID=86;
+int CP1_VERSION=0;
+int CP2_VERSION=80;
+uint32_t BUILD_UID_CP3_LOT0[MAX_SITE];
+uint32_t BUILD_UID_CP3_LOT1[MAX_SITE];
+uint32_t BUILD_UID_CP3_UID_XY[MAX_SITE];
+uint32_t BUILD_UID_CP3_UID_INFO[MAX_SITE];
+uint32_t BUILD_UID_CP3_CP_VER[MAX_SITE];
+uint32_t BUILD_UID_CP3_CP12_ID[MAX_SITE];
+uint32_t BUILD_UID_CP3_CP34_ID[MAX_SITE];
+uint32_t BUILD_UID_CP3_PROJECT[MAX_SITE];
+int LOAD_ID_FLAG;
+// Schedule bin routing
+HW_BIN_DEF
+{
+  all_pass = 1;
+  hw_Os_Test              =!3;
+  hw_Read_Cp2_Bakeid      =!6;
+  hw_Check_Cp2Id          =!9;
+  hw_Vte_Ckb_Bake_Margin  =!4;
+  hw_Vtp_Ckb_Bake_Margin  =!5;
+  hw_Vte_Ckb_Bake_Verify  =!4;
+  hw_Vtp_Ckb_Bake_Verify  =!5;
+  hw_Pgm_Cp2_Bakeid       =!6;
+  hw_Trimdata_Read        =!7;
+  hw_Hsi_Pre_Check_Verify =!11;
+  hw_Hsi_8M_Trim          =!12;
+  hw_Hsi_16M_Trim         =!12;
+  hw_Hsi_24M_Trim         =!12;
+  hw_Hsi_48M_Trim         =!12;
+  hw_Dc_Leakage_Test      =!22;
+  hw_Dc_Volvoh_Test       =!24;
+  hw_Dc_Rpdrpu_Test       =!23;
+  hw_Dc_Vihvil_Test       =!25;
+  hw_Download_Code        =!14;
+  hw_Power_Test           =!31;
+  hw_Clock_Check_Test     =!15;
+  hw_Hse_Test             =!20;
+  hw_Lse_Test             =!19;
+  hw_Rcc_Freq_Test        =!32;
+  hw_Pll_Test             =!16;
+  hw_Adc_Test             =!26;
+  hw_Opa_Test             =!41;
+  hw_Dac_Test             =!27;
+  hw_Pvd_Test             =!29;
+  hw_Rcc_Test             =!32;
+  hw_Rtc_Test             =!33;
+  hw_Trimdata_Write       =!10;
+  hw_Initialization       =!39;
+  hw_Trimdata_Rewrite     =!59;
+  hw_Pgm_Cp3Id_Read       =!60;
+  hw_Debug                =!250;
+
+  fail_last_item_test =!255;
+}
+
+SW_BIN_DEF
+{
+  all_pass = 1;
+  sw_Os_Test              =!3;
+  sw_Read_Cp2_Bakeid      =!4;
+  sw_Check_Cp2Id          =!5;
+  sw_Vte_Ckb_Bake_Margin  =!6;
+  sw_Vtp_Ckb_Bake_Margin  =!7;
+  sw_Vte_Ckb_Bake_Verify  =!8;
+  sw_Vtp_Ckb_Bake_Verify  =!9;
+  sw_Pgm_Cp2_Bakeid       =!10;
+  sw_Trimdata_Read        =!11;
+  sw_Hsi_Pre_Check_Verify =!12;
+  sw_Hsi_8M_Trim          =!13;
+  sw_Hsi_16M_Trim         =!14;
+  sw_Hsi_24M_Trim         =!15;
+  sw_Hsi_48M_Trim         =!16;
+  sw_Dc_Leakage_Test      =!17;
+  sw_Dc_Volvoh_Test       =!18;
+  sw_Dc_Rpdrpu_Test       =!19;
+  sw_Dc_Vihvil_Test       =!20;
+  sw_Download_Code        =!21;
+  sw_Power_Test           =!22;
+  sw_Clock_Check_Test     =!23;
+  sw_Hse_Test             =!24;
+  sw_Lse_Test             =!25;
+  sw_Rcc_Freq_Test        =!26;
+  sw_Pll_Test             =!27;
+  sw_Adc_Test             =!28;
+  sw_Opa_Test             =!31;
+  sw_Dac_Test             =!32;
+  sw_Pvd_Test             =!33;
+  sw_Rcc_Test             =!34;
+  sw_Rtc_Test             =!35;
+  sw_Trimdata_Write       =!36;
+  sw_Initialization       =!37;
+  sw_Trimdata_Rewrite     =!38;
+  sw_Pgm_Cp3Id_Read       =!39;
+  sw_Debug                =!250;
+
+  fail_last_item_test =!255;
+}
+
+// Voltage/Timing baseline
+TIME FSCLK_50K = 20000nS;
+int VPOSP_DAC_FINAL[MAX_SITE],VREF0P8_ABS_DAC_FINAL[MAX_SITE],HSI_VREGA_DAC_FINAL[MAX_SITE];
+set_hsi_vrega_trim_data(int* b)
+{
+  SOCKET_INC(FRZ_OFF)
+  {
+    TRIM_DIGIT=3-1;
+    TEMP=b[SOCKET];
+    for(J=0;J<=TRIM_DIGIT;J++){BIT[J]=TEMP%2;TEMP=TEMP/2;}
+    for(J=TRIM_DIGIT;J>=0;J--)
+    {
+      if(BIT[J]==0) WRITE_PAT_MEM(SOCKET,PD9,set_hsi_vrega_dac:a_data+TRIM_DIGIT-J,,"0");
+      else WRITE_PAT_MEM(SOCKET,PD9,set_hsi_vrega_dac:a_data+TRIM_DIGIT-J,,"1");
+    }
+  }
+  TEST_NUM++;
+  TEST_NO(TEST_NUM);DATALOG_MSG="set_hsi_vrega_dac";
+  JUDGE_PAT(set_hsi_vrega_dac,__set_hsi_vrega_dac);
+}
+Mbist_Test()
+{
+  TEST_NUM=10000;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Mbist_Test";
+
+  POWER_ON(VCC_TYP);
+  
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+  JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+  
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="set_all_final_vposp";
+  JUDGE_PAT(set_all_final_vposp,__set_all_final_vposp);
+  
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_erase_factory23";
+  JUDGE_PAT(fbist_page_erase_factory23,__fbist_page_erase_factory23);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_prog_factory23";
+  JUDGE_PAT(fbist_page_prog_factory23,__fbist_page_prog_factory23);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_read_factory23";
+  JUDGE_PAT(fbist_page_read_factory23,__fbist_page_read_factory23);
+  
+  POWER_OFF();
+  
+  POWER_ON(VCC_TYP);
+  
+// Insert into the Chroma scan function before JUDGE_PAT.
+  TIME fsclk_scan8 = 100nS;//TS8
+  RATEN(TS8, fsclk_scan8);
+  MARKERN(TS8, MBIST,    0ns,                 ,                        ,   0ns,      ,   fsclk_scan8*0.250,   fsclk_scan8*0.260);
+  MARKERN(TS8, PC0  ,    0ns,                 -1,                      ,   0ns,      ,   fsclk_scan8*0.200,   fsclk_scan8*0.225);
+
+
+  PIN_MODE(MBIST   , NRZ, WINDOW, ENABLE, IO_NRZ, NORM);
+  PIN_MODE(PC0     , NRZ, WINDOW, ENABLE, IO_NRZ, NORM);
+
+  TIME fsclk_scan9 = 100nS;//TS9
+  RATEN(TS9, fsclk_scan9);
+  MARKERN(TS9, MBIST,    0ns,                 ,                        ,   0ns,      ,   fsclk_scan9*0.250,   fsclk_scan9*0.260);
+  MARKERN(TS9, PC0  ,    fsclk_scan9*0.300,   fsclk_scan9*0.900,       ,   0ns,      ,   fsclk_scan9*0.250,   fsclk_scan9*0.260);
+
+  PIN_MODE(MBIST   , NRZ, WINDOW, ENABLE, IO_NRZ, NORM);
+  PIN_MODE(PC0     , RZ , WINDOW, ENABLE, IO_NRZ, NORM);
+
+  TIME fsclk_scan10 = 100nS;//TS10
+  RATEN(TS10, fsclk_scan10);
+  MARKERN(TS10, MBIST,    0ns,                 ,                        ,   0ns,      ,   fsclk_scan10*0.950,  fsclk_scan10*0.975);
+  MARKERN(TS10, PC0  ,    0ns,                 -1,                      ,   0ns,      ,   fsclk_scan8*0.200,   fsclk_scan8*0.225);
+
+  PIN_MODE(MBIST   , NRZ, WINDOW, ENABLE, IO_NRZ, NORM);
+  PIN_MODE(PC0     , NRZ, WINDOW, ENABLE, IO_NRZ, NORM);
+
+  PIN_MODE(PF1,FCLK,EDGE,MASK,IO_ON,OFF);
+  FRUN_CLK(PF1,62.50nS,0nS,31.25nS);
+  FRUN_CLK_MODE(PF1,1,0,ON);
+  
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="MemoryBist_P1";
+  JUDGE_PAT(MemoryBist_P1,__MemoryBist_P1);
+
+  
+  FRUN_CLK_MODE(PF1,1,0,OFF);
+
+  RELAY_ON(IO_ALLPINS,PDCL,2mS);
+
+  POWER_OFF();
+  
+  POWER_ON(VCC_TYP);
+  
+  PIN_MODE(IO_ALLPINS,NRZ,EDGE,ENABLE,IO_NRZ,OFF);
+  PIN_MODE(PD8,RZ,EDGE,ENABLE,IO_NRZ,OFF);
+  
+  RATEN(TS1,FSCLK_TYP);
+  MARKERN(TS1,IO_ALLPINS,0nS,0nS,,0nS,0nS,FSCLK_TYP*0.5,FSCLK_TYP);
+  MARKERN(TS1,PD8,FSCLK_TYP*0.25,FSCLK_TYP*0.75,,0nS,0nS,FSCLK_TYP*0.5,FSCLK_TYP);
+  
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode_ft";
+  JUDGE_PAT(enter_fbist_mode_ft,__enter_fbist_mode_ft);
+  
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_erase_factory23_ft";
+  JUDGE_PAT(fbist_page_erase_factory23_ft,__fbist_page_erase_factory23_ft);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_prog_factory23_ft";
+  JUDGE_PAT(fbist_page_prog_factory23_ft,__fbist_page_prog_factory23_ft);
+
+  POWER_OFF();
+  POWER_ON(VCC_TYP);
+  
+  RATEN(TS1,FSCLK_TYP);
+  MARKERN(TS1,IO_ALLPINS,0nS,0nS,,0nS,0nS,FSCLK_TYP*0.5,FSCLK_TYP);
+  MARKERN(TS1,PD8,FSCLK_TYP*0.25,FSCLK_TYP*0.75,,0nS,0nS,FSCLK_TYP*0.5,FSCLK_TYP);
+  
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+  JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+  
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_read_factory23_ft";
+  JUDGE_PAT(fbist_page_read_factory23_ft,__fbist_page_read_factory23_ft);
+  
+  POWER_OFF();
+  
+}
+START_UP()
+{
+  SET_LEVELN(RST_LVL,IO_ALLPINS,0V,0V,0V,0V,0mA,0mA,0V,,);
+  LEVELS(RST_LVL,3mS);
+  WAIT(20mS);
+
+  RATEN(TS1,FSCLK_TYP);
+  MARKERN(TS1,IO_ALLPINS,0nS,0nS,,0nS,0nS,FSCLK_TYP*0.5,FSCLK_TYP);
+  MARKERN(TS1,PD8,FSCLK_TYP*0.25,FSCLK_TYP*0.75,,0nS,0nS,FSCLK_TYP*0.5,FSCLK_TYP);
+  MARKERN(TS1,PE5,FSCLK_TYP*0.25,FSCLK_TYP*0.75,,0nS,0nS,FSCLK_TYP*0.5,FSCLK_TYP);
+
+  RATEN(TS2,FSCLK_500K);
+  MARKERN(TS2,IO_ALLPINS,0nS,0nS,,0nS,0nS,FSCLK_500K*0.5,FSCLK_500K);
+  MARKERN(TS2,PD8,FSCLK_500K*0.25,FSCLK_500K*0.75,,0nS,0nS,FSCLK_500K*0.5,FSCLK_500K);
+  MARKERN(TS2,PE5,FSCLK_500K*0.25,FSCLK_500K*0.75,,0nS,0nS,FSCLK_500K*0.5,FSCLK_500K);
+
+  RATEN(TS5,FSCLK_ERASE);
+  MARKERN(TS5,IO_ALLPINS,0nS,0nS,,0nS,0nS,FSCLK_ERASE*0.5,FSCLK_ERASE);
+  MARKERN(TS5,PD8,FSCLK_ERASE*0.25,FSCLK_ERASE*0.75,,0nS,0nS,FSCLK_ERASE*0.5,FSCLK_ERASE);
+
+  RATEN(TS6,FSCLK_PGM);
+  MARKERN(TS6,IO_ALLPINS,0nS,0nS,,0nS,0nS,FSCLK_PGM*0.5,FSCLK_PGM);
+  MARKERN(TS6,PD8,FSCLK_PGM*0.25,FSCLK_PGM*0.75,,0nS,0nS,FSCLK_PGM*0.5,FSCLK_PGM);
+
+  SET_LEVELN(MIN_LVL,IO_ALLPINS,0V,VCC_MIN,VCC_MIN*0.45,VCC_MIN*0.55,0uA,0uA,VCC_MIN*0.5,,);
+  SET_LEVELN(MIN_LVL,TP,0V,VCC_MIN,0.3V,0.8V,0uA,0uA,VCC_MIN*0.5,,);
+
+  SET_LEVELN(TYP_LVL,IO_ALLPINS,0V,VCC_TYP,VCC_TYP*0.45,VCC_TYP*0.55,0uA,0uA,VCC_TYP*0.5,,);
+  SET_LEVELN(TYP_LVL,TP,0V,VCC_TYP,0.3V,0.8V,0uA,0uA,VCC_TYP*0.5,,);
+
+  SET_LEVELN(MAX_LVL,IO_ALLPINS,0V,VCC_MAX,VCC_MAX*0.45,VCC_MAX*0.55,0uA,0uA,VCC_MAX*0.5,,);
+  SET_LEVELN(MAX_LVL,TP,0V,VCC_MAX,0.3V,0.8V,0uA,0uA,VCC_MAX*0.5,,);
+
+  LOAD_ID_FLAG=1;
+  LOAD_PAT("./PAT/pin_pat.ppo");
+}
+
+// Session/Power baseline
+test_start()
+{
+  for(I=0;I<MAX_SITE;I++)
+  {
+    X_CO[I]=0;
+    Y_CO[I]=0;
+  }
+  READ_PROBER_XY(X_CO,Y_CO);
+  if((Y_CO[MAX_SITE-1]>57&&Y_CO[MAX_SITE-1]<67)&&X_CO[0]<30)
+  {
+    VTEN_FLAG=true;
+  }
+  else if((Y_CO[0]>57&&Y_CO[0]<67)&&X_CO[0]>29)
+  {
+    VTEN_FLAG=true;
+  }
+  else
+  {
+    VTEN_FLAG=false;
+  }
+  SHOW_TEST_TIME(LIST_TEST_TIME);
+  if(LOAD_ID_FLAG==1)
+  {
+    READ_WAFER_ID(WAFERID,LOT_ID);
+    printf("WAFER ID = %s , LOT ID = %s\n",WAFERID,LOT_ID);
+    if(strlen(WAFERID)<10)
+    {
+      INPUT_BOX("Not found WAFER ID!\n1. Enter ID and Press OK.\n+2. Press Cancel ande ID will be all 0xFF.\n)","%s %s",WAFERID,LOT_ID);
+      printf("Manual INPUT WAFER ID = %s , LOT ID = %s\n",WAFERID,LOT_ID);
+    }
+    if(strlen(WAFERID)>10) WAFER_SLOT=((int)WAFERID[8]-48)*10+((int)WAFERID[9]-48);
+    else
+    {
+      WAFER_SLOT=0xFF;
+      for(I=0;I<7;I++) LOT_ID[I]=0xFF;
+      ABORT_TEST_PLN();
+    }
+    if((WAFER_SLOT<1)||(WAFER_SLOT>25)) ABORT_TEST_PLN();
+    printf("Slot No = %d\n",WAFER_SLOT);
+    fflush(stdout);
+    LOAD_ID_FLAG=0;
+  }
+}
+
+// Session/Power baseline
+test_end()
+{
+  LEVELS(RST_LVL,3mS);
+  PIN_MODE(IO_ALLPINS,NRZ,EDGE,ENABLE,IO_NRZ,OFF);
+  FORCE_V_MLDPS(VCC6+VCC_QSPI+VREFP+VCCA,0V,@6V,@500mA,200mA,,ON,2mS);
+  WAIT(5mS);
+  FORCE_V_MLDPS(VCC6+VCC_QSPI+VREFP+VCCA,0V,@6V,@500mA,200mA,,OFF,2mS);
+  RELAY_OFF(IO_ALLPINS,PDCL,2mS);
+}
+
+RELEASE()
+{
+  LEVELS(RST_LVL,3mS);
+  PIN_MODE(IO_ALLPINS,NRZ,EDGE,ENABLE,IO_NRZ,OFF);
+  FORCE_V_MLDPS(VCC6+VCC_QSPI+VREFP+VCCA,0V,@6V,@500mA,200mA,,ON,2mS);
+  WAIT(5mS);
+  FORCE_V_MLDPS(VCC6+VCC_QSPI+VREFP+VCCA,0V,@6V,@500mA,200mA,,OFF,2mS);
+  RELAY_OFF(IO_ALLPINS,PDCL,2mS);
+}
+
+POWER_ON(double vccVolt)
+{
+  RELAY_ON(IO_ALLPINS,PDCL,2mS);
+  FORCE_V_MLDPS(VCC6+VCC_QSPI+VREFP+VCCA,vccVolt,@6V,@500mA,200mA,NORM,ON,2mS);
+  PIN_MODE(IO_ALLPINS,NRZ,EDGE,ENABLE,IO_NRZ,OFF);
+  PIN_MODE(PD8,RZ,EDGE,ENABLE,IO_NRZ,OFF);
+  PIN_MODE(PE5,RZ,EDGE,ENABLE,IO_NRZ,OFF);
+  if(vccVolt==VCC_MIN)
+  {
+    LEVELS(MIN_LVL,3mS);
+  }
+  else if(vccVolt==VCC_MAX)
+  {
+    LEVELS(MAX_LVL,3mS);
+  }
+  else
+  {
+    LEVELS(TYP_LVL,3mS);
+  }
+  WAIT(10mS);
+}
+
+POWER_OFF()
+{
+  LEVELS(RST_LVL,3mS);
+  PIN_MODE(IO_ALLPINS,NRZ,EDGE,ENABLE,IO_NRZ,OFF);
+  FORCE_V_MLDPS(VCC6+VCC_QSPI+VREFP+VCCA,0V,@6V,@500mA,200mA,,ON,2mS);
+  WAIT(5mS);
+  FORCE_V_MLDPS(VCC6+VCC_QSPI+VREFP+VCCA,0V,@6V,@500mA,200mA,,OFF,2mS);
+  RELAY_OFF(IO_ALLPINS,PDCL,2mS);
+}
+
+//////////////////////////////////////////////////////////////////
+//
+//           Sub Flow
+//
+//////////////////////////////////////////////////////////////////
+
+int *MT_Group_Pins,MT_Group_PinsCnt=0;
+int GetPinbyName(char *name)
+{
+  MT_Group_PinsCnt = GetPinChannel(name,MT_Group_Pins);
+  if(MT_Group_PinsCnt == -1) MT_Group_PinsCnt = GetPGChannel(name,MT_Group_Pins);
+  return MT_Group_PinsCnt;
+}
+
+set_hsi_8m_trim_data(int* b)
+{
+  SOCKET_INC(FRZ_OFF)
+  {
+    TRIM_DIGIT=12-1;
+    TEMP=b[SOCKET];
+    for(J=0;J<=TRIM_DIGIT;J++){BIT[J]=TEMP%2;TEMP=TEMP/2;}
+    for(J=TRIM_DIGIT;J>=0;J--)
+    {
+      if(BIT[J]==0) WRITE_PAT_MEM(SOCKET,PD9,set_hsi_8m_dac:b_data+TRIM_DIGIT-J,,"0");
+      else WRITE_PAT_MEM(SOCKET,PD9,set_hsi_8m_dac:b_data+TRIM_DIGIT-J,,"1");
+    }
+  }
+  TEST_NUM++;
+  TEST_NO(TEST_NUM);DATALOG_MSG="set_hsi_8m_dac";
+  JUDGE_PAT(set_hsi_8m_dac,__set_hsi_8m_dac);
+}
+
+set_hsi_16m_trim_data(int* b)
+{
+  SOCKET_INC(FRZ_OFF)
+  {
+    TRIM_DIGIT=12-1;
+    TEMP=b[SOCKET];
+    for(J=0;J<=TRIM_DIGIT;J++){BIT[J]=TEMP%2;TEMP=TEMP/2;}
+    for(J=TRIM_DIGIT;J>=0;J--)
+    {
+      if(BIT[J]==0) WRITE_PAT_MEM(SOCKET,PD9,set_hsi_16m_dac:b_data+TRIM_DIGIT-J,,"0");
+      else WRITE_PAT_MEM(SOCKET,PD9,set_hsi_16m_dac:b_data+TRIM_DIGIT-J,,"1");
+    }
+  }
+  TEST_NUM++;
+  TEST_NO(TEST_NUM);DATALOG_MSG="set_hsi_16m_dac";
+  JUDGE_PAT(set_hsi_16m_dac,__set_hsi_16m_dac);
+}
+
+set_hsi_24m_trim_data(int* b)
+{
+  SOCKET_INC(FRZ_OFF)
+  {
+    TRIM_DIGIT=12-1;
+    TEMP=b[SOCKET];
+    for(J=0;J<=TRIM_DIGIT;J++){BIT[J]=TEMP%2;TEMP=TEMP/2;}
+    for(J=TRIM_DIGIT;J>=0;J--)
+    {
+      if(BIT[J]==0) WRITE_PAT_MEM(SOCKET,PD9,set_hsi_24m_dac:b_data+TRIM_DIGIT-J,,"0");
+      else WRITE_PAT_MEM(SOCKET,PD9,set_hsi_24m_dac:b_data+TRIM_DIGIT-J,,"1");
+    }
+  }
+  TEST_NUM++;
+  TEST_NO(TEST_NUM);DATALOG_MSG="set_hsi_24m_dac";
+  JUDGE_PAT(set_hsi_24m_dac,__set_hsi_24m_dac);
+}
+
+set_hsi_48m_trim_data(int* b)
+{
+  SOCKET_INC(FRZ_OFF)
+  {
+    TRIM_DIGIT=12-1;
+    TEMP=b[SOCKET];
+    for(J=0;J<=TRIM_DIGIT;J++){BIT[J]=TEMP%2;TEMP=TEMP/2;}
+    for(J=TRIM_DIGIT;J>=0;J--)
+    {
+      if(BIT[J]==0) WRITE_PAT_MEM(SOCKET,PD9,set_hsi_48m_dac:b_data+TRIM_DIGIT-J,,"0");
+      else WRITE_PAT_MEM(SOCKET,PD9,set_hsi_48m_dac:b_data+TRIM_DIGIT-J,,"1");
+    }
+  }
+  TEST_NUM++;
+  TEST_NO(TEST_NUM);DATALOG_MSG="set_hsi_48m_dac";
+  JUDGE_PAT(set_hsi_48m_dac,__set_hsi_48m_dac);
+}
+
+POWER_Shmoo_ON(double vccVolt)
+{
+  LEVELS(RST_LVL,3mS);
+  RELAY_ON(IO_ALLPINS,PDCL,2mS);
+  FORCE_V_MLDPS(VCC6,vccVolt,@6V,@500mA,200mA,NORM,ON,2mS);
+  FORCE_V_MLDPS(VCC_QSPI,vccVolt,@6V,@500mA,200mA,NORM,ON,2mS);
+  FORCE_V_MLDPS(VREFP,vccVolt,@6V,@500mA,200mA,NORM,ON,2mS);
+  FORCE_V_MLDPS(VCCA,vccVolt,@6V,@500mA,200mA,NORM,ON,2mS);
+  PIN_MODE(IO_ALLPINS,NRZ,EDGE,ENABLE,IO_NRZ,OFF);
+  PIN_MODE(PD8,RZ,EDGE,ENABLE,IO_NRZ,OFF);
+  PIN_MODE(PE5,RZ,EDGE,ENABLE,IO_NRZ,OFF);
+  SET_LEVELN(SHMOO_LVL,IO_ALLPINS,0.0V,vccVolt,vccVolt*0.45,vccVolt*0.55,0uA,0uA,vccVolt*0.5,,);
+  LEVELS(SHMOO_LVL,3mS);
+  WAIT(10mS);
+}
+unsigned char const CRC8_TAB[256]={
+  0x00,0x07,0x0E,0x09,0x1C,0x1B,0x12,0x15,0x38,0x3F,0x36,0x31,0x24,0x23,0x2A,0x2D,
+  0x70,0x77,0x7E,0x79,0x6C,0x6B,0x62,0x65,0x48,0x4F,0x46,0x41,0x54,0x53,0x5A,0x5D,
+  0xE0,0xE7,0xEE,0xE9,0xFC,0xFB,0xF2,0xF5,0xD8,0xDF,0xD6,0xD1,0xC4,0xC3,0xCA,0xCD,
+  0x90,0x97,0x9E,0x99,0x8C,0x8B,0x82,0x85,0xA8,0xAF,0xA6,0xA1,0xB4,0xB3,0xBA,0xBD,
+  0xC7,0xC0,0xC9,0xCE,0xDB,0xDC,0xD5,0xD2,0xFF,0xF8,0xF1,0xF6,0xE3,0xE4,0xED,0xEA,
+  0xB7,0xB0,0xB9,0xBE,0xAB,0xAC,0xA5,0xA2,0x8F,0x88,0x81,0x86,0x93,0x94,0x9D,0x9A,
+  0x27,0x20,0x29,0x2E,0x3B,0x3C,0x35,0x32,0x1F,0x18,0x11,0x16,0x03,0x04,0x0D,0x0A,
+  0x57,0x50,0x59,0x5E,0x4B,0x4C,0x45,0x42,0x6F,0x68,0x61,0x66,0x73,0x74,0x7D,0x7A,
+  0x89,0x8E,0x87,0x80,0x95,0x92,0x9B,0x9C,0xB1,0xB6,0xBF,0xB8,0xAD,0xAA,0xA3,0xA4,
+  0xF9,0xFE,0xF7,0xF0,0xE5,0xE2,0xEB,0xEC,0xC1,0xC6,0xCF,0xC8,0xDD,0xDA,0xD3,0xD4,
+  0x69,0x6E,0x67,0x60,0x75,0x72,0x7B,0x7C,0x51,0x56,0x5F,0x58,0x4D,0x4A,0x43,0x44,
+  0x19,0x1E,0x17,0x10,0x05,0x02,0x0B,0x0C,0x21,0x26,0x2F,0x28,0x3D,0x3A,0x33,0x34,
+  0x4E,0x49,0x40,0x47,0x52,0x55,0x5C,0x5B,0x76,0x71,0x78,0x7F,0x6A,0x6D,0x64,0x63,
+  0x3E,0x39,0x30,0x37,0x22,0x25,0x2C,0x2B,0x06,0x01,0x08,0x0F,0x1A,0x1D,0x14,0x13,
+  0xAE,0xA9,0xA0,0xA7,0xB2,0xB5,0xBC,0xBB,0x96,0x91,0x98,0x9F,0x8A,0x8D,0x84,0x83,
+  0xDE,0xD9,0xD0,0xD7,0xC2,0xC5,0xCC,0xCB,0xE6,0xE1,0xE8,0xEF,0xFA,0xFD,0xF4,0xF3
+};
+unsigned char GetCRC8(unsigned char *ucPtr,unsigned char ucLen)
+{
+  unsigned char crc=0;
+  while(ucLen--)
+  {
+    crc=CRC8_TAB[crc^(*ucPtr++)];
+  }
+  return (unsigned char)(~crc);
+}
+// Fixed Program Baseline helper
+void convert_to_string(unsigned int value,int bits,char out0[][2],char out1[][2],char out2[][2],char out3[][2])
+{
+  if(bits<0||bits>32)return;
+  unsigned int mask=(bits==32)?0xFFFFFFFFu:((1u<<bits)-1);
+  value&=mask;
+  for(I=bits-1;I>=0;I--)
+  {
+    unsigned int bit=(value>>I)&1u;int pos=bits-1-I;
+    out0[pos][0]=bit?'1':'0';out0[pos][1]='\0';
+    out1[pos][0]=bit?'0':'1';out1[pos][1]='\0';
+    out2[pos][0]=bit?'H':'L';out2[pos][1]='\0';
+    out3[pos][0]=bit?'L':'H';out3[pos][1]='\0';
+  }
+}
+
+//////////////////////////////////////////////////////////////////
+//
+//           Main Flow
+//
+//////////////////////////////////////////////////////////////////
+
+Os_Test()
+{
+  TEST_NUM=19300;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Os_Test";
+  TEST_NO( TEST_NUM);DATALOG_MSG="os_test";
+
+  LEVELS(RST_LVL,3mS);
+  RELAY_ON(IO_ALLPINS,PDCL,2mS);
+  FORCE_V_MLDPS(VCC6+VCC_QSPI+VREFP+VCCA,0V,@6V,@500mA,200mA,NORM,ON,2mS);
+
+  PIN_MODE(IO_ALLPINS,F0,EDGE,MASK,IO_ON,OFF);
+
+  ///////////////////////OSTEST pins/////////////////////
+  RELAY_OFF(IO_ALLPINS, PDCL, 2mS);
+  RELAY_ON(IO_ALLPINS,PPMU,2mS);
+
+  TEST_NUM++;
+  TEST_NO( TEST_NUM); DATALOG_MSG = "OSTEST pins";
+
+  FORCE_I_PPMU(IO_ALLPINS-TP, -100uA, @200uA, ,2V, -2V ,3mS);
+  JUDGE_V_PPMU(IO_ALLPINS-TP, -1.2V, -0.2V, 2mS);
+
+  FORCE_I_PPMU(IO_ALLPINS-TP, 0uA, @200uA, ,2V, -2V ,3mS);
+  FORCE_V_PPMU(IO_ALLPINS-TP,0.0V,,@200uA,,3mS);
+
+  ///////////////////////TP pin/////////////////////
+
+  TEST_NUM++;
+  TEST_NO( TEST_NUM); DATALOG_MSG = "OSTEST TP";
+
+  FORCE_I_PPMU(TP, -100uA, @200uA, ,2V, -2V ,3mS);
+  JUDGE_V_PPMU(TP, -3.0V, -0.2V, 2mS);
+
+  FORCE_I_PPMU(TP, 0uA, @200uA, ,2V, -2V ,3mS);
+  FORCE_V_PPMU(TP,0.0V,,@200uA,,3mS);
+
+  RELAY_OFF(IO_ALLPINS, PPMU, 2mS);
+  RELAY_ON(IO_ALLPINS,PDCL,2mS);
+
+  /////////////////////// VCC6 pin /////////////////////
+  FORCE_V_MLDPS(VCC6,0V,@6V,@500mA,100mA,NORM,OFF,2mS);
+
+  FORCE_I_MLDPS(VCC6,-100uA,@25mA,@6V,2V,NORM,ON,2mS);
+  WAIT(10mS); // Allow power-rail capacitance to settle before OS measurement.
+
+  TEST_NUM++;
+  TEST_NO( TEST_NUM);DATALOG_MSG = "OS_TEST_VCC6";
+
+  JUDGE_V_MLDPS(VCC6,-1.2V,-0.09V,2mS);
+
+  FORCE_I_MLDPS(VCC6,0uA,@25mA,@6V,2V,NORM,ON,2mS);
+  FORCE_I_MLDPS(VCC6,0uA,@500mA,@6V,2V,NORM,ON,2mS);
+
+  FORCE_V_MLDPS(VCC6,0V,@6V,@500mA,100mA,NORM,OFF,2mS);
+
+  PIN_MODE(IO_ALLPINS,NRZ,EDGE,ENABLE,IO_OFF,NORM);
+  RELAY_OFF(IO_ALLPINS,PDCL,2mS);
+
+  /////////////////////// VCC_QSPI pin /////////////////////
+  FORCE_V_MLDPS(VCC_QSPI,0V,@6V,@500mA,100mA,NORM,OFF,2mS);
+
+  FORCE_I_MLDPS(VCC_QSPI,-100uA,@25mA,@6V,2V,NORM,ON,2mS);
+  WAIT(10mS); // Allow power-rail capacitance to settle before OS measurement.
+
+  TEST_NUM++;
+  TEST_NO( TEST_NUM);DATALOG_MSG = "OS_TEST_VCC_QSPI";
+
+  JUDGE_V_MLDPS(VCC_QSPI,-1.2V,-0.09V,2mS);
+
+  FORCE_I_MLDPS(VCC_QSPI,0uA,@25mA,@6V,2V,NORM,ON,2mS);
+  FORCE_I_MLDPS(VCC_QSPI,0uA,@500mA,@6V,2V,NORM,ON,2mS);
+
+  FORCE_V_MLDPS(VCC_QSPI,0V,@6V,@500mA,100mA,NORM,OFF,2mS);
+
+  PIN_MODE(IO_ALLPINS,NRZ,EDGE,ENABLE,IO_OFF,NORM);
+  RELAY_OFF(IO_ALLPINS,PDCL,2mS);
+
+  /////////////////////// VREFP pin /////////////////////
+  FORCE_V_MLDPS(VREFP,0V,@6V,@500mA,100mA,NORM,OFF,2mS);
+
+  FORCE_I_MLDPS(VREFP,-100uA,@25mA,@6V,2V,NORM,ON,2mS);
+  WAIT(10mS); // Allow power-rail capacitance to settle before OS measurement.
+
+  TEST_NUM++;
+  TEST_NO( TEST_NUM);DATALOG_MSG = "OS_TEST_VREFP";
+
+  JUDGE_V_MLDPS(VREFP,-1.2V,-0.09V,2mS);
+
+  FORCE_I_MLDPS(VREFP,0uA,@25mA,@6V,2V,NORM,ON,2mS);
+  FORCE_I_MLDPS(VREFP,0uA,@500mA,@6V,2V,NORM,ON,2mS);
+
+  FORCE_V_MLDPS(VREFP,0V,@6V,@500mA,100mA,NORM,OFF,2mS);
+
+  PIN_MODE(IO_ALLPINS,NRZ,EDGE,ENABLE,IO_OFF,NORM);
+  RELAY_OFF(IO_ALLPINS,PDCL,2mS);
+
+  /////////////////////// VCCA pin /////////////////////
+  FORCE_V_MLDPS(VCCA,0V,@6V,@500mA,100mA,NORM,OFF,2mS);
+
+  FORCE_I_MLDPS(VCCA,-100uA,@25mA,@6V,2V,NORM,ON,2mS);
+  WAIT(10mS); // Allow power-rail capacitance to settle before OS measurement.
+
+  TEST_NUM++;
+  TEST_NO( TEST_NUM);DATALOG_MSG = "OS_TEST_VCCA";
+
+  JUDGE_V_MLDPS(VCCA,-1.2V,-0.09V,2mS);
+
+  FORCE_I_MLDPS(VCCA,0uA,@25mA,@6V,2V,NORM,ON,2mS);
+  FORCE_I_MLDPS(VCCA,0uA,@500mA,@6V,2V,NORM,ON,2mS);
+
+  FORCE_V_MLDPS(VCCA,0V,@6V,@500mA,100mA,NORM,OFF,2mS);
+
+  PIN_MODE(IO_ALLPINS,NRZ,EDGE,ENABLE,IO_OFF,NORM);
+  RELAY_OFF(IO_ALLPINS,PDCL,2mS);
+
+}
+
+Read_Cp2_Bakeid()
+{
+  TEST_NUM=19400;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Read_Cp2_Bakeid";
+  
+  POWER_ON(VCC_TYP);
+  
+  PIN_MODE(IO_ALLPINS,NRZ,EDGE,ENABLE,IO_NRZ,OFF);
+  PIN_MODE(PD8,RZ,EDGE,ENABLE,IO_NRZ,OFF);
+  
+  RATEN(TS1,FSCLK_TYP);
+  MARKERN(TS1,IO_ALLPINS,0nS,0nS,,0nS,0nS,FSCLK_TYP*0.5,FSCLK_TYP);
+  MARKERN(TS1,PD8,FSCLK_TYP*0.25,FSCLK_TYP*0.75,,0nS,0nS,FSCLK_TYP*0.5,FSCLK_TYP);
+  
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode_ft";
+  JUDGE_PAT(enter_fbist_mode_ft,__enter_fbist_mode_ft);
+  
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_erase_factory23_ft";
+  JUDGE_PAT(fbist_page_erase_factory23_ft,__fbist_page_erase_factory23_ft);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_prog_factory23_ft";
+  JUDGE_PAT(fbist_page_prog_factory23_ft,__fbist_page_prog_factory23_ft);
+
+  POWER_OFF();
+  POWER_ON(VCC_TYP);
+  
+  RATEN(TS1,FSCLK_TYP);
+  MARKERN(TS1,IO_ALLPINS,0nS,0nS,,0nS,0nS,FSCLK_TYP*0.5,FSCLK_TYP);
+  MARKERN(TS1,PD8,FSCLK_TYP*0.25,FSCLK_TYP*0.75,,0nS,0nS,FSCLK_TYP*0.5,FSCLK_TYP);
+  
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+  JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+  
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_read_factory23_ft";
+  JUDGE_PAT(fbist_page_read_factory23_ft,__fbist_page_read_factory23_ft);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_check_cp2_bake_id";
+  JUDGE_PAT(fbist_page_check_cp2_bake_id,__fbist_page_check_cp2_bake_id);
+
+  SOCKET_INC(FRZ_OFF)
+  {
+    CP2_BAKEID_NEEDS_WRITE[SOCKET]=(PLAN_RESULT_MS[SOCKET]==FAIL)?1:0;
+    PLAN_RESULT_MS[SOCKET]=PASS;
+  }
+  POWER_OFF();
+}
+
+Check_Cp2Id()
+{
+  TEST_NUM=19500;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Check_Cp2Id";
+  POWER_ON(VCC_TYP);
+  
+  DEBUG_BREAK();
+  
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+  JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_check_cp2_id";
+  JUDGE_PAT(fbist_page_check_cp2_id,__fbist_page_check_cp2_id);
+  
+
+  POWER_OFF();
+}
+
+Vte_Ckb_Bake_Margin()
+{
+  TEST_NUM=19600;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Vte_Ckb_Bake_Margin";
+  if(VTEN_FLAG)
+  {
+    SOCKET_SET(B:CP2_BAKEID_NEEDS_WRITE,FRZ_OFF)
+    {
+      VOLTAGE marginStart[MAX_SITE],marginEnd[MAX_SITE],marginMid[MAX_SITE];
+      int marginStep;
+      POWER_ON(VCC_MIN);
+      RELAY_ON(TP,PPMU_PDCL,2mS);
+      TEST_NUM++;
+      TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+      JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+      TEST_NUM++;
+      TEST_NO(TEST_NUM); DATALOG_MSG="enter_vte_verify";
+      JUDGE_PAT(enter_vte_verify,__enter_vte_verify);
+
+      SOCKET_INC(FRZ_OFF)
+      {
+        marginStart[SOCKET]=0V;marginEnd[SOCKET]=-1V;
+      }
+      for(marginStep=0;marginStep<8;marginStep++)
+      {
+        SOCKET_INC(FRZ_OFF)
+        {
+          marginMid[SOCKET]=(marginStart[SOCKET]+marginEnd[SOCKET])/2;
+          FORCE_V_PPMU(TP,marginMid[SOCKET], ,@20uA, ,0mS);
+        }
+        WAIT(5mS);
+        TEST_NUM++;
+        TEST_NO(TEST_NUM); DATALOG_MSG="fbist_bulk_read_ckbd_nm";
+        JUDGE_PAT(fbist_bulk_read_ckbd_nm,__fbist_bulk_read_ckbd_nm);
+
+        SOCKET_INC(FRZ_OFF)
+        {
+          if(JUDGE_RESULT_MS[SOCKET]==PASS)
+          {marginStart[SOCKET]=marginMid[SOCKET];}
+          else
+          {marginEnd[SOCKET]=marginMid[SOCKET];}
+        }
+      }
+      TEST_NUM++;
+      SOCKET_INC(FRZ_OFF)
+      {
+        // An unchanged boundary means all FAIL or all PASS in the eight reads.
+        if(marginStart[SOCKET]==0V)marginMid[SOCKET]=0V;
+        else if(marginEnd[SOCKET]==-1V)marginMid[SOCKET]=-1V;
+        else marginMid[SOCKET]=(marginStart[SOCKET]+marginEnd[SOCKET])/2;
+        TEST_NO(TEST_NUM);DATALOG_MSG="VTE_CKB_bake_Margin";
+        JUDGE_VARIABLE(SOCKET,marginMid[SOCKET], , ,"VTE_CKB_bake_Margin");
+        // Data collection only: do not reject on enter/read results.
+        PLAN_RESULT_MS[SOCKET]=PASS;
+      }
+      FORCE_V_PPMU(TP,0V, ,@20uA, ,2mS);
+      RELAY_OFF(TP,PPMU_PDCL,2mS);
+      POWER_OFF();
+    }
+  }
+}
+
+Vtp_Ckb_Bake_Margin()
+{
+  TEST_NUM=19700;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Vtp_Ckb_Bake_Margin";
+  if(VTEN_FLAG)
+  {
+    SOCKET_SET(B:CP2_BAKEID_NEEDS_WRITE,FRZ_OFF)
+    {
+      VOLTAGE marginStart[MAX_SITE],marginEnd[MAX_SITE],marginMid[MAX_SITE];
+      int marginStep;
+      POWER_ON(VCC_MAX);
+      RELAY_ON(TP,PPMU_PDCL,2mS);
+      TEST_NUM++;
+      TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+      JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+      TEST_NUM++;
+      TEST_NO(TEST_NUM); DATALOG_MSG="enter_vtp_verify";
+      JUDGE_PAT(enter_vtp_verify,__enter_vtp_verify);
+
+      SOCKET_INC(FRZ_OFF)
+      {
+        marginStart[SOCKET]=0.2V;marginEnd[SOCKET]=1V;
+      }
+      for(marginStep=0;marginStep<8;marginStep++)
+      {
+        SOCKET_INC(FRZ_OFF)
+        {
+          marginMid[SOCKET]=(marginStart[SOCKET]+marginEnd[SOCKET])/2;
+          FORCE_V_PPMU(TP,marginMid[SOCKET], ,@20uA, ,0mS);
+        }
+        WAIT(5mS);
+        TEST_NUM++;
+        TEST_NO(TEST_NUM); DATALOG_MSG="fbist_bulk_read_ckbd_nm";
+        JUDGE_PAT(fbist_bulk_read_ckbd_nm,__fbist_bulk_read_ckbd_nm);
+
+        SOCKET_INC(FRZ_OFF)
+        {
+          if(JUDGE_RESULT_MS[SOCKET]==PASS)
+          {marginStart[SOCKET]=marginMid[SOCKET];}
+          else
+          {marginEnd[SOCKET]=marginMid[SOCKET];}
+        }
+      }
+      TEST_NUM++;
+      SOCKET_INC(FRZ_OFF)
+      {
+        // An unchanged boundary means all FAIL or all PASS in the eight reads.
+        if(marginStart[SOCKET]==0.2V)marginMid[SOCKET]=0.2V;
+        else if(marginEnd[SOCKET]==1V)marginMid[SOCKET]=1V;
+        else marginMid[SOCKET]=(marginStart[SOCKET]+marginEnd[SOCKET])/2;
+        TEST_NO(TEST_NUM);DATALOG_MSG="VTP_CKB_bake_Margin";
+        JUDGE_VARIABLE(SOCKET,marginMid[SOCKET], , ,"VTP_CKB_bake_Margin");
+        // Data collection only: do not reject on enter/read results.
+        PLAN_RESULT_MS[SOCKET]=PASS;
+      }
+      FORCE_V_PPMU(TP,0V, ,@20uA, ,2mS);
+      RELAY_OFF(TP,PPMU_PDCL,2mS);
+      POWER_OFF();
+    }
+  }
+}
+
+Vte_Ckb_Bake_Verify()
+{
+  TEST_NUM=19800;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Vte_Ckb_Bake_Verify";
+  SOCKET_SET(B:CP2_BAKEID_NEEDS_WRITE,FRZ_OFF)
+  {
+    POWER_ON(VCC_MIN);
+    RELAY_ON(TP,PPMU_PDCL,2mS);
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+    JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="enter_vte_verify";
+    JUDGE_PAT(enter_vte_verify,__enter_vte_verify);
+
+    FORCE_V_PPMU(TP, -0.05V, ,@2uA, , 2mS);
+    BACKUP_PLAN_RESULT();
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="fbist_bulk_read_ckbd_nm";
+    JUDGE_PAT(fbist_bulk_read_ckbd_nm,__fbist_bulk_read_ckbd_nm);
+
+    FAIL_REJUDGE(1,FRZ_OFF)
+    {
+      TEST_NUM++;
+      TEST_NO(TEST_NUM); DATALOG_MSG="fbist_bulk_read_ckbd_nm";
+      JUDGE_PAT(fbist_bulk_read_ckbd_nm,__fbist_bulk_read_ckbd_nm);
+
+    }
+    FORCE_V_PPMU(TP,0V, ,@200uA, , 2mS);
+    RELAY_OFF(TP,PPMU_PDCL,2mS);
+    POWER_OFF();
+  }
+}
+
+Vtp_Ckb_Bake_Verify()
+{
+  TEST_NUM=19900;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Vtp_Ckb_Bake_Verify";
+  SOCKET_SET(B:CP2_BAKEID_NEEDS_WRITE,FRZ_OFF)
+  {
+    POWER_ON(VCC_MAX);
+    RELAY_ON(TP,PPMU_PDCL,2mS);
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+    JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="enter_vtp_verify";
+    JUDGE_PAT(enter_vtp_verify,__enter_vtp_verify);
+
+    FORCE_V_PPMU(TP, 0.05V, ,@2uA, , 2mS);
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="fbist_bulk_read_ckbd_nm";
+    JUDGE_PAT(fbist_bulk_read_ckbd_nm,__fbist_bulk_read_ckbd_nm);
+
+    FORCE_V_PPMU(TP,0V, ,@200uA, , 2mS);
+    RELAY_OFF(TP,PPMU_PDCL,2mS);
+    POWER_OFF();
+  }
+}
+
+Pgm_Cp2_Bakeid()
+{
+  TEST_NUM=20000;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Pgm_Cp2_Bakeid";
+  POWER_ON(VCC_TYP);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+  JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+  // uid candidate Page Image capture
+  int TRIMDATA_UID[MAX_SITE][40];
+  int TRIMDATA_UID_BITS[320];
+  SET_CAPTURE_MEM_MODE(PD9, PEL_K, ON, 8K);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="uid_capture";
+  JUDGE_PAT(uid_capture,__uid_capture);
+
+  SOCKET_INC(FRZ_OFF)
+  {
+    for(J=0;J<320;J++) TRIMDATA_UID_BITS[J]=8;
+    READ_CAPTURE_MEM_BLOCK(SOCKET,PD9,0,319,TRIMDATA_UID_BITS);
+    for(I=0;I<40;I++)
+    {
+      TRIMDATA_UID[SOCKET][I]=0;
+      for(J=0;J<8;J++) if(TRIMDATA_UID_BITS[8*I+J]!=8) TRIMDATA_UID[SOCKET][I]+=TRIMDATA_UID_BITS[8*I+J]<<(7-J);
+    }
+    REG_VREFINT_VERIFY[SOCKET]=(TRIMDATA_UID[SOCKET][0]<<8)+TRIMDATA_UID[SOCKET][1];
+    REG_VREFBUF1P024_VERIFY[SOCKET]=(TRIMDATA_UID[SOCKET][4]<<8)+TRIMDATA_UID[SOCKET][5];
+    REG_VREFBUF2P5_VERIFY[SOCKET]=(TRIMDATA_UID[SOCKET][8]<<8)+TRIMDATA_UID[SOCKET][9];
+    REG_VREFBUF2P048_VERIFY[SOCKET]=(TRIMDATA_UID[SOCKET][12]<<8)+TRIMDATA_UID[SOCKET][13];
+    REG_VREFBUF2P9_VERIFY[SOCKET]=(TRIMDATA_UID[SOCKET][16]<<8)+TRIMDATA_UID[SOCKET][17];
+    REG_VREFBUF4P096_VERIFY[SOCKET]=(TRIMDATA_UID[SOCKET][20]<<8)+TRIMDATA_UID[SOCKET][21];
+    REG_HSI_16M_TRIM[SOCKET]=(TRIMDATA_UID[SOCKET][24]<<8)+TRIMDATA_UID[SOCKET][25];
+    REG_HSI_8M_TRIM[SOCKET]=(TRIMDATA_UID[SOCKET][26]<<8)+TRIMDATA_UID[SOCKET][27];
+    REG_HSI_24M_TRIM[SOCKET]=(TRIMDATA_UID[SOCKET][28]<<8)+TRIMDATA_UID[SOCKET][29];
+    REG_HSI_48M_TRIM[SOCKET]=(TRIMDATA_UID[SOCKET][30]<<8)+TRIMDATA_UID[SOCKET][31];
+    REG_TS_125C_VERIFY[SOCKET]=(TRIMDATA_UID[SOCKET][34]<<8)+TRIMDATA_UID[SOCKET][35];
+    REG_TS_30C_VERIFY[SOCKET]=(TRIMDATA_UID[SOCKET][38]<<8)+TRIMDATA_UID[SOCKET][39];
+  }
+  SET_CAPTURE_MEM_MODE(PD9, PEL_K, OFF, 8K);
+  POWER_OFF();
+
+  SOCKET_INC(FRZ_OFF)
+  {
+    // ==================== uid / Vrefint_Verify pattern overwrite ====================
+    convert_to_string(REG_VREFINT_VERIFY[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:vrefint_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:vrefint_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:vrefint_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:vrefint_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== uid / Vrefbuf1p024_Verify pattern overwrite ====================
+    convert_to_string(REG_VREFBUF1P024_VERIFY[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:vrefbuf1p024_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:vrefbuf1p024_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:vrefbuf1p024_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:vrefbuf1p024_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== uid / Vrefbuf2p048_Verify pattern overwrite ====================
+    convert_to_string(REG_VREFBUF2P048_VERIFY[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:vrefbuf2p048_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:vrefbuf2p048_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:vrefbuf2p048_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:vrefbuf2p048_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== uid / Vrefbuf2p5_Verify pattern overwrite ====================
+    convert_to_string(REG_VREFBUF2P5_VERIFY[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:vrefbuf2p5_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:vrefbuf2p5_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:vrefbuf2p5_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:vrefbuf2p5_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== uid / Vrefbuf2p9_Verify pattern overwrite ====================
+    convert_to_string(REG_VREFBUF2P9_VERIFY[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:vrefbuf2p9_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:vrefbuf2p9_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:vrefbuf2p9_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:vrefbuf2p9_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== uid / Vrefbuf4p096_Verify pattern overwrite ====================
+    convert_to_string(REG_VREFBUF4P096_VERIFY[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:vrefbuf4p096_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:vrefbuf4p096_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:vrefbuf4p096_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:vrefbuf4p096_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== uid / Hsi_8M_Trim pattern overwrite ====================
+    convert_to_string(REG_HSI_8M_TRIM[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:hsi_8m_trim_w+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:hsi_8m_trim_r+I,,BUFF_R_P[I]);
+    }
+
+    // ==================== uid / Hsi_16M_Trim pattern overwrite ====================
+    convert_to_string(REG_HSI_16M_TRIM[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:hsi_16m_trim_w+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:hsi_16m_trim_r+I,,BUFF_R_P[I]);
+    }
+
+    // ==================== uid / Hsi_24M_Trim pattern overwrite ====================
+    convert_to_string(REG_HSI_24M_TRIM[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:hsi_24m_trim_w+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:hsi_24m_trim_r+I,,BUFF_R_P[I]);
+    }
+
+    // ==================== uid / Hsi_48M_Trim pattern overwrite ====================
+    convert_to_string(REG_HSI_48M_TRIM[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:hsi_48m_trim_w+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:hsi_48m_trim_r+I,,BUFF_R_P[I]);
+    }
+
+    // ==================== uid / Ts_30C_Verify pattern overwrite ====================
+    convert_to_string(REG_TS_30C_VERIFY[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:ts_30c_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:ts_30c_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:ts_30c_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:ts_30c_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== uid / Ts_125C_Verify pattern overwrite ====================
+    convert_to_string(REG_TS_125C_VERIFY[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:ts_125c_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:ts_125c_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:ts_125c_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:ts_125c_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== Additional field pattern overwrite ====================
+
+    // ==================== cp12_id pattern overwrite ====================
+    convert_to_string(0x65BA78FF,32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:cp12_id_w+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:cp12_id_r+I,,"X");
+    }
+
+    // ==================== uid_info pattern overwrite ====================
+    convert_to_string(0xFFFFFFFF,32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:uid_info_w+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:uid_info_r+I,,"X");
+    }
+
+    // ==================== cp34_id pattern overwrite ====================
+    convert_to_string(0xFFFFFFFF,32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:cp34_id_w+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:cp34_id_r+I,,"X");
+    }
+
+    // ==================== lot0 pattern overwrite ====================
+    convert_to_string(0x0,32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:lot0_r+I,,"X");
+    }
+
+    // ==================== lot1 pattern overwrite ====================
+    convert_to_string(0x0,32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:lot1_r+I,,"X");
+    }
+
+    // ==================== uid_xy pattern overwrite ====================
+    convert_to_string(0x0,32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:uid_xy_r+I,,"X");
+    }
+
+    // ==================== cp_ver pattern overwrite ====================
+    convert_to_string(0x0,32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:cp_ver_r+I,,"X");
+    }
+
+    // ==================== project pattern overwrite ====================
+    convert_to_string(0x0,32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:project_r+I,,"X");
+    }
+  }
+  POWER_ON(VCC_TYP);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+  JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="set_all_final_vposp";
+  JUDGE_PAT(set_all_final_vposp,__set_all_final_vposp);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_read_cp3_id";
+  JUDGE_PAT(fbist_page_read_cp3_id,__fbist_page_read_cp3_id);
+
+  POWER_OFF();
+  SOCKET_SET(B:CP2_BAKEID_NEEDS_WRITE,FRZ_OFF)
+  {
+    SOCKET_INC(FRZ_OFF)
+    {
+      convert_to_string(0x65BA78BA,32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+      for(I=0;I<32;I++)
+      {
+        WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:cp12_id_w+I,,BUFF_W_P[I]);
+        WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:cp12_id_r+I,,BUFF_R_P[I]);
+      }
+    }
+    {
+      LUINT shift_site;
+      POWER_ON(VCC_TYP);
+      TEST_NUM++;
+      TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+      JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+      TEST_NUM++;
+      TEST_NO(TEST_NUM); DATALOG_MSG="set_all_final_vposp";
+      JUDGE_PAT(set_all_final_vposp,__set_all_final_vposp);
+
+      TEST_NUM++;
+      TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_erase_uid";
+      JUDGE_PAT(fbist_page_erase_uid,__fbist_page_erase_uid);
+
+      TEST_NUM++;
+      TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_prog_cp3_id";
+      JUDGE_PAT(fbist_page_prog_cp3_id,__fbist_page_prog_cp3_id);
+
+      TEST_NUM++;
+      TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_read_cp3_id";
+      JUDGE_PAT(fbist_page_read_cp3_id,__fbist_page_read_cp3_id);
+
+      SOCKET_INC(FRZ_OFF)
+      {
+        shift_site[SOCKET]=(JUDGE_RESULT_MS[SOCKET]==FAIL)?1:0;
+      }
+      POWER_OFF();
+      // Re-erase failed UID sites only
+      SOCKET_SET(B:shift_site,FRZ_OFF)
+      {
+        POWER_ON(VCC_TYP);
+        TEST_NUM++;
+        TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+        JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+        TEST_NUM++;
+        TEST_NO(TEST_NUM); DATALOG_MSG="set_all_final_vposp";
+        JUDGE_PAT(set_all_final_vposp,__set_all_final_vposp);
+
+        TEST_NUM++;
+        TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_erase_uid";
+        JUDGE_PAT(fbist_page_erase_uid,__fbist_page_erase_uid);
+
+        POWER_OFF();
+      }
+    }
+  }
+}
+
+Trimdata_Read()
+{
+  TEST_NUM=20100;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Trimdata_Read";
+  POWER_ON(VCC_TYP);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+  JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+  // trim0 candidate Page Image capture
+  int TRIMDATA_TRIM0[MAX_SITE][56];
+  int TRIMDATA_TRIM0_BITS[448];
+  SET_CAPTURE_MEM_MODE(PD9, PEL_K, ON, 8K);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="trim0_capture";
+  JUDGE_PAT(trim0_capture,__trim0_capture);
+
+  SOCKET_INC(FRZ_OFF)
+  {
+    for(J=0;J<448;J++) TRIMDATA_TRIM0_BITS[J]=8;
+    READ_CAPTURE_MEM_BLOCK(SOCKET,PD9,0,447,TRIMDATA_TRIM0_BITS);
+    for(I=0;I<56;I++)
+    {
+      TRIMDATA_TRIM0[SOCKET][I]=0;
+      for(J=0;J<8;J++) if(TRIMDATA_TRIM0_BITS[8*I+J]!=8) TRIMDATA_TRIM0[SOCKET][I]+=TRIMDATA_TRIM0_BITS[8*I+J]<<(7-J);
+    }
+    REG_FLASH_OP1[SOCKET]=(TRIMDATA_TRIM0[SOCKET][2]<<8)+TRIMDATA_TRIM0[SOCKET][3];
+    REG_FLASH_OP0[SOCKET]=(TRIMDATA_TRIM0[SOCKET][6]<<8)+TRIMDATA_TRIM0[SOCKET][7];
+    REG_FLASH_OP3[SOCKET]=(TRIMDATA_TRIM0[SOCKET][10]<<8)+TRIMDATA_TRIM0[SOCKET][11];
+    REG_FLASH_OP2[SOCKET]=(TRIMDATA_TRIM0[SOCKET][14]<<8)+TRIMDATA_TRIM0[SOCKET][15];
+    REG_FLASH_OP5[SOCKET]=(TRIMDATA_TRIM0[SOCKET][18]<<8)+TRIMDATA_TRIM0[SOCKET][19];
+    REG_FLASH_OP4[SOCKET]=(TRIMDATA_TRIM0[SOCKET][22]<<8)+TRIMDATA_TRIM0[SOCKET][23];
+    REG_FLASH_OP7[SOCKET]=(TRIMDATA_TRIM0[SOCKET][26]<<8)+TRIMDATA_TRIM0[SOCKET][27];
+    REG_FLASH_OP6[SOCKET]=(TRIMDATA_TRIM0[SOCKET][30]<<8)+TRIMDATA_TRIM0[SOCKET][31];
+    REG_FLASH_OPVR1[SOCKET]=(TRIMDATA_TRIM0[SOCKET][34]<<8)+TRIMDATA_TRIM0[SOCKET][35];
+    REG_FLASH_OPVR0[SOCKET]=(TRIMDATA_TRIM0[SOCKET][38]<<8)+TRIMDATA_TRIM0[SOCKET][39];
+    REG_FLASH_OPVR3[SOCKET]=(TRIMDATA_TRIM0[SOCKET][42]<<8)+TRIMDATA_TRIM0[SOCKET][43];
+    REG_FLASH_OPVR2[SOCKET]=(TRIMDATA_TRIM0[SOCKET][46]<<8)+TRIMDATA_TRIM0[SOCKET][47];
+    REG_FLASH_OPVR5[SOCKET]=(TRIMDATA_TRIM0[SOCKET][50]<<8)+TRIMDATA_TRIM0[SOCKET][51];
+    REG_FLASH_OPVR4[SOCKET]=(TRIMDATA_TRIM0[SOCKET][54]<<8)+TRIMDATA_TRIM0[SOCKET][55];
+  }
+  SET_CAPTURE_MEM_MODE(PD9, PEL_K, OFF, 8K);
+
+  // trim1 candidate Page Image capture
+  int TRIMDATA_TRIM1[MAX_SITE][66];
+  int TRIMDATA_TRIM1_BITS[528];
+  SET_CAPTURE_MEM_MODE(PD9, PEL_K, ON, 8K);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="trim1_capture";
+  JUDGE_PAT(trim1_capture,__trim1_capture);
+
+  SOCKET_INC(FRZ_OFF)
+  {
+    for(J=0;J<528;J++) TRIMDATA_TRIM1_BITS[J]=8;
+    READ_CAPTURE_MEM_BLOCK(SOCKET,PD9,0,527,TRIMDATA_TRIM1_BITS);
+    for(I=0;I<66;I++)
+    {
+      TRIMDATA_TRIM1[SOCKET][I]=0;
+      for(J=0;J<8;J++) if(TRIMDATA_TRIM1_BITS[8*I+J]!=8) TRIMDATA_TRIM1[SOCKET][I]+=TRIMDATA_TRIM1_BITS[8*I+J]<<(7-J);
+    }
+    REG_PMU_TRIM1[SOCKET]=(TRIMDATA_TRIM1[SOCKET][2]<<8)+TRIMDATA_TRIM1[SOCKET][3];
+    REG_PMU_TRIM0[SOCKET]=(TRIMDATA_TRIM1[SOCKET][6]<<8)+TRIMDATA_TRIM1[SOCKET][7];
+    REG_PMU_TRIM3[SOCKET]=(TRIMDATA_TRIM1[SOCKET][10]<<8)+TRIMDATA_TRIM1[SOCKET][11];
+    REG_PMU_TRIM2[SOCKET]=(TRIMDATA_TRIM1[SOCKET][14]<<8)+TRIMDATA_TRIM1[SOCKET][15];
+    REG_CLK_TRIM1[SOCKET]=(TRIMDATA_TRIM1[SOCKET][18]<<8)+TRIMDATA_TRIM1[SOCKET][19];
+    REG_CLK_TRIM0[SOCKET]=(TRIMDATA_TRIM1[SOCKET][22]<<8)+TRIMDATA_TRIM1[SOCKET][23];
+    REG_CLK_TRIM3[SOCKET]=(TRIMDATA_TRIM1[SOCKET][26]<<8)+TRIMDATA_TRIM1[SOCKET][27];
+    REG_CLK_TRIM2[SOCKET]=(TRIMDATA_TRIM1[SOCKET][30]<<8)+TRIMDATA_TRIM1[SOCKET][31];
+    REG_ANA_IP_TRIM1[SOCKET]=(TRIMDATA_TRIM1[SOCKET][34]<<8)+TRIMDATA_TRIM1[SOCKET][35];
+    REG_ANA_IP_TRIM0[SOCKET]=(TRIMDATA_TRIM1[SOCKET][38]<<8)+TRIMDATA_TRIM1[SOCKET][39];
+    REG_ANA_IP_TRIM2[SOCKET]=(TRIMDATA_TRIM1[SOCKET][40]<<8)+TRIMDATA_TRIM1[SOCKET][41];
+    REG_ANA_MUX_TRIM1[SOCKET]=(TRIMDATA_TRIM1[SOCKET][44]<<8)+TRIMDATA_TRIM1[SOCKET][45];
+    REG_ANA_MUX_TRIM0[SOCKET]=(TRIMDATA_TRIM1[SOCKET][48]<<8)+TRIMDATA_TRIM1[SOCKET][49];
+    REG_ANA_MUX_TRIM3[SOCKET]=(TRIMDATA_TRIM1[SOCKET][52]<<8)+TRIMDATA_TRIM1[SOCKET][53];
+    REG_ANA_MUX_TRIM2[SOCKET]=(TRIMDATA_TRIM1[SOCKET][56]<<8)+TRIMDATA_TRIM1[SOCKET][57];
+    REG_ANA_MUX_TRIM5[SOCKET]=(TRIMDATA_TRIM1[SOCKET][60]<<8)+TRIMDATA_TRIM1[SOCKET][61];
+    REG_ANA_MUX_TRIM4[SOCKET]=(TRIMDATA_TRIM1[SOCKET][64]<<8)+TRIMDATA_TRIM1[SOCKET][65];
+  }
+  SET_CAPTURE_MEM_MODE(PD9, PEL_K, OFF, 8K);
+
+  // factory23 candidate Page Image capture
+  int TRIMDATA_FACTORY23[MAX_SITE][32];
+  int TRIMDATA_FACTORY23_BITS[256];
+  SET_CAPTURE_MEM_MODE(PD9, PEL_K, ON, 8K);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="factory23_capture";
+  JUDGE_PAT(factory23_capture,__factory23_capture);
+
+  SOCKET_INC(FRZ_OFF)
+  {
+    for(J=0;J<256;J++) TRIMDATA_FACTORY23_BITS[J]=8;
+    READ_CAPTURE_MEM_BLOCK(SOCKET,PD9,0,255,TRIMDATA_FACTORY23_BITS);
+    for(I=0;I<32;I++)
+    {
+      TRIMDATA_FACTORY23[SOCKET][I]=0;
+      for(J=0;J<8;J++) if(TRIMDATA_FACTORY23_BITS[8*I+J]!=8) TRIMDATA_FACTORY23[SOCKET][I]+=TRIMDATA_FACTORY23_BITS[8*I+J]<<(7-J);
+    }
+    REG_REDRA_CFG1[SOCKET]=(TRIMDATA_FACTORY23[SOCKET][2]<<8)+TRIMDATA_FACTORY23[SOCKET][3];
+    REG_REDRA_CFG0[SOCKET]=(TRIMDATA_FACTORY23[SOCKET][6]<<8)+TRIMDATA_FACTORY23[SOCKET][7];
+    REG_REDRA_CFG3[SOCKET]=(TRIMDATA_FACTORY23[SOCKET][10]<<8)+TRIMDATA_FACTORY23[SOCKET][11];
+    REG_REDRA_CFG2[SOCKET]=(TRIMDATA_FACTORY23[SOCKET][14]<<8)+TRIMDATA_FACTORY23[SOCKET][15];
+    REG_REDRA_CFG5[SOCKET]=(TRIMDATA_FACTORY23[SOCKET][18]<<8)+TRIMDATA_FACTORY23[SOCKET][19];
+    REG_REDRA_CFG4[SOCKET]=(TRIMDATA_FACTORY23[SOCKET][22]<<8)+TRIMDATA_FACTORY23[SOCKET][23];
+    REG_REDRA_CFG7[SOCKET]=(TRIMDATA_FACTORY23[SOCKET][26]<<8)+TRIMDATA_FACTORY23[SOCKET][27];
+    REG_REDRA_CFG6[SOCKET]=(TRIMDATA_FACTORY23[SOCKET][30]<<8)+TRIMDATA_FACTORY23[SOCKET][31];
+  }
+  SET_CAPTURE_MEM_MODE(PD9, PEL_K, OFF, 8K);
+
+  // ==================== Restore captured DAC values ====================
+  SOCKET_INC(FRZ_OFF)
+  {
+    VREF0P8_ABS_DAC_FINAL[SOCKET]=(REG_PMU_TRIM0[SOCKET]>>5)&0xF;
+    IREF1U_DAC_FINAL[SOCKET]=(REG_PMU_TRIM1[SOCKET]>>0)&0xF;
+    ISA_DAC_FINAL[SOCKET]=(REG_FLASH_OP3[SOCKET]>>3)&0x1F;
+    VPOSE_DAC_FINAL[SOCKET]=(REG_FLASH_OP6[SOCKET]>>5)&0x1F;
+    VNEGE_DAC_FINAL[SOCKET]=(REG_FLASH_OP6[SOCKET]>>0)&0x1F;
+    VPOSP_DAC_FINAL[SOCKET]=(REG_FLASH_OP0[SOCKET]>>5)&0x1F;
+    VNEGP_DAC_FINAL[SOCKET]=(REG_FLASH_OP0[SOCKET]>>0)&0x1F;
+    VBL_DAC_FINAL[SOCKET]=(REG_FLASH_OP0[SOCKET]>>10)&0x1F;
+    VNEG2_DAC_FINAL[SOCKET]=(REG_FLASH_OP2[SOCKET]>>0)&0xF;
+    VCSL_DAC_FINAL[SOCKET]=(REG_FLASH_OP2[SOCKET]>>4)&0xF;
+    HSI_VREGA_DAC_FINAL[SOCKET]=(REG_CLK_TRIM1[SOCKET]>>13)&0x7;
+    
+  }
+  POWER_OFF();
+
+  SOCKET_INC(FRZ_OFF)
+  {
+    // ==================== trim0 / FLASH_OP0 pattern overwrite ====================
+    convert_to_string(REG_FLASH_OP0[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_op0_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_op0_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_op0_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_op0_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim0 / FLASH_OP1 pattern overwrite ====================
+    convert_to_string(REG_FLASH_OP1[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_op1_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_op1_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_op1_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_op1_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim0 / FLASH_OP2 pattern overwrite ====================
+    convert_to_string(REG_FLASH_OP2[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_op2_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_op2_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_op2_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_op2_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim0 / FLASH_OP3 pattern overwrite ====================
+    convert_to_string(REG_FLASH_OP3[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_op3_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_op3_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_op3_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_op3_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim0 / FLASH_OP4 pattern overwrite ====================
+    convert_to_string(REG_FLASH_OP4[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_op4_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_op4_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_op4_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_op4_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim0 / FLASH_OP5 pattern overwrite ====================
+    convert_to_string(REG_FLASH_OP5[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_op5_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_op5_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_op5_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_op5_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim0 / FLASH_OP6 pattern overwrite ====================
+    convert_to_string(REG_FLASH_OP6[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_op6_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_op6_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_op6_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_op6_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim0 / FLASH_OP7 pattern overwrite ====================
+    convert_to_string(REG_FLASH_OP7[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_op7_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_op7_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_op7_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_op7_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim0 / FLASH_OPVR0 pattern overwrite ====================
+    convert_to_string(REG_FLASH_OPVR0[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_opvr0_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_opvr0_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_opvr0_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_opvr0_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim0 / FLASH_OPVR1 pattern overwrite ====================
+    convert_to_string(REG_FLASH_OPVR1[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_opvr1_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_opvr1_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_opvr1_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_opvr1_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim0 / FLASH_OPVR2 pattern overwrite ====================
+    convert_to_string(REG_FLASH_OPVR2[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_opvr2_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_opvr2_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_opvr2_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_opvr2_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim0 / FLASH_OPVR3 pattern overwrite ====================
+    convert_to_string(REG_FLASH_OPVR3[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_opvr3_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_opvr3_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_opvr3_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_opvr3_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim0 / FLASH_OPVR4 pattern overwrite ====================
+    convert_to_string(REG_FLASH_OPVR4[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_opvr4_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_opvr4_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_opvr4_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_opvr4_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim0 / FLASH_OPVR5 pattern overwrite ====================
+    convert_to_string(REG_FLASH_OPVR5[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_opvr5_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim0:flash_opvr5_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_opvr5_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim0:flash_opvr5_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim1 / PMU_TRIM0 pattern overwrite ====================
+    convert_to_string(REG_PMU_TRIM0[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:pmu_trim0_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:pmu_trim0_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:pmu_trim0_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:pmu_trim0_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim1 / PMU_TRIM1 pattern overwrite ====================
+    convert_to_string(REG_PMU_TRIM1[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:pmu_trim1_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:pmu_trim1_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:pmu_trim1_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:pmu_trim1_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim1 / PMU_TRIM2 pattern overwrite ====================
+    convert_to_string(REG_PMU_TRIM2[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:pmu_trim2_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:pmu_trim2_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:pmu_trim2_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:pmu_trim2_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim1 / PMU_TRIM3 pattern overwrite ====================
+    convert_to_string(REG_PMU_TRIM3[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:pmu_trim3_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:pmu_trim3_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:pmu_trim3_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:pmu_trim3_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim1 / CLK_TRIM0 pattern overwrite ====================
+    convert_to_string(REG_CLK_TRIM0[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:clk_trim0_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:clk_trim0_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:clk_trim0_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:clk_trim0_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim1 / CLK_TRIM1 pattern overwrite ====================
+    convert_to_string(REG_CLK_TRIM1[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:clk_trim1_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:clk_trim1_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:clk_trim1_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:clk_trim1_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim1 / CLK_TRIM2 pattern overwrite ====================
+    convert_to_string(REG_CLK_TRIM2[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:clk_trim2_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:clk_trim2_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:clk_trim2_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:clk_trim2_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim1 / CLK_TRIM3 pattern overwrite ====================
+    convert_to_string(REG_CLK_TRIM3[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:clk_trim3_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:clk_trim3_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:clk_trim3_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:clk_trim3_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim1 / ANA_IP_TRIM0 pattern overwrite ====================
+    convert_to_string(REG_ANA_IP_TRIM0[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:ana_ip_trim0_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:ana_ip_trim0_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:ana_ip_trim0_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:ana_ip_trim0_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim1 / ANA_IP_TRIM1 pattern overwrite ====================
+    convert_to_string(REG_ANA_IP_TRIM1[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:ana_ip_trim1_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:ana_ip_trim1_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:ana_ip_trim1_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:ana_ip_trim1_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim1 / ANA_IP_TRIM2 pattern overwrite ====================
+    convert_to_string(REG_ANA_IP_TRIM2[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:ana_ip_trim2_w+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:ana_ip_trim2_r+I,,BUFF_R_P[I]);
+    }
+
+    // ==================== trim1 / ANA_MUX_TRIM0 pattern overwrite ====================
+    convert_to_string(REG_ANA_MUX_TRIM0[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:ana_mux_trim0_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:ana_mux_trim0_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:ana_mux_trim0_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:ana_mux_trim0_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim1 / ANA_MUX_TRIM1 pattern overwrite ====================
+    convert_to_string(REG_ANA_MUX_TRIM1[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:ana_mux_trim1_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:ana_mux_trim1_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:ana_mux_trim1_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:ana_mux_trim1_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim1 / ANA_MUX_TRIM2 pattern overwrite ====================
+    convert_to_string(REG_ANA_MUX_TRIM2[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:ana_mux_trim2_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:ana_mux_trim2_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:ana_mux_trim2_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:ana_mux_trim2_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim1 / ANA_MUX_TRIM3 pattern overwrite ====================
+    convert_to_string(REG_ANA_MUX_TRIM3[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:ana_mux_trim3_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:ana_mux_trim3_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:ana_mux_trim3_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:ana_mux_trim3_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim1 / ANA_MUX_TRIM4 pattern overwrite ====================
+    convert_to_string(REG_ANA_MUX_TRIM4[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:ana_mux_trim4_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:ana_mux_trim4_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:ana_mux_trim4_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:ana_mux_trim4_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== trim1 / ANA_MUX_TRIM5 pattern overwrite ====================
+    convert_to_string(REG_ANA_MUX_TRIM5[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:ana_mux_trim5_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:ana_mux_trim5_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:ana_mux_trim5_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:ana_mux_trim5_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== factory23 / REDRA_CFG0 pattern overwrite ====================
+    convert_to_string(REG_REDRA_CFG0[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_factory23:redra_cfg0_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_factory23:redra_cfg0_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_factory23:redra_cfg0_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_factory23:redra_cfg0_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== factory23 / REDRA_CFG1 pattern overwrite ====================
+    convert_to_string(REG_REDRA_CFG1[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_factory23:redra_cfg1_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_factory23:redra_cfg1_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_factory23:redra_cfg1_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_factory23:redra_cfg1_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== factory23 / REDRA_CFG2 pattern overwrite ====================
+    convert_to_string(REG_REDRA_CFG2[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_factory23:redra_cfg2_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_factory23:redra_cfg2_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_factory23:redra_cfg2_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_factory23:redra_cfg2_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== factory23 / REDRA_CFG3 pattern overwrite ====================
+    convert_to_string(REG_REDRA_CFG3[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_factory23:redra_cfg3_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_factory23:redra_cfg3_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_factory23:redra_cfg3_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_factory23:redra_cfg3_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== factory23 / REDRA_CFG4 pattern overwrite ====================
+    convert_to_string(REG_REDRA_CFG4[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_factory23:redra_cfg4_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_factory23:redra_cfg4_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_factory23:redra_cfg4_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_factory23:redra_cfg4_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== factory23 / REDRA_CFG5 pattern overwrite ====================
+    convert_to_string(REG_REDRA_CFG5[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_factory23:redra_cfg5_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_factory23:redra_cfg5_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_factory23:redra_cfg5_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_factory23:redra_cfg5_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== factory23 / REDRA_CFG6 pattern overwrite ====================
+    convert_to_string(REG_REDRA_CFG6[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_factory23:redra_cfg6_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_factory23:redra_cfg6_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_factory23:redra_cfg6_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_factory23:redra_cfg6_r_n+I,,BUFF_R_N[I]);
+    }
+
+    // ==================== factory23 / REDRA_CFG7 pattern overwrite ====================
+    convert_to_string(REG_REDRA_CFG7[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_factory23:redra_cfg7_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_factory23:redra_cfg7_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_factory23:redra_cfg7_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_factory23:redra_cfg7_r_n+I,,BUFF_R_N[I]);
+    }
+  }
+  SOCKET_INC(FRZ_OFF)
+  {
+    convert_to_string(VREF0P8_ABS_DAC_FINAL[SOCKET],4,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<4;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,set_all_final_vposp:bg_abs_trim_vddk+I,,BUFF_W_P[I]);
+    }
+    convert_to_string(IREF1U_DAC_FINAL[SOCKET],4,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<4;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,set_all_final_vposp:bg_iref_trim_vddk+I,,BUFF_W_P[I]);
+    }
+    convert_to_string(ISA_DAC_FINAL[SOCKET],5,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<5;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,set_all_final_vposp:idac+I,,BUFF_W_P[I]);
+    }
+    convert_to_string(VPOSE_DAC_FINAL[SOCKET],5,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<5;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,set_all_final_vposp:ers_pdac+I,,BUFF_W_P[I]);
+    }
+    convert_to_string(VNEGE_DAC_FINAL[SOCKET],5,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<5;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,set_all_final_vposp:ers_ndac+I,,BUFF_W_P[I]);
+    }
+    convert_to_string(VPOSP_DAC_FINAL[SOCKET],5,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<5;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,set_all_final_vposp:prog_pdac+I,,BUFF_W_P[I]);
+    }
+    for(I=0;I<5;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,set_all_final_vposp:pre_pdac+I,,BUFF_W_P[I]);
+    }
+    convert_to_string(VNEGP_DAC_FINAL[SOCKET],5,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<5;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,set_all_final_vposp:prog_ndac+I,,BUFF_W_P[I]);
+    }
+    for(I=0;I<5;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,set_all_final_vposp:pre_ndac+I,,BUFF_W_P[I]);
+    }
+    convert_to_string(VBL_DAC_FINAL[SOCKET],4,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<4;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,set_all_final_vposp:vbdac+I,,BUFF_W_P[I]);
+    }
+    convert_to_string(VNEG2_DAC_FINAL[SOCKET],4,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<4;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,set_all_final_vposp:vneg2+I,,BUFF_W_P[I]);
+    }
+    convert_to_string(VCSL_DAC_FINAL[SOCKET],4,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<4;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,set_all_final_vposp:vcsl+I,,BUFF_W_P[I]);
+    }
+  }
+  POWER_ON(VCC_TYP);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+  JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="set_all_final_vposp";
+  JUDGE_PAT(set_all_final_vposp,__set_all_final_vposp);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_read_trim0";
+  JUDGE_PAT(fbist_page_read_trim0,__fbist_page_read_trim0);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_read_trim1";
+  JUDGE_PAT(fbist_page_read_trim1,__fbist_page_read_trim1);
+
+  //TEST_NUM++;
+  //TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_read_factory23";
+  //JUDGE_PAT(fbist_page_read_factory23,__fbist_page_read_factory23);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_read_option0";
+  JUDGE_PAT(fbist_page_read_option0,__fbist_page_read_option0);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_read_option1";
+  JUDGE_PAT(fbist_page_read_option1,__fbist_page_read_option1);
+
+  POWER_OFF();
+}
+
+Hsi_Pre_Check_Verify()
+{
+  TEST_NUM=20200;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Hsi_Pre_Check_Verify";
+  POWER_ON(VCC_MAX);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+  JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_hsi_pre_check_verify";
+  JUDGE_PAT(enter_hsi_pre_check_verify,__enter_hsi_pre_check_verify);
+
+  SET_TFTM_MODE(TP, SCHMITT_ON);
+  DATALOG_MSG="hsi_pre_check_Final";
+  JUDGE_FREQ(TP, , , ,124.5KHz, 125.5KHz, @1MHZ, , 50mS, );
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="exit_fbist_mode";
+  JUDGE_PAT(exit_fbist_mode,__exit_fbist_mode);
+
+  SET_TFTM_MODE(TP, SCHMITT_OFF);
+  POWER_OFF();
+}
+
+Hsi_8M_Trim()
+{
+  TEST_NUM=50;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Hsi_8M_Trim";
+  TEST_NO(TEST_NUM);DATALOG_MSG="hsi_8m_trim";
+
+  double trimTar=125;
+
+  double trimValue[MAX_SITE],trimFinalValue[MAX_SITE];
+  int trimDac[MAX_SITE];
+
+  int binAryCyc=8;
+
+  //initial
+  for(I=0;I<MAX_SITE;I++)
+  {
+    trimValue[I]=0;
+    trimFinalValue[I]=0;
+
+    trimDac[I]=512;
+
+  }
+
+  POWER_ON(VCC_TYP);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+  JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_hsi_8m";
+  JUDGE_PAT(enter_hsi_8m,__enter_hsi_8m);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="set_all_final_vposp";
+  JUDGE_PAT(set_all_final_vposp,__set_all_final_vposp);
+
+  set_hsi_vrega_trim_data(HSI_VREGA_DAC_FINAL);
+
+  SET_TFTM_MODE(TP, SCHMITT_ON);
+  do
+  {
+    set_hsi_8m_trim_data(trimDac);
+
+    MEAS_FREQ(TP, , , , @1MHZ, , 50mS, );
+    TEST_NUM++;
+    TEST_NO(TEST_NUM);DATALOG_MSG="hsi_8m_trim";
+    SOCKET_INC(FRZ_OFF)
+    {
+      trimValue[SOCKET] = RESULT_PIN(SOCKET, TP)/1000; //Khz
+      JUDGE_VARIABLE(SOCKET,trimDac[SOCKET], 0, 1023, "Hsi_8M_dac");
+      JUDGE_VARIABLE(SOCKET,trimValue[SOCKET], -125, 750, "Hsi_8M_value");
+
+      if(fabs(trimValue[SOCKET]-trimTar)<fabs(trimFinalValue[SOCKET]-trimTar))
+      {
+        trimFinalValue[SOCKET] = trimValue[SOCKET];
+        HSI_8M_DAC_FINAL[SOCKET] = trimDac[SOCKET];
+      }
+
+      if (trimValue[SOCKET] < trimTar)
+      {
+        trimDac[SOCKET] = trimDac[SOCKET] + (int)pow((float)2, (float)binAryCyc);
+      }
+
+      else
+      {
+        trimDac[SOCKET] = trimDac[SOCKET] - (int)pow((float)2, (float)binAryCyc);
+      }
+
+    }
+
+    binAryCyc-=1;
+
+  }while(binAryCyc>=-1);
+  //fflush(stdout);
+
+  set_hsi_8m_trim_data(HSI_8M_DAC_FINAL);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="hsi_8m_trim";
+
+  SOCKET_INC(FRZ_OFF)
+  {
+    JUDGE_VARIABLE(SOCKET,HSI_8M_DAC_FINAL[SOCKET],0, 1023, "Hsi_8M_dac_f");
+  }
+
+  DATALOG_MSG="Hsi_8M_value_f";
+  JUDGE_FREQ(TP, , , ,124.5KHz, 125.5KHz, @1MHZ, , 50mS, );
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="exit_fbist_mode";
+  JUDGE_PAT(exit_fbist_mode,__exit_fbist_mode);
+
+  SET_TFTM_MODE(TP, SCHMITT_OFF);
+
+  POWER_OFF();
+  //POWER_DOWN_FAIL_SITE_X(MODE_B);
+
+}
+
+Hsi_8M_Dac_Loop()
+{
+  TEST_NUM=50;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Hsi_8M_Dac_Loop";
+  TEST_NO(TEST_NUM);DATALOG_MSG="hsi_8m_dac_loop";
+
+  double trimTar=125;
+
+  double trimValue[MAX_SITE],trimFinalValue[MAX_SITE];
+  int trimDac[MAX_SITE];
+
+  int cyc=0;
+  int endCyc=1024;
+  char cycMsg[48];
+
+  //initial
+  for(I=0;I<MAX_SITE;I++)
+  {
+    trimValue[I]=0;
+    trimFinalValue[I]=0;
+
+    trimDac[I]=0;
+
+  }
+
+  POWER_ON(VCC_TYP);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+  JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_hsi_8m";
+  JUDGE_PAT(enter_hsi_8m,__enter_hsi_8m);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="set_all_final_vposp";
+  JUDGE_PAT(set_all_final_vposp,__set_all_final_vposp);
+
+  set_hsi_vrega_trim_data(HSI_VREGA_DAC_FINAL);
+
+  SET_TFTM_MODE(TP, SCHMITT_ON);
+  do
+  {
+    sprintf(cycMsg,"hsi_8m_trim_dac_%d",cyc);
+    cyc++;
+    set_hsi_8m_trim_data(trimDac);
+
+    MEAS_FREQ(TP, , , , @1MHZ, , 50mS, );
+    TEST_NUM++;
+    TEST_NO(TEST_NUM);DATALOG_MSG="hsi_8m_trim";
+    SOCKET_INC(FRZ_OFF)
+    {
+      trimValue[SOCKET] = RESULT_PIN(SOCKET, TP)/1000; //Khz
+      JUDGE_VARIABLE(SOCKET,trimValue[SOCKET], -125, 750, cycMsg);
+
+      if(fabs(trimValue[SOCKET]-trimTar)<fabs(trimFinalValue[SOCKET]-trimTar))
+      {
+        trimFinalValue[SOCKET] = trimValue[SOCKET];
+        HSI_8M_DAC_FINAL[SOCKET] = trimDac[SOCKET];
+      }
+
+      if(cyc<endCyc) trimDac[SOCKET] = cyc;
+    }
+
+  }while(cyc<endCyc);
+  //fflush(stdout);
+
+  set_hsi_8m_trim_data(HSI_8M_DAC_FINAL);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="hsi_8m_trim";
+
+  SOCKET_INC(FRZ_OFF)
+  {
+    JUDGE_VARIABLE(SOCKET,HSI_8M_DAC_FINAL[SOCKET],0, 1023, "Hsi_8M_dac_f");
+  }
+
+  DATALOG_MSG="Hsi_8M_value_f";
+  JUDGE_FREQ(TP, , , ,124.5KHz, 125.5KHz, @1MHZ, , 50mS, );
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="exit_fbist_mode";
+  JUDGE_PAT(exit_fbist_mode,__exit_fbist_mode);
+
+  SET_TFTM_MODE(TP, SCHMITT_OFF);
+
+  POWER_OFF();
+  //POWER_DOWN_FAIL_SITE_X(MODE_B);
+
+}
+
+Hsi_16M_Trim()
+{
+  TEST_NUM=200;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Hsi_16M_Trim";
+  TEST_NO(TEST_NUM);DATALOG_MSG="hsi_16m_trim";
+
+  double trimTar=250;
+
+  double trimValue[MAX_SITE],trimFinalValue[MAX_SITE];
+  int trimDac[MAX_SITE];
+
+  int binAryCyc=8;
+
+  //initial
+  for(I=0;I<MAX_SITE;I++)
+  {
+    trimValue[I]=0;
+    trimFinalValue[I]=0;
+
+    trimDac[I]=512;
+
+  }
+
+  POWER_ON(VCC_TYP);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+  JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_hsi_16m";
+  JUDGE_PAT(enter_hsi_16m,__enter_hsi_16m);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="set_all_final_vposp";
+  JUDGE_PAT(set_all_final_vposp,__set_all_final_vposp);
+
+  set_hsi_vrega_trim_data(HSI_VREGA_DAC_FINAL);
+
+  SET_TFTM_MODE(TP, SCHMITT_ON);
+  do
+  {
+    set_hsi_16m_trim_data(trimDac);
+
+    MEAS_FREQ(TP, , , , @1MHZ, , 50mS, );
+    TEST_NUM++;
+    TEST_NO(TEST_NUM);DATALOG_MSG="hsi_16m_trim";
+    SOCKET_INC(FRZ_OFF)
+    {
+      trimValue[SOCKET] = RESULT_PIN(SOCKET, TP)/1000; //Khz
+      JUDGE_VARIABLE(SOCKET,trimDac[SOCKET], 0, 1023, "Hsi_16M_dac");
+      JUDGE_VARIABLE(SOCKET,trimValue[SOCKET], -250, 1500, "Hsi_16M_value");
+
+      if(fabs(trimValue[SOCKET]-trimTar)<fabs(trimFinalValue[SOCKET]-trimTar))
+      {
+        trimFinalValue[SOCKET] = trimValue[SOCKET];
+        HSI_16M_DAC_FINAL[SOCKET] = trimDac[SOCKET];
+      }
+
+      if (trimValue[SOCKET] < trimTar)
+      {
+        trimDac[SOCKET] = trimDac[SOCKET] + (int)pow((float)2, (float)binAryCyc);
+      }
+
+      else
+      {
+        trimDac[SOCKET] = trimDac[SOCKET] - (int)pow((float)2, (float)binAryCyc);
+      }
+
+    }
+
+    binAryCyc-=1;
+
+  }while(binAryCyc>=-1);
+  //fflush(stdout);
+
+  set_hsi_16m_trim_data(HSI_16M_DAC_FINAL);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="hsi_16m_trim";
+
+  SOCKET_INC(FRZ_OFF)
+  {
+    JUDGE_VARIABLE(SOCKET,HSI_16M_DAC_FINAL[SOCKET],0, 1023, "Hsi_16M_dac_f");
+  }
+
+  DATALOG_MSG="Hsi_16M_value_f";
+  JUDGE_FREQ(TP, , , ,249KHz, 251KHz, @1MHZ, , 50mS, );
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="exit_fbist_mode";
+  JUDGE_PAT(exit_fbist_mode,__exit_fbist_mode);
+
+  SET_TFTM_MODE(TP, SCHMITT_OFF);
+
+  POWER_OFF();
+  //POWER_DOWN_FAIL_SITE_X(MODE_B);
+
+}
+
+Hsi_16M_Dac_Loop()
+{
+  TEST_NUM=200;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Hsi_16M_Dac_Loop";
+  TEST_NO(TEST_NUM);DATALOG_MSG="hsi_16m_dac_loop";
+
+  double trimTar=250;
+
+  double trimValue[MAX_SITE],trimFinalValue[MAX_SITE];
+  int trimDac[MAX_SITE];
+
+  int cyc=0;
+  int endCyc=1024;
+  char cycMsg[48];
+
+  //initial
+  for(I=0;I<MAX_SITE;I++)
+  {
+    trimValue[I]=0;
+    trimFinalValue[I]=0;
+
+    trimDac[I]=0;
+
+  }
+
+  POWER_ON(VCC_TYP);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+  JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_hsi_16m";
+  JUDGE_PAT(enter_hsi_16m,__enter_hsi_16m);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="set_all_final_vposp";
+  JUDGE_PAT(set_all_final_vposp,__set_all_final_vposp);
+
+  set_hsi_vrega_trim_data(HSI_VREGA_DAC_FINAL);
+
+  SET_TFTM_MODE(TP, SCHMITT_ON);
+  do
+  {
+    sprintf(cycMsg,"hsi_16m_trim_dac_%d",cyc);
+    cyc++;
+    set_hsi_16m_trim_data(trimDac);
+
+    MEAS_FREQ(TP, , , , @1MHZ, , 50mS, );
+    TEST_NUM++;
+    TEST_NO(TEST_NUM);DATALOG_MSG="hsi_16m_trim";
+    SOCKET_INC(FRZ_OFF)
+    {
+      trimValue[SOCKET] = RESULT_PIN(SOCKET, TP)/1000; //Khz
+      JUDGE_VARIABLE(SOCKET,trimValue[SOCKET], -250, 1500, cycMsg);
+
+      if(fabs(trimValue[SOCKET]-trimTar)<fabs(trimFinalValue[SOCKET]-trimTar))
+      {
+        trimFinalValue[SOCKET] = trimValue[SOCKET];
+        HSI_16M_DAC_FINAL[SOCKET] = trimDac[SOCKET];
+      }
+
+      if(cyc<endCyc) trimDac[SOCKET] = cyc;
+    }
+
+  }while(cyc<endCyc);
+  //fflush(stdout);
+
+  set_hsi_16m_trim_data(HSI_16M_DAC_FINAL);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="hsi_16m_trim";
+
+  SOCKET_INC(FRZ_OFF)
+  {
+    JUDGE_VARIABLE(SOCKET,HSI_16M_DAC_FINAL[SOCKET],0, 1023, "Hsi_16M_dac_f");
+  }
+
+  DATALOG_MSG="Hsi_16M_value_f";
+  JUDGE_FREQ(TP, , , ,249KHz, 251KHz, @1MHZ, , 50mS, );
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="exit_fbist_mode";
+  JUDGE_PAT(exit_fbist_mode,__exit_fbist_mode);
+
+  SET_TFTM_MODE(TP, SCHMITT_OFF);
+
+  POWER_OFF();
+  //POWER_DOWN_FAIL_SITE_X(MODE_B);
+
+}
+
+Hsi_24M_Trim()
+{
+  TEST_NUM=300;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Hsi_24M_Trim";
+  TEST_NO(TEST_NUM);DATALOG_MSG="hsi_24m_trim";
+
+  double trimTar=375;
+
+  double trimValue[MAX_SITE],trimFinalValue[MAX_SITE];
+  int trimDac[MAX_SITE];
+
+  int binAryCyc=8;
+
+  //initial
+  for(I=0;I<MAX_SITE;I++)
+  {
+    trimValue[I]=0;
+    trimFinalValue[I]=0;
+
+    trimDac[I]=512;
+
+  }
+
+  POWER_ON(VCC_TYP);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+  JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_hsi_24m";
+  JUDGE_PAT(enter_hsi_24m,__enter_hsi_24m);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="set_all_final_vposp";
+  JUDGE_PAT(set_all_final_vposp,__set_all_final_vposp);
+
+  set_hsi_vrega_trim_data(HSI_VREGA_DAC_FINAL);
+
+  SET_TFTM_MODE(TP, SCHMITT_ON);
+  do
+  {
+    set_hsi_24m_trim_data(trimDac);
+
+    MEAS_FREQ(TP, , , , @1MHZ, , 50mS, );
+    TEST_NUM++;
+    TEST_NO(TEST_NUM);DATALOG_MSG="hsi_24m_trim";
+    SOCKET_INC(FRZ_OFF)
+    {
+      trimValue[SOCKET] = RESULT_PIN(SOCKET, TP)/1000; //Khz
+      JUDGE_VARIABLE(SOCKET,trimDac[SOCKET], 0, 1023, "Hsi_24M_dac");
+      JUDGE_VARIABLE(SOCKET,trimValue[SOCKET], -375, 2250, "Hsi_24M_value");
+
+      if(fabs(trimValue[SOCKET]-trimTar)<fabs(trimFinalValue[SOCKET]-trimTar))
+      {
+        trimFinalValue[SOCKET] = trimValue[SOCKET];
+        HSI_24M_DAC_FINAL[SOCKET] = trimDac[SOCKET];
+      }
+
+      if (trimValue[SOCKET] < trimTar)
+      {
+        trimDac[SOCKET] = trimDac[SOCKET] + (int)pow((float)2, (float)binAryCyc);
+      }
+
+      else
+      {
+        trimDac[SOCKET] = trimDac[SOCKET] - (int)pow((float)2, (float)binAryCyc);
+      }
+
+    }
+
+    binAryCyc-=1;
+
+  }while(binAryCyc>=-1);
+  //fflush(stdout);
+
+  set_hsi_24m_trim_data(HSI_24M_DAC_FINAL);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="hsi_24m_trim";
+
+  SOCKET_INC(FRZ_OFF)
+  {
+    JUDGE_VARIABLE(SOCKET,HSI_24M_DAC_FINAL[SOCKET],0, 1023, "Hsi_24M_dac_f");
+  }
+
+  DATALOG_MSG="Hsi_24M_value_f";
+  JUDGE_FREQ(TP, , , ,373.5KHz, 376.5KHz, @1MHZ, , 50mS, );
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="exit_fbist_mode";
+  JUDGE_PAT(exit_fbist_mode,__exit_fbist_mode);
+
+  SET_TFTM_MODE(TP, SCHMITT_OFF);
+
+  POWER_OFF();
+  //POWER_DOWN_FAIL_SITE_X(MODE_B);
+
+}
+
+Hsi_24M_Dac_Loop()
+{
+  TEST_NUM=300;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Hsi_24M_Dac_Loop";
+  TEST_NO(TEST_NUM);DATALOG_MSG="hsi_24m_dac_loop";
+
+  double trimTar=375;
+
+  double trimValue[MAX_SITE],trimFinalValue[MAX_SITE];
+  int trimDac[MAX_SITE];
+
+  int cyc=0;
+  int endCyc=1024;
+  char cycMsg[48];
+
+  //initial
+  for(I=0;I<MAX_SITE;I++)
+  {
+    trimValue[I]=0;
+    trimFinalValue[I]=0;
+
+    trimDac[I]=0;
+
+  }
+
+  POWER_ON(VCC_TYP);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+  JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_hsi_24m";
+  JUDGE_PAT(enter_hsi_24m,__enter_hsi_24m);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="set_all_final_vposp";
+  JUDGE_PAT(set_all_final_vposp,__set_all_final_vposp);
+
+  set_hsi_vrega_trim_data(HSI_VREGA_DAC_FINAL);
+
+  SET_TFTM_MODE(TP, SCHMITT_ON);
+  do
+  {
+    sprintf(cycMsg,"hsi_24m_trim_dac_%d",cyc);
+    cyc++;
+    set_hsi_24m_trim_data(trimDac);
+
+    MEAS_FREQ(TP, , , , @1MHZ, , 50mS, );
+    TEST_NUM++;
+    TEST_NO(TEST_NUM);DATALOG_MSG="hsi_24m_trim";
+    SOCKET_INC(FRZ_OFF)
+    {
+      trimValue[SOCKET] = RESULT_PIN(SOCKET, TP)/1000; //Khz
+      JUDGE_VARIABLE(SOCKET,trimValue[SOCKET], -375, 2250, cycMsg);
+
+      if(fabs(trimValue[SOCKET]-trimTar)<fabs(trimFinalValue[SOCKET]-trimTar))
+      {
+        trimFinalValue[SOCKET] = trimValue[SOCKET];
+        HSI_24M_DAC_FINAL[SOCKET] = trimDac[SOCKET];
+      }
+
+      if(cyc<endCyc) trimDac[SOCKET] = cyc;
+    }
+
+  }while(cyc<endCyc);
+  //fflush(stdout);
+
+  set_hsi_24m_trim_data(HSI_24M_DAC_FINAL);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="hsi_24m_trim";
+
+  SOCKET_INC(FRZ_OFF)
+  {
+    JUDGE_VARIABLE(SOCKET,HSI_24M_DAC_FINAL[SOCKET],0, 1023, "Hsi_24M_dac_f");
+  }
+
+  DATALOG_MSG="Hsi_24M_value_f";
+  JUDGE_FREQ(TP, , , ,373.5KHz, 376.5KHz, @1MHZ, , 50mS, );
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="exit_fbist_mode";
+  JUDGE_PAT(exit_fbist_mode,__exit_fbist_mode);
+
+  SET_TFTM_MODE(TP, SCHMITT_OFF);
+
+  POWER_OFF();
+  //POWER_DOWN_FAIL_SITE_X(MODE_B);
+
+}
+
+Hsi_48M_Trim()
+{
+  TEST_NUM=400;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Hsi_48M_Trim";
+  TEST_NO(TEST_NUM);DATALOG_MSG="hsi_48m_trim";
+
+  double trimTar=750;
+
+  double trimValue[MAX_SITE],trimFinalValue[MAX_SITE];
+  int trimDac[MAX_SITE];
+
+  int binAryCyc=8;
+
+  //initial
+  for(I=0;I<MAX_SITE;I++)
+  {
+    trimValue[I]=0;
+    trimFinalValue[I]=0;
+
+    trimDac[I]=512;
+
+  }
+
+  POWER_ON(VCC_TYP);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+  JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_hsi_48m";
+  JUDGE_PAT(enter_hsi_48m,__enter_hsi_48m);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="set_all_final_vposp";
+  JUDGE_PAT(set_all_final_vposp,__set_all_final_vposp);
+
+  set_hsi_vrega_trim_data(HSI_VREGA_DAC_FINAL);
+
+  SET_TFTM_MODE(TP, SCHMITT_ON);
+  do
+  {
+    set_hsi_48m_trim_data(trimDac);
+
+    MEAS_FREQ(TP, , , , @1MHZ, , 50mS, );
+    TEST_NUM++;
+    TEST_NO(TEST_NUM);DATALOG_MSG="hsi_48m_trim";
+    SOCKET_INC(FRZ_OFF)
+    {
+      trimValue[SOCKET] = RESULT_PIN(SOCKET, TP)/1000; //Khz
+      JUDGE_VARIABLE(SOCKET,trimDac[SOCKET], 0, 1023, "Hsi_48M_dac");
+      JUDGE_VARIABLE(SOCKET,trimValue[SOCKET], -750, 4500, "Hsi_48M_value");
+
+      if(fabs(trimValue[SOCKET]-trimTar)<fabs(trimFinalValue[SOCKET]-trimTar))
+      {
+        trimFinalValue[SOCKET] = trimValue[SOCKET];
+        HSI_48M_DAC_FINAL[SOCKET] = trimDac[SOCKET];
+      }
+
+      if (trimValue[SOCKET] < trimTar)
+      {
+        trimDac[SOCKET] = trimDac[SOCKET] + (int)pow((float)2, (float)binAryCyc);
+      }
+
+      else
+      {
+        trimDac[SOCKET] = trimDac[SOCKET] - (int)pow((float)2, (float)binAryCyc);
+      }
+
+    }
+
+    binAryCyc-=1;
+
+  }while(binAryCyc>=-1);
+  //fflush(stdout);
+
+  set_hsi_48m_trim_data(HSI_48M_DAC_FINAL);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="hsi_48m_trim";
+
+  SOCKET_INC(FRZ_OFF)
+  {
+    JUDGE_VARIABLE(SOCKET,HSI_48M_DAC_FINAL[SOCKET],0, 1023, "Hsi_48M_dac_f");
+  }
+
+  DATALOG_MSG="Hsi_48M_value_f";
+  JUDGE_FREQ(TP, , , ,747KHz, 753KHz, @1MHZ, , 50mS, );
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="exit_fbist_mode";
+  JUDGE_PAT(exit_fbist_mode,__exit_fbist_mode);
+
+  SET_TFTM_MODE(TP, SCHMITT_OFF);
+
+  POWER_OFF();
+  //POWER_DOWN_FAIL_SITE_X(MODE_B);
+
+}
+
+Hsi_48M_Dac_Loop()
+{
+  TEST_NUM=400;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Hsi_48M_Dac_Loop";
+  TEST_NO(TEST_NUM);DATALOG_MSG="hsi_48m_dac_loop";
+
+  double trimTar=750;
+
+  double trimValue[MAX_SITE],trimFinalValue[MAX_SITE];
+  int trimDac[MAX_SITE];
+
+  int cyc=0;
+  int endCyc=1024;
+  char cycMsg[48];
+
+  //initial
+  for(I=0;I<MAX_SITE;I++)
+  {
+    trimValue[I]=0;
+    trimFinalValue[I]=0;
+
+    trimDac[I]=0;
+
+  }
+
+  POWER_ON(VCC_TYP);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+  JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_hsi_48m";
+  JUDGE_PAT(enter_hsi_48m,__enter_hsi_48m);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="set_all_final_vposp";
+  JUDGE_PAT(set_all_final_vposp,__set_all_final_vposp);
+
+  set_hsi_vrega_trim_data(HSI_VREGA_DAC_FINAL);
+
+  SET_TFTM_MODE(TP, SCHMITT_ON);
+  do
+  {
+    sprintf(cycMsg,"hsi_48m_trim_dac_%d",cyc);
+    cyc++;
+    set_hsi_48m_trim_data(trimDac);
+
+    MEAS_FREQ(TP, , , , @1MHZ, , 50mS, );
+    TEST_NUM++;
+    TEST_NO(TEST_NUM);DATALOG_MSG="hsi_48m_trim";
+    SOCKET_INC(FRZ_OFF)
+    {
+      trimValue[SOCKET] = RESULT_PIN(SOCKET, TP)/1000; //Khz
+      JUDGE_VARIABLE(SOCKET,trimValue[SOCKET], -750, 4500, cycMsg);
+
+      if(fabs(trimValue[SOCKET]-trimTar)<fabs(trimFinalValue[SOCKET]-trimTar))
+      {
+        trimFinalValue[SOCKET] = trimValue[SOCKET];
+        HSI_48M_DAC_FINAL[SOCKET] = trimDac[SOCKET];
+      }
+
+      if(cyc<endCyc) trimDac[SOCKET] = cyc;
+    }
+
+  }while(cyc<endCyc);
+  //fflush(stdout);
+
+  set_hsi_48m_trim_data(HSI_48M_DAC_FINAL);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="hsi_48m_trim";
+
+  SOCKET_INC(FRZ_OFF)
+  {
+    JUDGE_VARIABLE(SOCKET,HSI_48M_DAC_FINAL[SOCKET],0, 1023, "Hsi_48M_dac_f");
+  }
+
+  DATALOG_MSG="Hsi_48M_value_f";
+  JUDGE_FREQ(TP, , , ,747KHz, 753KHz, @1MHZ, , 50mS, );
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="exit_fbist_mode";
+  JUDGE_PAT(exit_fbist_mode,__exit_fbist_mode);
+
+  SET_TFTM_MODE(TP, SCHMITT_OFF);
+
+  POWER_OFF();
+  //POWER_DOWN_FAIL_SITE_X(MODE_B);
+
+}
+
+Dc_Leakage_Test()
+{
+  TEST_NUM=20700;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Dc_Leakage_Test";
+  POWER_ON(VCC_MAX);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_IO_LEAKAGE_KEEP_SWD";
+  JUDGE_PAT(PCD102_IO_LEAKAGE_KEEP_SWD,__PCD102_IO_LEAKAGE_KEEP_SWD);
+
+  RELAY_OFF(IO_ALLPINS,PDCL,2mS);
+
+  // ==================== sub: Leakage_High_Test ====================
+  RELAY_ON(Leakage_ODD_pins,PPMU_PDCL,2mS);
+  RELAY_ON(Leakage_EVEN_pins,PPMU_PDCL,2mS);
+  FORCE_V_PPMU(Leakage_ODD_pins,VCC_TYP,,@2uA,,2mS);
+  FORCE_V_PPMU(Leakage_EVEN_pins,0V,,@2uA,,2mS);
+  WAIT(2mS);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="leakage_high_test_odd";
+  JUDGE_I_PPMU(Leakage_ODD_pins,-200nA,200nA,2mS);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="leakage_high_test_even";
+  JUDGE_I_PPMU(Leakage_EVEN_pins,-200nA,200nA,2mS);
+  FORCE_V_PPMU(Leakage_ODD_pins,0V,,@2uA,,2mS);
+  FORCE_V_PPMU(Leakage_EVEN_pins,0V,,@2uA,,2mS);
+  RELAY_OFF(Leakage_ODD_pins,PPMU_PDCL,2mS);
+  RELAY_OFF(Leakage_EVEN_pins,PPMU_PDCL,2mS);
+
+
+  // ==================== sub: Leakage_Low_Test ====================
+  RELAY_ON(Leakage_ODD_pins,PPMU_PDCL,2mS);
+  RELAY_ON(Leakage_EVEN_pins,PPMU_PDCL,2mS);
+  FORCE_V_PPMU(Leakage_ODD_pins,0V,,@2uA,,2mS);
+  FORCE_V_PPMU(Leakage_EVEN_pins,VCC_TYP,,@2uA,,2mS);
+  WAIT(2mS);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="leakage_low_test_odd";
+  JUDGE_I_PPMU(Leakage_ODD_pins,-200nA,200nA,2mS);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="leakage_low_test_even";
+  JUDGE_I_PPMU(Leakage_EVEN_pins,-200nA,200nA,2mS);
+  FORCE_V_PPMU(Leakage_ODD_pins,0V,,@2uA,,2mS);
+  FORCE_V_PPMU(Leakage_EVEN_pins,0V,,@2uA,,2mS);
+  RELAY_OFF(Leakage_ODD_pins,PPMU_PDCL,2mS);
+  RELAY_OFF(Leakage_EVEN_pins,PPMU_PDCL,2mS);
+
+  POWER_OFF();
+}
+
+Dc_Volvoh_Test()
+{
+  TEST_NUM=20900;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Dc_Volvoh_Test";
+  POWER_ON(2.7);
+
+  char temp_group[48],log_msg[48];
+
+
+  // ==================== sub: VOL_Test ====================
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_IO_VOL_KEEP_SWD";
+  JUDGE_PAT(PCD102_IO_VOL_KEEP_SWD,__PCD102_IO_VOL_KEEP_SWD);
+
+  RELAY_OFF(IO_ALLPINS,PDCL,2mS);
+  for(I=1;I<=11;I++)
+  {
+    sprintf(temp_group,"DC%d_pins",I);
+    GetPinbyName(temp_group);
+    RELAY_ON(MT_GROUP_PINS,PPMU_PDCL,2mS);
+    TEST_NUM++;
+    sprintf(log_msg,"vol_test_dc%d",I);
+    TEST_NO(TEST_NUM); DATALOG_MSG=log_msg;
+    FORCE_I_PPMU(MT_GROUP_PINS,0mA,@2mA,,6V,-2V,3mS);
+    FORCE_I_PPMU(MT_GROUP_PINS,4mA,@32mA,,6V,-2V,3mS);
+    WAIT(2mS);
+    JUDGE_V_PPMU(MT_GROUP_PINS,0.02V,0.5V,2mS);
+    FORCE_V_PPMU(MT_GROUP_PINS,0V,,@2uA,,2mS);
+    RELAY_OFF(MT_GROUP_PINS,PPMU_PDCL,2mS);
+  }
+  
+  RELAY_ON(IO_ALLPINS,PDCL,2mS);
+
+  // ==================== sub: VOH_Test ====================
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_IO_VOH_KEEP_SWD";
+  JUDGE_PAT(PCD102_IO_VOH_KEEP_SWD,__PCD102_IO_VOH_KEEP_SWD);
+
+  RELAY_OFF(IO_ALLPINS,PDCL,2mS);
+  for(I=1;I<=11;I++)
+  {
+    sprintf(temp_group,"DC%d_pins",I);
+    GetPinbyName(temp_group);
+    RELAY_ON(MT_GROUP_PINS,PPMU_PDCL,2mS);
+    TEST_NUM++;
+    sprintf(log_msg,"voh_test_dc%d",I);
+    TEST_NO(TEST_NUM); DATALOG_MSG=log_msg;
+    FORCE_I_PPMU(MT_GROUP_PINS,0mA,@2mA,,6V,-2V,3mS);
+    FORCE_I_PPMU(MT_GROUP_PINS,-4mA,@32mA,,6V,-2V,3mS);
+    WAIT(2mS);
+    JUDGE_V_PPMU(MT_GROUP_PINS,2.3V,2.8V,2mS);
+    FORCE_V_PPMU(MT_GROUP_PINS,0V,,@2uA,,2mS);
+    RELAY_OFF(MT_GROUP_PINS,PPMU_PDCL,2mS);
+  }
+
+  POWER_OFF();
+}
+
+Dc_Rpdrpu_Test()
+{
+  TEST_NUM=21100;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Dc_Rpdrpu_Test";
+  POWER_ON(VCC_TYP);
+
+  char temp_group[48],log_msg[48];
+
+
+  // ==================== sub: RPU_Test ====================
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_IO_RPD_KEEP_SWD";
+  JUDGE_PAT(PCD102_IO_RPD_KEEP_SWD,__PCD102_IO_RPD_KEEP_SWD);
+
+  RELAY_OFF(IO_ALLPINS,PDCL,2mS);
+  for(I=1;I<=11;I++)
+  {
+    sprintf(temp_group,"DC%d_pins",I);
+    GetPinbyName(temp_group);
+    RELAY_ON(MT_GROUP_PINS,PPMU_PDCL,2mS);
+    TEST_NUM++;
+    sprintf(log_msg,"rpu_test_dc%d",I);
+    TEST_NO(TEST_NUM); DATALOG_MSG=log_msg;
+    FORCE_V_PPMU(MT_GROUP_PINS,VCC_TYP,,@200uA,,2mS);
+    WAIT(2mS);
+    JUDGE_I_PPMU(MT_GROUP_PINS,55uA,110uA,2mS);
+    FORCE_V_PPMU(MT_GROUP_PINS,0V,,@200uA,,2mS);
+    RELAY_OFF(MT_GROUP_PINS,PPMU_PDCL,2mS);
+  }
+
+
+  // ==================== sub: RPD_Test ====================
+  RELAY_ON(IO_ALLPINS,PDCL,2mS);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_IO_RPU_KEEP_SWD";
+  JUDGE_PAT(PCD102_IO_RPU_KEEP_SWD,__PCD102_IO_RPU_KEEP_SWD);
+
+  RELAY_OFF(IO_ALLPINS,PDCL,2mS);
+  for(I=1;I<=11;I++)
+  {
+    sprintf(temp_group,"DC%d_pins",I);
+    GetPinbyName(temp_group);
+    RELAY_ON(MT_GROUP_PINS,PPMU_PDCL,2mS);
+    TEST_NUM++;
+    sprintf(log_msg,"rpd_test_dc%d",I);
+    TEST_NO(TEST_NUM); DATALOG_MSG=log_msg;
+    FORCE_V_PPMU(MT_GROUP_PINS,0V,,@200uA,,2mS);
+    WAIT(2mS);
+    JUDGE_I_PPMU(MT_GROUP_PINS,-110uA,-55uA,2mS);
+    FORCE_V_PPMU(MT_GROUP_PINS,0V,,@200uA,,2mS);
+    RELAY_OFF(MT_GROUP_PINS,PPMU_PDCL,2mS);
+  }
+
+  POWER_OFF();
+}
+
+Dc_Vihvil_Test()
+{
+  TEST_NUM=21300;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Dc_Vihvil_Test";
+  POWER_ON(VCC_TYP);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_IO_VILVIH_INIT";
+  JUDGE_PAT(PCD102_IO_VILVIH_INIT,__PCD102_IO_VILVIH_INIT);
+
+  PIN_MODE(VILVIH_ODD,F0,EDGE,MASK,IO_ON,OFF);
+  PIN_MODE(VILVIH_EVEN,F0,EDGE,MASK,IO_ON,OFF);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_IO_IDR_CHECK_L";
+  JUDGE_PAT(PCD102_IO_IDR_CHECK_L,__PCD102_IO_IDR_CHECK_L);
+
+  PIN_MODE(VILVIH_ODD,F1,EDGE,MASK,IO_ON,OFF);
+  PIN_MODE(VILVIH_EVEN,F1,EDGE,MASK,IO_ON,OFF);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_IO_IDR_CHECK_H";
+  JUDGE_PAT(PCD102_IO_IDR_CHECK_H,__PCD102_IO_IDR_CHECK_H);
+
+  PIN_MODE(VILVIH_ODD,NRZ,EDGE,ENABLE,IO_NRZ,OFF);
+  PIN_MODE(VILVIH_EVEN,NRZ,EDGE,ENABLE,IO_NRZ,OFF);
+  POWER_OFF();
+}
+
+Download_Code()
+{
+  TEST_NUM=21400;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Download_Code";
+  
+  // ==================== sub: Getkey====================
+  
+  POWER_ON(VCC_MAX);
+  
+  SOCKET_INC(FRZ_OFF)
+  {
+    //******************START**************************
+    convert_to_string(0x31455441,32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET, PD9, fbist_page_prog_ft:START+I , ,BUFF_W_P[I]);
+    }
+    
+    //******************KEY**************************
+    convert_to_string(0x48000000,32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET, PD9, fbist_page_prog_ft:KEY+I , ,BUFF_W_P[I]);
+    }
+
+    //******************DE**************************
+    convert_to_string(0x000000DE,32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET, PD9, fbist_page_prog_ft:DE+I , ,BUFF_W_P[I]);
+    }
+
+    //******************PA**************************
+    convert_to_string(0x0000FFFF,32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET, PD9, fbist_page_prog_ft:PA+I , ,BUFF_W_P[I]);
+    }
+
+    //******************PB**************************
+    convert_to_string(0x0000FFFF,32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET, PD9, fbist_page_prog_ft:PB+I , ,BUFF_W_P[I]);
+    } 
+
+    //******************PC**************************
+    convert_to_string(0x0000FFFF,32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET, PD9, fbist_page_prog_ft:PC+I , ,BUFF_W_P[I]);
+    } 
+ 
+    //******************PD**************************
+    convert_to_string(0x0000FFFF,32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET, PD9, fbist_page_prog_ft:PD+I , ,BUFF_W_P[I]);
+    } 
+    
+    //******************PE**************************
+    convert_to_string(0x0000FFFF,32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET, PD9, fbist_page_prog_ft:PE+I , ,BUFF_W_P[I]);
+    } 
+    
+    //******************PF**************************
+    convert_to_string(0x000001FF,32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET, PD9, fbist_page_prog_ft:PF+I , ,BUFF_W_P[I]);
+    } 
+  }
+  
+  TEST_NUM++;
+  TEST_NO(TEST_NUM);  DATALOG_MSG ="enter_fbist_mode";
+  JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode); 
+  TEST_NUM++;
+  TEST_NO(TEST_NUM);  DATALOG_MSG ="set_all_final_vposp";
+  JUDGE_PAT(set_all_final_vposp,__set_all_final_vposp); 
+  TEST_NUM++;
+  TEST_NO(TEST_NUM);  DATALOG_MSG ="fbist_page_erase_ft";
+  JUDGE_PAT(fbist_page_erase_ft,__fbist_page_erase_ft);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM);  DATALOG_MSG ="fbist_page_prog_ft";
+  JUDGE_PAT(fbist_page_prog_ft,__fbist_page_prog_ft);
+  
+  
+  POWER_OFF();
+  //POWER_DOWN_FAIL_SITE_X(MODE_B);
+  
+
+  // ==================== sub: / ====================
+  POWER_ON(VCC_TYP);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_CP3_FT_V01_09";
+  JUDGE_PAT(PCD102_CP3_FT_V01_09,__PCD102_CP3_FT_V01_09);
+  POWER_OFF();
+
+  
+}
+
+Power_Test()
+{
+  TEST_NUM=21500;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Power_Test";
+
+  TEST_NUM=14900;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Power_Test";
+  
+  char snd_st[32],snd_sp[32];
+  char log_msg[48];
+  int send_num[9][4]={{1,1,5,1},{1,2,5,1},{2,1,5,0},{1,1,1,0},{2,1,1,0},{1,1,2,0},{2,1,2,0},{1,1,3,0},{1,1,4,0}};
+  char item_name[9][32]={"RUN_MR_NORMAL","RUN_MR_BOOST","RUN_LPR","SLEEP_MR","SLEEP_LPR","STOP0","STOP1","STANDBY_RSS0","STANDBY_RSS1"};
+  
+  CURRENT Imeas[MAX_SITE];
+  
+  /////////////////////// VCC6 pin /////////////////////
+  for(I=0;I<MAX_SITE;I++) Imeas[I] = 0;
+  /////////////////////// VCC6 pin F0/S0 closed /////////////////////
+  SOCKET_SET(S0|S1|S2|S3|S4,FRZ_OFF)//*F0/S0 closed
+  {
+    for(int item=0;item<9;item++)
+    {
+      ///////////////////////STOP0///////////////////////
+      POWER_ON(VCC_MAX);
+
+      TEST_NUM++;
+      TEST_NO(TEST_NUM); DATALOG_MSG="Trigger_HL_5mS";
+      JUDGE_PAT(Trigger_HL_5mS,__Trigger_HL_5mS);
+      
+
+      TEST_NUM++;
+      TEST_NO(TEST_NUM); DATALOG_MSG="Trigger_Send:S01_ST";
+      JUDGE_PAT(Trigger_Send:S01_ST,Trigger_Send:S01_SP);
+
+
+      TEST_NUM++;
+      TEST_NO(TEST_NUM); DATALOG_MSG="Trigger_Send:S0D_ST";
+      JUDGE_PAT(Trigger_Send:S0D_ST,Trigger_Send:S0D_SP);
+      
+
+      for(int index=0;index<4;index++)
+      {
+        sprintf(snd_st,"Trigger_Send:S%02X_ST",send_num[item][index]);
+        sprintf(snd_sp,"Trigger_Send:S%02X_SP",send_num[item][index]);
+        TEST_NUM++;
+        TEST_NO(TEST_NUM); DATALOG_MSG=snd_st;
+        JUDGE_PAT(SX:snd_st,SX:snd_sp);
+        
+      }
+      switch(item)
+      {
+        case 0:
+          FORCE_V_MLDPS(VCC6, VCC_MAX,@6V,@500mA,300mA,NORM,ON,2mS);
+        break;
+        case 1:
+          FORCE_V_MLDPS(VCC6, VCC_MAX,@6V,@500mA,300mA,NORM,ON,2mS);
+        break;
+        case 2:
+          FORCE_V_MLDPS(VCC6, VCC_MAX,@6V,@25mA,24mA,NORM,ON,2mS);
+        break;
+        case 3:
+          FORCE_V_MLDPS(VCC6, VCC_MAX,@6V,@25mA,24mA,NORM,ON,2mS);
+        break;
+        case 4:
+          FORCE_V_MLDPS(VCC6, VCC_MAX,@6V,@25mA,24mA,NORM,ON,2mS);
+        break;
+        case 5:
+          FORCE_V_MLDPS(VCC6, VCC_MAX,@6V,@25mA,24mA,NORM,ON,2mS);
+        break;
+        case 6:
+          FORCE_V_MLDPS(VCC6, VCC_MAX,@6V,@25mA,24mA,NORM,ON,2mS);
+        break;
+        case 7:
+          FORCE_V_MLDPS(VCC6, VCC_MAX,@6V,@25mA,24mA,NORM,ON,2mS);
+        break;
+        case 8:
+          FORCE_V_MLDPS(VCC6, VCC_MAX,@6V,@25mA,24mA,NORM,ON,2mS);
+        break;
+
+
+      }
+
+      WAIT(50mS);
+
+      //DATALOG_MSG = item_name[item];
+      MEAS_I_MLDPS(VCC6,2mS, 32, AVE, 50uS);
+
+      SOCKET_INC(FRZ_OFF)
+      {
+        Imeas[SOCKET]=RESULT_MLDPS_EX(SOCKET,VCC6);
+      }
+
+      switch(item)
+      {
+        case 0:
+          JUDGE_VARIABLE_MS(Imeas,0.1mA,23mA,item_name[item]);
+        break;
+        case 1:
+          JUDGE_VARIABLE_MS(Imeas,0.1mA,23mA,item_name[item]);
+        break;
+        case 2:
+          JUDGE_VARIABLE_MS(Imeas,0.1mA,23mA,item_name[item]);
+        break;
+        case 3:
+          JUDGE_VARIABLE_MS(Imeas,0.1mA,23mA,item_name[item]);
+        break;
+        case 4:
+          JUDGE_VARIABLE_MS(Imeas,0.5uA,10mA,item_name[item]);
+        break;
+        case 5:
+          JUDGE_VARIABLE_MS(Imeas,0.5uA,10mA,item_name[item]);
+        break;
+        case 6:
+          JUDGE_VARIABLE_MS(Imeas,0.5uA,10mA,item_name[item]);
+        break;
+        case 7:
+          JUDGE_VARIABLE_MS(Imeas,0.5uA,10mA,item_name[item]);
+        break;
+        case 8:
+          JUDGE_VARIABLE_MS(Imeas,0.5uA,10mA,item_name[item]);
+        break;
+
+      }
+
+      POWER_OFF();
+    }
+
+  }
+  
+  SOCKET_INC(FRZ_OFF)
+  {
+    PLAN_RESULT_MS[SOCKET] = PASS;
+  }
+  
+}
+
+Clock_Check_Test()
+{
+  TEST_NUM=21800;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Clock_Check_Test";
+  POWER_ON(VCC_TYP);
+  SET_TFTM_MODE(PA8,SCHMITT_ON);
+
+  // ==================== FREQ: HSI_8M * 1 / 128 -> 62.5 KHz ====================
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_HSI8M_PA8_AUTO";
+  JUDGE_PAT(PCD102_HSI8M_PA8_AUTO,__PCD102_HSI8M_PA8_AUTO);
+
+  WAIT(3mS);
+  JUDGE_FREQ(PA8,,,,62.188KHz,62.812KHz,@100KHZ,,50mS,);
+
+  // ==================== FREQ: HSI_16M * 1 / 128 -> 125 KHz ====================
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_HSI16M_PA8_AUTO";
+  JUDGE_PAT(PCD102_HSI16M_PA8_AUTO,__PCD102_HSI16M_PA8_AUTO);
+
+  WAIT(3mS);
+  JUDGE_FREQ(PA8,,,,124.375KHz,125.625KHz,@1MHZ,,50mS,);
+
+  // ==================== FREQ: HSI_24M * 1 / 128 -> 187.5 KHz ====================
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_HSI24M_PA8_AUTO";
+  JUDGE_PAT(PCD102_HSI24M_PA8_AUTO,__PCD102_HSI24M_PA8_AUTO);
+
+  WAIT(3mS);
+  JUDGE_FREQ(PA8,,,,186.562KHz,188.438KHz,@1MHZ,,50mS,);
+
+  // ==================== FREQ: HSI_48M * 1 / 128 -> 375 KHz ====================
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_HSI48M_PA8_AUTO";
+  JUDGE_PAT(PCD102_HSI48M_PA8_AUTO,__PCD102_HSI48M_PA8_AUTO);
+
+  WAIT(3mS);
+  JUDGE_FREQ(PA8,,,,373.125KHz,376.875KHz,@1MHZ,,50mS,);TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_LSI_PA8";
+  JUDGE_PAT(PCD102_LSI_PA8,__PCD102_LSI_PA8);
+
+  WAIT(3mS);
+  JUDGE_FREQ(PA8,,,,31KHz,33KHz,@1MHZ,,50mS,);
+
+  SET_TFTM_MODE(PA8,SCHMITT_OFF);
+  POWER_OFF();
+}
+
+Hse_Test()
+{
+  TEST_NUM=21900;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Hse_Test";
+  POWER_ON(VCC_TYP);
+  SET_TFTM_MODE(PA8,SCHMITT_ON);
+
+  // ==================== FREQ: HSE_32M * 1 / 128 -> 250 KHz ====================
+  PIN_MODE(PF1,FCLK,EDGE,MASK,IO_ON,OFF);
+  FRUN_CLK(PF1,31.25nS,0nS,15.625nS);
+  FRUN_CLK_MODE(PF1,1,0,ON);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_HSE_BYPASS_PA8";
+  JUDGE_PAT(PCD102_HSE_BYPASS_PA8,__PCD102_HSE_BYPASS_PA8);
+
+  WAIT(3mS);
+  JUDGE_FREQ(PA8,,,,248.75KHz,251.25KHz,@1MHZ,,50mS,);
+  FRUN_CLK_MODE(PF1,1,0,OFF);
+
+
+  SET_TFTM_MODE(PA8,SCHMITT_OFF);
+  POWER_OFF();
+}
+
+Lse_Test()
+{
+  TEST_NUM=22000;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Lse_Test";
+  POWER_ON(VCC_TYP);
+  SET_TFTM_MODE(PA8,SCHMITT_ON);
+
+  // ==================== FREQ: LSE_32K * 1 / 1 -> 32 KHz ====================
+  PIN_MODE(PD13,FCLK,EDGE,MASK,IO_ON,OFF);
+  FRUN_CLK(PD13,31250nS,0nS,15625nS);
+  FRUN_CLK_MODE(PD13,1,0,ON);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_LSE_BYPASS_PA8";
+  JUDGE_PAT(PCD102_LSE_BYPASS_PA8,__PCD102_LSE_BYPASS_PA8);
+
+  WAIT(3mS);
+  JUDGE_FREQ(PA8,,,,31.84KHz,32.16KHz,@100KHZ,,50mS,);
+  FRUN_CLK_MODE(PD13,1,0,OFF);
+
+
+  SET_TFTM_MODE(PA8,SCHMITT_OFF);
+  POWER_OFF();
+}
+
+Rcc_Freq_Test()
+{
+  TEST_NUM=22100;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Rcc_Freq_Test";
+  POWER_ON(VCC_TYP);
+  RATEN(TS3,FSCLK_50K);
+  MARKERN(TS3,IO_ALLPINS,0nS,0nS,,0nS,0nS,FSCLK_50K*0.5,FSCLK_50K);
+  MARKERN(TS3,PE5,FSCLK_50K*0.25,FSCLK_50K*0.75,,0nS,0nS,FSCLK_50K*0.5,FSCLK_50K);
+    
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_RCC_INIT";
+  JUDGE_PAT(PCD102_RCC_INIT,__PCD102_RCC_INIT);
+  
+
+  SET_TFTM_MODE(PA8,SCHMITT_ON);
+
+  // ==================== FREQ: HCLK * 1 / 1 -> 187.5 KHz ====================
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_RCC_HCLK_DIV1_PA8";
+  JUDGE_PAT(PCD102_RCC_HCLK_DIV1_PA8,__PCD102_RCC_HCLK_DIV1_PA8);
+
+  WAIT(3mS);
+  JUDGE_FREQ(PA8,,,,185.625KHz,189.375KHz,@1MHZ,,50mS,);
+
+  // ==================== FREQ: HCLK * 1 / 512 -> 93.75 KHz ====================
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_RCC_HCLK_DIV512_PA8";
+  JUDGE_PAT(PCD102_RCC_HCLK_DIV512_PA8,__PCD102_RCC_HCLK_DIV512_PA8);
+
+  WAIT(3mS);
+  JUDGE_FREQ(PA8,,,,92.812KHz,94.688KHz,@100KHZ,,50mS,);
+
+  // ==================== FREQ: PCLK1 * 1 / 1 -> 187.5 KHz ====================
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_RCC_PCLK1_DIV1_PA8";
+  JUDGE_PAT(PCD102_RCC_PCLK1_DIV1_PA8,__PCD102_RCC_PCLK1_DIV1_PA8);
+
+  WAIT(3mS);
+  JUDGE_FREQ(PA8,,,,185.625KHz,189.375KHz,@1MHZ,,50mS,);
+
+  // ==================== FREQ: PCLK1 * 1 / 16 -> 93.75 KHz ====================
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_RCC_PCLK1_DIV16_PA8";
+  JUDGE_PAT(PCD102_RCC_PCLK1_DIV16_PA8,__PCD102_RCC_PCLK1_DIV16_PA8);
+
+  WAIT(3mS);
+  JUDGE_FREQ(PA8,,,,92.812KHz,94.688KHz,@100KHZ,,50mS,);
+
+  // ==================== FREQ: PCLK2 * 1 / 1 -> 187.5 KHz ====================
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_RCC_PCLK2_DIV1_PA8";
+  JUDGE_PAT(PCD102_RCC_PCLK2_DIV1_PA8,__PCD102_RCC_PCLK2_DIV1_PA8);
+
+  WAIT(3mS);
+  JUDGE_FREQ(PA8,,,,185.625KHz,189.375KHz,@1MHZ,,50mS,);
+
+  // ==================== FREQ: PCLK2 * 1 / 16 -> 93.75 KHz ====================
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_RCC_PCLK2_DIV16_PA8";
+  JUDGE_PAT(PCD102_RCC_PCLK2_DIV16_PA8,__PCD102_RCC_PCLK2_DIV16_PA8);
+
+  WAIT(3mS);
+  JUDGE_FREQ(PA8,,,,92.812KHz,94.688KHz,@100KHZ,,50mS,);
+
+  SET_TFTM_MODE(PA8,SCHMITT_OFF);
+  POWER_OFF();
+}
+
+Pll_Test()
+{
+  TEST_NUM=22200;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Pll_Test";
+  POWER_ON(VCC_TYP);
+  SET_TFTM_MODE(PA8,SCHMITT_ON);
+
+  // ==================== FREQ: HSI_4M * 10 / 128 -> 312.5 KHz ====================
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_PLL_HSI4_X10_PA8";
+  JUDGE_PAT(PCD102_PLL_HSI4_X10_PA8,__PCD102_PLL_HSI4_X10_PA8);
+
+  WAIT(3mS);
+  JUDGE_FREQ(PA8,,,,310.938KHz,314.062KHz,@1MHZ,,50mS,);
+
+  // ==================== FREQ: HSI_8M * 3 / 128 -> 187.5 KHz ====================
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_PLL_HSI8_X3_PA8";
+  JUDGE_PAT(PCD102_PLL_HSI8_X3_PA8,__PCD102_PLL_HSI8_X3_PA8);
+
+  WAIT(3mS);
+  JUDGE_FREQ(PA8,,,,186.562KHz,188.438KHz,@1MHZ,,50mS,);
+
+  // ==================== FREQ: HSI_16M * 12 / 128 -> 1.5 MHz ====================
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_PLL_HSI16_X12_PA8";
+  JUDGE_PAT(PCD102_PLL_HSI16_X12_PA8,__PCD102_PLL_HSI16_X12_PA8);
+
+  WAIT(3mS);
+  JUDGE_FREQ(PA8,,,,1.492MHz,1.508MHz,@5MHZ,,50mS,);
+
+  // ==================== FREQ: HSE_15M * 2 / 128 -> 234.375 KHz ====================
+  PIN_MODE(PF1,FCLK,EDGE,MASK,IO_ON,OFF);
+  FRUN_CLK(PF1,66.6666666667nS,0nS,33.3333333333nS);
+  FRUN_CLK_MODE(PF1,1,0,ON);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_PLL_HSE15_X2_PA8";
+  JUDGE_PAT(PCD102_PLL_HSE15_X2_PA8,__PCD102_PLL_HSE15_X2_PA8);
+
+  WAIT(3mS);
+  JUDGE_FREQ(PA8,,,,233.203KHz,235.547KHz,@1MHZ,,50mS,);
+  FRUN_CLK_MODE(PF1,1,0,OFF);
+
+
+  // ==================== FREQ: HSE_12M * 16 / 128 -> 1.5 MHz ====================
+  PIN_MODE(PF1,FCLK,EDGE,MASK,IO_ON,OFF);
+  FRUN_CLK(PF1,83.3333333333nS,0nS,41.6666666667nS);
+  FRUN_CLK_MODE(PF1,1,0,ON);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_PLL_HSE12_X16_PA8";
+  JUDGE_PAT(PCD102_PLL_HSE12_X16_PA8,__PCD102_PLL_HSE12_X16_PA8);
+
+  WAIT(3mS);
+  JUDGE_FREQ(PA8,,,,1.492MHz,1.508MHz,@5MHZ,,50mS,);
+  FRUN_CLK_MODE(PF1,1,0,OFF);
+
+
+  SET_TFTM_MODE(PA8,SCHMITT_OFF);
+  POWER_OFF();
+}
+
+Adc_Test()
+{
+  TEST_NUM=22300;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Adc_Test";
+  int temp_cap_data[1024];
+
+  // ==================== sub: ADC1 ====================
+  // ADC1 session
+  {
+    int adc_data_adc1[MAX_SITE][15]={0};
+    int adc1_channel[15]={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14};
+    int adc1_down[15]={8022,8022,8022,8022,326,4298,5788,7277,8767,10256,11746,13235,5788,5788,5291};
+    int adc1_up[15]={8362,8362,8362,8362,666,4638,6128,7617,9107,10596,12086,13575,6128,6128,5631};
+    char adc1_label[15][32]={"PB0","PB5","PC1","PC11","PD5","PD4","PD3","PD2","PC3","PC2","PD7","PD8","VREFINT","BUFOUT","VCC_DIV3"};
+    char adc1_log[64]={0};
+    POWER_ON(VCC_TYP);
+    RELAY_ON(PB0+PB5+PC1+PC11+PD5+PD4+PD3+PD2+PC3+PC2+PD7+PD8,PPMU_PDCL,2mS);
+    FORCE_V_PPMU(PB0, 1.65V,,@32mA,,2mS);
+    FORCE_V_PPMU(PB5, 1.65V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC1, 1.65V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC11, 1.65V,,@32mA,,2mS);
+    FORCE_V_PPMU(PD5, 0.1V,,@32mA,,2mS);
+    FORCE_V_PPMU(PD4, 0.9V,,@32mA,,2mS);
+    FORCE_V_PPMU(PD3, 1.2V,,@32mA,,2mS);
+    FORCE_V_PPMU(PD2, 1.5V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC3, 1.8V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC2, 2.1V,,@32mA,,2mS);
+    FORCE_V_PPMU(PD7, 2.4V,,@32mA,,2mS);
+    FORCE_V_PPMU(PD8, 2.7V,,@32mA,,2mS);
+
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_SWD_ADC1_ALL";
+    JUDGE_PAT(PCD102_SWD_ADC1_ALL,__PCD102_SWD_ADC1_ALL);
+
+    SOCKET_INC(FRZ_OFF)
+    {
+      SET_CAPTURE_MEM_MODE(PE3, PEL_K, ON, 32K);
+      TEST_NUM++;
+      TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_ADC1_ALL_capture";
+      JUDGE_PAT(PCD102_ADC1_ALL_capture,__PCD102_ADC1_ALL_capture);
+      READ_CAPTURE_MEM_BLOCK(SOCKET, PE3, 0, 239, temp_cap_data);
+      for(K=0;K<15;K++)
+      {
+        adc_data_adc1[SOCKET][K]=0;
+        for(J=0;J<16;J++)
+        adc_data_adc1[SOCKET][K] += temp_cap_data[16*K+J]<<(J);
+      }
+      for(int item=0;item<15;item++)
+      {
+        sprintf(adc1_log,"ADC1_CH%d_%s_Verify",adc1_channel[item],adc1_label[item]);
+        JUDGE_VARIABLE(SOCKET,adc_data_adc1[SOCKET][adc1_channel[item]],adc1_down[item],adc1_up[item],adc1_log);
+      }
+      SET_CAPTURE_MEM_MODE(PE3, PEL_K, OFF, 32K);
+    }
+    RELAY_OFF(PB0+PB5+PC1+PC11+PD5+PD4+PD3+PD2+PC3+PC2+PD7+PD8,PPMU_PDCL,2mS);
+    POWER_OFF();
+  }
+
+  // ==================== sub: ADC2 ====================
+  // ADC2 session
+  {
+    int adc_data_adc2[MAX_SITE][15]={0};
+    int adc2_channel[15]={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14};
+    int adc2_down[15]={8022,8022,8022,8022,326,12242,14725,3305,5788,5788,5291,8022,9998,9997,3611};
+    int adc2_up[15]={8362,8362,8362,8362,666,12582,15065,3645,6128,6128,5631,8362,10338,10339,3955};
+    char adc2_label[15][32]={"PB0","PB5","PC1","PC11","PD1","PD0","PC15","PC14","PD9","DAC1_CH1","DAC1_CH2","DAC2_CH1","DAC2_CH2","VREFBUF","TS"};
+    char adc2_log[64]={0};
+    POWER_ON(VCC_TYP);
+    RELAY_ON(PB0+PB5+PC1+PC11+PD1+PD0+PC15+PC14+PD9,PPMU_PDCL,2mS);
+    FORCE_V_PPMU(PB0, 1.65V,,@32mA,,2mS);
+    FORCE_V_PPMU(PB5, 1.65V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC1, 1.65V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC11, 1.65V,,@32mA,,2mS);
+    FORCE_V_PPMU(PD1, 0.1V,,@32mA,,2mS);
+    FORCE_V_PPMU(PD0, 2.5V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC15, 3V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC14, 0.7V,,@32mA,,2mS);
+    FORCE_V_PPMU(PD9, 1.2V,,@32mA,,2mS);
+
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_SWD_ADC2_ALL";
+    JUDGE_PAT(PCD102_SWD_ADC2_ALL,__PCD102_SWD_ADC2_ALL);
+
+    SOCKET_INC(FRZ_OFF)
+    {
+      SET_CAPTURE_MEM_MODE(PE3, PEL_K, ON, 32K);
+      TEST_NUM++;
+      TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_ADC2_ALL_capture";
+      JUDGE_PAT(PCD102_ADC2_ALL_capture,__PCD102_ADC2_ALL_capture);
+      READ_CAPTURE_MEM_BLOCK(SOCKET, PE3, 0, 239, temp_cap_data);
+      for(K=0;K<15;K++)
+      {
+        adc_data_adc2[SOCKET][K]=0;
+        for(J=0;J<16;J++)
+        adc_data_adc2[SOCKET][K] += temp_cap_data[16*K+J]<<(J);
+      }
+      for(int item=0;item<15;item++)
+      {
+        sprintf(adc2_log,"ADC2_CH%d_%s_Verify",adc2_channel[item],adc2_label[item]);
+        JUDGE_VARIABLE(SOCKET,adc_data_adc2[SOCKET][adc2_channel[item]],adc2_down[item],adc2_up[item],adc2_log);
+      }
+      SET_CAPTURE_MEM_MODE(PE3, PEL_K, OFF, 32K);
+    }
+    RELAY_OFF(PB0+PB5+PC1+PC11+PD1+PD0+PC15+PC14+PD9,PPMU_PDCL,2mS);
+    POWER_OFF();
+  }
+
+  // ==================== sub: ADC3 ====================
+  // ADC3 session
+  {
+    int adc_data_adc3[MAX_SITE][20]={0};
+    int adc3_channel[20]={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19};
+    int adc3_down[20]={8022,8022,12242,326,326,1319,2312,3802,4795,5788,7277,8767,9760,10753,12242,13732,14725,15718,5788,5291};
+    int adc3_up[20]={8362,8362,12582,666,666,1659,2652,4142,5135,6128,7617,9107,10100,11093,12582,14072,15065,16058,6128,5631};
+    char adc3_label[20][32]={"PB0","PB5","PC1","PC11","PC11","PC10","PC9","PC8","PC13","PC12","PC7","PC6","PC5","PC4","PC1","PC0","PB15","PB14","BUFOUT","VCC_DIV3"};
+    char adc3_log[64]={0};
+    POWER_ON(VCC_TYP);
+    RELAY_ON(PB0+PB5+PC1+PC11+PC10+PC9+PC8+PC13+PC12+PC7+PC6+PC5+PC4+PC0+PB15+PB14,PPMU_PDCL,2mS);
+    FORCE_V_PPMU(PB0, 1.65V,,@32mA,,2mS);
+    FORCE_V_PPMU(PB5, 1.65V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC1, 2.5V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC11, 0.1V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC10, 0.3V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC9, 0.5V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC8, 0.8V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC13, 1V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC12, 1.2V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC7, 1.5V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC6, 1.8V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC5, 2V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC4, 2.2V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC0, 2.8V,,@32mA,,2mS);
+    FORCE_V_PPMU(PB15, 3V,,@32mA,,2mS);
+    FORCE_V_PPMU(PB14, 3.2V,,@32mA,,2mS);
+
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_SWD_ADC3_ALL";
+    JUDGE_PAT(PCD102_SWD_ADC3_ALL,__PCD102_SWD_ADC3_ALL);
+
+    SOCKET_INC(FRZ_OFF)
+    {
+      SET_CAPTURE_MEM_MODE(PE3, PEL_K, ON, 32K);
+      TEST_NUM++;
+      TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_ADC3_ALL_capture";
+      JUDGE_PAT(PCD102_ADC3_ALL_capture,__PCD102_ADC3_ALL_capture);
+      READ_CAPTURE_MEM_BLOCK(SOCKET, PE3, 0, 319, temp_cap_data);
+      for(K=0;K<20;K++)
+      {
+        adc_data_adc3[SOCKET][K]=0;
+        for(J=0;J<16;J++)
+        adc_data_adc3[SOCKET][K] += temp_cap_data[16*K+J]<<(J);
+      }
+      for(int item=0;item<20;item++)
+      {
+        sprintf(adc3_log,"ADC3_CH%d_%s_Verify",adc3_channel[item],adc3_label[item]);
+        JUDGE_VARIABLE(SOCKET,adc_data_adc3[SOCKET][adc3_channel[item]],adc3_down[item],adc3_up[item],adc3_log);
+      }
+      SET_CAPTURE_MEM_MODE(PE3, PEL_K, OFF, 32K);
+    }
+    RELAY_OFF(PB0+PB5+PC1+PC11+PC10+PC9+PC8+PC13+PC12+PC7+PC6+PC5+PC4+PC0+PB15+PB14,PPMU_PDCL,2mS);
+    POWER_OFF();
+  }
+}
+
+Opa_Test()
+{
+  TEST_NUM=22600;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Opa_Test";
+  char opa_mode[11][9]={"FOLLOW","PGA_X2","PGA_X4","PGA_X8","PGA_X16","PGA_X32","DIFF_X2","DIFF_X4","DIFF_X8","DIFF_X16","DIFF_X32"};
+  double opa_inp0[11]={1.65,1.2,0.6,0.3,0.15,0.075,2,1.8,1.7,0.9,0.85};
+  int opa_inp0_on[11]={1,1,1,1,1,1,1,1,1,1,1};
+  double opa_inn0[11]={0,0,0,0,0,0,1.6,1.6,1.6,0.8,0.8};
+  int opa_inn0_on[11]={0,0,0,0,0,0,1,1,1,1,1};
+  double opa_down[11]={1.62,2.1,2.1,2.1,2.1,1.8,2.1,2.1,2.1,2.1,1.8};
+  double opa_up[11]={1.68,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7};
+  char pat_st[64],pat_sp[64],log_msg[64];
+
+  POWER_ON(VCC_TYP);
+  RELAY_ON(OPA_INP0_pins+OPA_INN_pins+OPA_OUT_pins,PPMU_PDCL,2mS);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_OPA_GPIO_INIT";
+  JUDGE_PAT(PCD102_OPA_GPIO_INIT,__PCD102_OPA_GPIO_INIT);
+
+
+  for(int it=0;it<11;it++)
+  {
+    sprintf(pat_st,"PCD102_OPA_%s_Test",opa_mode[it]);
+    sprintf(pat_sp,"__PCD102_OPA_%s_Test",opa_mode[it]);
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG=pat_st;
+    JUDGE_PAT(S:pat_st,S:pat_sp);
+
+    if(opa_inp0_on[it]) FORCE_V_PPMU(OPA_INP0_pins,opa_inp0[it],,@32mA,,2mS);
+    if(opa_inn0_on[it]) FORCE_V_PPMU(OPA_INN_pins,opa_inn0[it],,@32mA,,2mS);
+    sprintf(log_msg,"OPA_%s_Verify",opa_mode[it]);
+    DATALOG_MSG=log_msg;
+    FORCE_I_PPMU(OPA_OUT_pins,0uA,@200uA,,6V,-2V,3mS);
+    JUDGE_V_PPMU(OPA_OUT_pins,opa_down[it],opa_up[it],2mS);
+    FORCE_I_PPMU(OPA_INP0_pins,0uA,@200uA,,6V,-2V,2mS);
+    FORCE_I_PPMU(OPA_INN_pins,0uA,@200uA,,6V,-2V,2mS);
+  }
+
+  RELAY_OFF(OPA_INP0_pins+OPA_INN_pins+OPA_OUT_pins,PPMU_PDCL,2mS);
+  POWER_OFF();
+
+}
+
+Dac_Test()
+{
+  TEST_NUM=22700;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Dac_Test";
+  char dac_buffoff_code[13][4]={"001","002","004","008","010","020","040","080","100","200","400","800","FFF"};
+  double dac_buffoff_down[13]={-0.009,-0.008,-0.007,-0.004,0.003,0.016,0.042,0.093,0.196,0.402,0.815,1.64,3.289};
+  double dac_buffoff_up[13]={0.011,0.012,0.013,0.016,0.023,0.036,0.062,0.113,0.216,0.422,0.835,1.66,3.309};
+  char dac_buffon_code[13][4]={"001","002","004","008","010","020","040","080","100","200","400","800","FFF"};
+  double dac_buffon_down[13]={-0.009,-0.008,-0.007,-0.004,0.003,0.016,0.042,0.093,0.196,0.402,0.815,1.64,3.289};
+  double dac_buffon_up[13]={0.011,0.012,0.013,0.016,0.023,0.036,0.062,0.113,0.216,0.422,0.835,1.66,3.309};
+  char dac_vref2p9_code[7][4]={"100","200","400","800","9C4","C1C","E92"};
+  double dac_vref2p9_down[7]={0.171,0.353,0.715,1.44,1.76,2.185,2.631};
+  double dac_vref2p9_up[7]={0.191,0.373,0.735,1.46,1.78,2.205,2.651};
+  char dac_st[64],dac_sp[64],dac_log[64];
+
+  POWER_ON(VCC_TYP);
+  RELAY_ON(PC0+PC1,PPMU_PDCL,2mS);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_DAC_GPIO_INIT";
+  JUDGE_PAT(PCD102_DAC_GPIO_INIT,__PCD102_DAC_GPIO_INIT);
+
+  FORCE_I_PPMU(PC0,0uA,@200uA,,6V,-2V,3mS);
+  FORCE_I_PPMU(PC1,0uA,@200uA,,6V,-2V,3mS);
+  WAIT(10mS);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_DAC_BUFFOFF_PC0_Test";
+  JUDGE_PAT(PCD102_DAC_BUFFOFF_PC0_Test,__PCD102_DAC_BUFFOFF_PC0_Test);
+
+  for(int c=0;c<13;c++)
+  {
+    sprintf(dac_st,"PCD102_DAC_CODE_%s",dac_buffoff_code[c]);
+    sprintf(dac_sp,"__PCD102_DAC_CODE_%s",dac_buffoff_code[c]);
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG=dac_st;
+    JUDGE_PAT(S:dac_st,S:dac_sp);
+    sprintf(dac_log,"DAC_BUFFOFF_PC0_%s_Verify",dac_buffoff_code[c]);
+    DATALOG_MSG=dac_log;
+    JUDGE_V_PPMU(PC0,dac_buffoff_down[c],dac_buffoff_up[c],2mS);
+  }
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_DAC_BUFFON_PC0_Test";
+  JUDGE_PAT(PCD102_DAC_BUFFON_PC0_Test,__PCD102_DAC_BUFFON_PC0_Test);
+
+  for(int c=0;c<13;c++)
+  {
+    sprintf(dac_st,"PCD102_DAC_CODE_%s",dac_buffon_code[c]);
+    sprintf(dac_sp,"__PCD102_DAC_CODE_%s",dac_buffon_code[c]);
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG=dac_st;
+    JUDGE_PAT(S:dac_st,S:dac_sp);
+    sprintf(dac_log,"DAC_BUFFON_PC0_%s_Verify",dac_buffon_code[c]);
+    DATALOG_MSG=dac_log;
+    JUDGE_V_PPMU(PC0,dac_buffon_down[c],dac_buffon_up[c],2mS);
+  }
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_DAC_VREF2P9_PC0_Test";
+  JUDGE_PAT(PCD102_DAC_VREF2P9_PC0_Test,__PCD102_DAC_VREF2P9_PC0_Test);
+
+  for(int c=0;c<7;c++)
+  {
+    sprintf(dac_st,"PCD102_DAC_CODE_%s",dac_vref2p9_code[c]);
+    sprintf(dac_sp,"__PCD102_DAC_CODE_%s",dac_vref2p9_code[c]);
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG=dac_st;
+    JUDGE_PAT(S:dac_st,S:dac_sp);
+    sprintf(dac_log,"DAC_VREF2P9_PC0_%s_Verify",dac_vref2p9_code[c]);
+    DATALOG_MSG=dac_log;
+    JUDGE_V_PPMU(PC0,dac_vref2p9_down[c],dac_vref2p9_up[c],2mS);
+  }
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_DAC_BUFFOFF_PC1_Test";
+  JUDGE_PAT(PCD102_DAC_BUFFOFF_PC1_Test,__PCD102_DAC_BUFFOFF_PC1_Test);
+
+  for(int c=0;c<13;c++)
+  {
+    sprintf(dac_st,"PCD102_DAC_CODE_%s",dac_buffoff_code[c]);
+    sprintf(dac_sp,"__PCD102_DAC_CODE_%s",dac_buffoff_code[c]);
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG=dac_st;
+    JUDGE_PAT(S:dac_st,S:dac_sp);
+    sprintf(dac_log,"DAC_BUFFOFF_PC1_%s_Verify",dac_buffoff_code[c]);
+    DATALOG_MSG=dac_log;
+    JUDGE_V_PPMU(PC1,dac_buffoff_down[c],dac_buffoff_up[c],2mS);
+  }
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_DAC_BUFFON_PC1_Test";
+  JUDGE_PAT(PCD102_DAC_BUFFON_PC1_Test,__PCD102_DAC_BUFFON_PC1_Test);
+
+  for(int c=0;c<13;c++)
+  {
+    sprintf(dac_st,"PCD102_DAC_CODE_%s",dac_buffon_code[c]);
+    sprintf(dac_sp,"__PCD102_DAC_CODE_%s",dac_buffon_code[c]);
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG=dac_st;
+    JUDGE_PAT(S:dac_st,S:dac_sp);
+    sprintf(dac_log,"DAC_BUFFON_PC1_%s_Verify",dac_buffon_code[c]);
+    DATALOG_MSG=dac_log;
+    JUDGE_V_PPMU(PC1,dac_buffon_down[c],dac_buffon_up[c],2mS);
+  }
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_DAC_VREF2P9_PC1_Test";
+  JUDGE_PAT(PCD102_DAC_VREF2P9_PC1_Test,__PCD102_DAC_VREF2P9_PC1_Test);
+
+  for(int c=0;c<7;c++)
+  {
+    sprintf(dac_st,"PCD102_DAC_CODE_%s",dac_vref2p9_code[c]);
+    sprintf(dac_sp,"__PCD102_DAC_CODE_%s",dac_vref2p9_code[c]);
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG=dac_st;
+    JUDGE_PAT(S:dac_st,S:dac_sp);
+    sprintf(dac_log,"DAC_VREF2P9_PC1_%s_Verify",dac_vref2p9_code[c]);
+    DATALOG_MSG=dac_log;
+    JUDGE_V_PPMU(PC1,dac_vref2p9_down[c],dac_vref2p9_up[c],2mS);
+  }
+
+  RELAY_OFF(PC0+PC1,PPMU_PDCL,2mS);
+  POWER_OFF();
+
+}
+
+// CP3 V01_14 collection PVD. Chroma direct replacement, 2026-11-24.
+// Keep existing POWER_ON/POWER_OFF, VCC_MAX, SHMOO_LVL and TEST_NUM definitions.
+// Trigger PAT=PA0/TS1=200ns; FT[1FFF1904] must be48000000.
+// Four fixed voltage points qualify the threshold window; they do not measure an exact trip voltage.
+// HH means VCC below PVD threshold, LL means above. Neither state alone is a generic PASS.
+
+PVD_POWER_STEP(double vccVolt)
+{
+  // Preserve one continuous powered session and PVD hysteresis history.
+  // Do not call POWER_ON/OFF, RST_LVL or pulse NRST between these four points.
+  FORCE_V_MLDPS(VCC6,vccVolt,@6V,@500mA,200mA,NORM,ON,2mS);
+  FORCE_V_MLDPS(VCC_QSPI,vccVolt,@6V,@500mA,200mA,NORM,ON,2mS);
+  FORCE_V_MLDPS(VREFP,vccVolt,@6V,@500mA,200mA,NORM,ON,2mS);
+  FORCE_V_MLDPS(VCCA,vccVolt,@6V,@500mA,200mA,NORM,ON,2mS);
+  SET_LEVELN(SHMOO_LVL,IO_ALLPINS,0.0V,vccVolt,vccVolt*0.45,vccVolt*0.55,0uA,0uA,vccVolt*0.5,,);
+  LEVELS(SHMOO_LVL,3mS);
+  WAIT(10mS);  // Retained baseline supply/level settle budget, not a qualified minimum.
+}
+
+Pvd_Test()
+{
+  TEST_NUM=22800;
+  TEST_NO(TEST_NUM); DATALOG_MSG="Pvd_Test_CP3_V01_14";
+  double pvd_v[7][4]={{2.8700,2.7300,2.8300,2.9700},{3.0200,2.8800,2.9800,3.1200},{3.2700,3.1300,3.2300,3.3700},{3.7200,3.5800,3.6800,3.8200},{3.9700,3.8300,3.9300,4.0700},{4.2200,4.0800,4.1800,4.3200},{4.4700,4.3300,4.4300,4.5700}};
+  int pvd_snd[7]={1,2,3,4,5,6,7};
+  char snd_st[64],snd_sp[64],pvd_log[64];
+
+  for(int item=0;item<7;item++)
+  {
+    // Default follows all seven active cases in the existing workbook.
+    // To run only levels1 and7, uncomment the next line without changing the voltage table:
+    // if(item!=0 && item!=6) continue;
+    POWER_ON(VCC_MAX);
+
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="PVD_Trigger_HL_5mS";
+    JUDGE_PAT(Trigger_HL_5mS,__Trigger_HL_5mS);
+
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="PVD_Send_01";
+    JUDGE_PAT(Trigger_Send:S01_ST,Trigger_Send:S01_SP);
+    WAIT(500uS);
+
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="PVD_Send_0E";
+    JUDGE_PAT(Trigger_Send:S0E_ST,Trigger_Send:S0E_SP);
+    WAIT(200uS);
+
+    sprintf(snd_st,"Trigger_Send:S%02X_ST",pvd_snd[item]);
+    sprintf(snd_sp,"Trigger_Send:S%02X_SP",pvd_snd[item]);
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG=snd_st;
+    JUDGE_PAT(S:snd_st,S:snd_sp);
+    WAIT(1mS);  // Firmware PVD configuration/settle; no old100ms delay.
+
+    PVD_POWER_STEP(pvd_v[item][0]);
+    TEST_NUM++;
+    sprintf(pvd_log,"PVD:L%d:P1_DOWN_MAX:LL",pvd_snd[item]);
+    TEST_NO(TEST_NUM); DATALOG_MSG=pvd_log;
+    JUDGE_PAT(PE3_PE5_Compare:LL_ST,PE3_PE5_Compare:LL_SP);
+
+    PVD_POWER_STEP(pvd_v[item][1]);
+    TEST_NUM++;
+    sprintf(pvd_log,"PVD:L%d:P2_DOWN_MIN:HH",pvd_snd[item]);
+    TEST_NO(TEST_NUM); DATALOG_MSG=pvd_log;
+    JUDGE_PAT(PE3_PE5_Compare:HH_ST,PE3_PE5_Compare:HH_SP);
+
+    PVD_POWER_STEP(pvd_v[item][2]);
+    TEST_NUM++;
+    sprintf(pvd_log,"PVD:L%d:P3_UP_MIN:HH",pvd_snd[item]);
+    TEST_NO(TEST_NUM); DATALOG_MSG=pvd_log;
+    JUDGE_PAT(PE3_PE5_Compare:HH_ST,PE3_PE5_Compare:HH_SP);
+
+    PVD_POWER_STEP(pvd_v[item][3]);
+    TEST_NUM++;
+    sprintf(pvd_log,"PVD:L%d:P4_UP_MAX:LL",pvd_snd[item]);
+    TEST_NO(TEST_NUM); DATALOG_MSG=pvd_log;
+    JUDGE_PAT(PE3_PE5_Compare:LL_ST,PE3_PE5_Compare:LL_SP);
+
+    POWER_OFF();
+  }
+}
+
+
+Rcc_Test()
+{
+  TEST_NUM=22900;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Rcc_Test";
+
+  // ==================== sub: HSE_LSE_TEST ====================
+  POWER_ON(VCC_TYP);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="Trigger_HL_5mS";
+  JUDGE_PAT(Trigger_HL_5mS,__Trigger_HL_5mS);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="Trigger_Send:SDE_ST";
+  JUDGE_PAT(Trigger_Send:SDE_ST,Trigger_Send:SDE_SP);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="Trigger_Send:S10_ST";
+  JUDGE_PAT(Trigger_Send:S10_ST,Trigger_Send:S10_SP);
+  PIN_MODE(PF1,FCLK,EDGE,MASK,IO_ON,OFF);
+  FRUN_CLK(PF1,41.67nS,0nS,20.83nS);
+  PIN_MODE(PD13,FCLK,EDGE,MASK,IO_ON,OFF);
+  FRUN_CLK(PD13,30.52uS,0nS,15.26uS);
+  FRUN_CLK_MODE(PF1,1,0,ON);
+  FRUN_CLK_MODE(PD13,1,0,ON);
+  WAIT(200mS);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="HSE_LSE_TEST";
+  JUDGE_PAT(PD9_PD8_Compare:HH_ST,PD9_PD8_Compare:HH_SP);
+  FRUN_CLK_MODE(PF1,1,0,OFF);
+  FRUN_CLK_MODE(PD13,1,0,OFF);
+  POWER_OFF();
+}
+
+Rtc_Test()
+{
+  TEST_NUM=23000;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Rtc_Test";
+
+  // ==================== sub: RTC_TEST ====================
+  POWER_ON(VCC_TYP);
+  PIN_MODE(PF1,FCLK,EDGE,MASK,IO_ON,OFF);
+  FRUN_CLK(PF1,41.67nS,0nS,20.83nS);
+  PIN_MODE(PD13,FCLK,EDGE,MASK,IO_ON,OFF);
+  FRUN_CLK(PD13,30.52uS,0nS,15.26uS);
+  FRUN_CLK_MODE(PF1,1,0,ON);
+  FRUN_CLK_MODE(PD13,1,0,ON);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PA0_Trigger_HL_5mS";
+  JUDGE_PAT(PA0_Trigger_HL_5mS,__PA0_Trigger_HL_5mS);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PA0_Trigger_Send:S01_ST";
+  JUDGE_PAT(PA0_Trigger_Send:S01_ST,PA0_Trigger_Send:S01_SP);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PA0_Trigger_Send:S11_ST";
+  JUDGE_PAT(PA0_Trigger_Send:S11_ST,PA0_Trigger_Send:S11_SP);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="PA0_Trigger_Send:S03_ST";
+  JUDGE_PAT(PA0_Trigger_Send:S03_ST,PA0_Trigger_Send:S03_SP);
+  WAIT(200mS);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="RTC_TEST";
+  JUDGE_PAT(PE3_PE5_Compare:HH_ST,PE3_PE5_Compare:HH_SP);
+  FRUN_CLK_MODE(PF1,1,0,OFF);
+  FRUN_CLK_MODE(PD13,1,0,OFF);
+  POWER_OFF();
+}
+
+Trimdata_Write()
+{
+  TEST_NUM=23100;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Trimdata_Write";
+  SOCKET_INC(FRZ_OFF)
+  {
+    //REG_HSI_8M_TRIM[SOCKET]=(REG_HSI_8M_TRIM[SOCKET]&0xF000)|((HSI_8M_DAC_FINAL[SOCKET]&0xFFF)<<0);
+    //REG_CLK_TRIM0[SOCKET]=(REG_CLK_TRIM0[SOCKET]&0xF000)|((HSI_8M_DAC_FINAL[SOCKET]&0xFFF)<<0);
+    convert_to_string(REG_HSI_8M_TRIM[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:hsi_8m_trim_w+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:hsi_8m_trim_r+I,,BUFF_R_P[I]);
+    }
+    convert_to_string(REG_CLK_TRIM0[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:clk_trim0_w_p+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_trim1:clk_trim0_w_n+I,,BUFF_W_N[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:clk_trim0_r_p+I,,BUFF_R_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_trim1:clk_trim0_r_n+I,,BUFF_R_N[I]);
+    }
+  }
+  POWER_ON(VCC_TYP);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+  JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="set_all_final_vposp";
+  JUDGE_PAT(set_all_final_vposp,__set_all_final_vposp);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_erase_trim0";
+  JUDGE_PAT(fbist_page_erase_trim0,__fbist_page_erase_trim0);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_prog_trim0";
+  JUDGE_PAT(fbist_page_prog_trim0,__fbist_page_prog_trim0);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_read_trim0";
+  JUDGE_PAT(fbist_page_read_trim0,__fbist_page_read_trim0);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_erase_trim1";
+  JUDGE_PAT(fbist_page_erase_trim1,__fbist_page_erase_trim1);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_prog_trim1";
+  JUDGE_PAT(fbist_page_prog_trim1,__fbist_page_prog_trim1);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_read_trim1";
+  JUDGE_PAT(fbist_page_read_trim1,__fbist_page_read_trim1);
+
+  //TEST_NUM++;
+  //TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_erase_factory23";
+  //JUDGE_PAT(fbist_page_erase_factory23,__fbist_page_erase_factory23);
+
+  //TEST_NUM++;
+  //TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_prog_factory23";
+  //JUDGE_PAT(fbist_page_prog_factory23,__fbist_page_prog_factory23);
+
+  //TEST_NUM++;
+  //TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_read_factory23";
+  //JUDGE_PAT(fbist_page_read_factory23,__fbist_page_read_factory23);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_erase_option0";
+  JUDGE_PAT(fbist_page_erase_option0,__fbist_page_erase_option0);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_prog_option0";
+  JUDGE_PAT(fbist_page_prog_option0,__fbist_page_prog_option0);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_read_option0";
+  JUDGE_PAT(fbist_page_read_option0,__fbist_page_read_option0);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_erase_option1";
+  JUDGE_PAT(fbist_page_erase_option1,__fbist_page_erase_option1);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_prog_option1";
+  JUDGE_PAT(fbist_page_prog_option1,__fbist_page_prog_option1);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_read_option1";
+  JUDGE_PAT(fbist_page_read_option1,__fbist_page_read_option1);
+
+  POWER_OFF();
+}
+
+Initialization()
+{
+  TEST_NUM=23200;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Initialization";
+  POWER_ON(VCC_TYP);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+  JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="set_all_final_vposp";
+  JUDGE_PAT(set_all_final_vposp,__set_all_final_vposp);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_bulk_erase_nm";
+  JUDGE_PAT(fbist_bulk_erase_nm,__fbist_bulk_erase_nm);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_bulk_read_allf_nm";
+  JUDGE_PAT(fbist_bulk_read_allf_nm,__fbist_bulk_read_allf_nm);
+
+  POWER_OFF();
+}
+
+Trimdata_Rewrite()
+{
+  TEST_NUM=23300;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Trimdata_Rewrite";
+  POWER_ON(VCC_TYP);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+  JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="set_all_final_vposp";
+  JUDGE_PAT(set_all_final_vposp,__set_all_final_vposp);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_erase_trim0";
+  JUDGE_PAT(fbist_page_erase_trim0,__fbist_page_erase_trim0);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_prog_trim0";
+  JUDGE_PAT(fbist_page_prog_trim0,__fbist_page_prog_trim0);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_read_trim0";
+  JUDGE_PAT(fbist_page_read_trim0,__fbist_page_read_trim0);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_erase_trim1";
+  JUDGE_PAT(fbist_page_erase_trim1,__fbist_page_erase_trim1);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_prog_trim1";
+  JUDGE_PAT(fbist_page_prog_trim1,__fbist_page_prog_trim1);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_read_trim1";
+  JUDGE_PAT(fbist_page_read_trim1,__fbist_page_read_trim1);
+
+  //TEST_NUM++;
+  //TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_erase_factory23";
+  //JUDGE_PAT(fbist_page_erase_factory23,__fbist_page_erase_factory23);
+
+  //TEST_NUM++;
+  //TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_prog_factory23";
+  //JUDGE_PAT(fbist_page_prog_factory23,__fbist_page_prog_factory23);
+
+  //TEST_NUM++;
+  //TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_read_factory23";
+  //JUDGE_PAT(fbist_page_read_factory23,__fbist_page_read_factory23);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_erase_option0";
+  JUDGE_PAT(fbist_page_erase_option0,__fbist_page_erase_option0);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_prog_option0";
+  JUDGE_PAT(fbist_page_prog_option0,__fbist_page_prog_option0);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_read_option0";
+  JUDGE_PAT(fbist_page_read_option0,__fbist_page_read_option0);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_erase_option1";
+  JUDGE_PAT(fbist_page_erase_option1,__fbist_page_erase_option1);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_prog_option1";
+  JUDGE_PAT(fbist_page_prog_option1,__fbist_page_prog_option1);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_read_option1";
+  JUDGE_PAT(fbist_page_read_option1,__fbist_page_read_option1);
+  
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_erase_ft";
+  JUDGE_PAT(fbist_page_erase_ft,__fbist_page_erase_ft);
+
+  POWER_OFF();
+}
+
+Pgm_Cp3Id_Read()
+{
+  TEST_NUM=23400;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Pgm_Cp3Id_Read";
+  int day,month,year;
+  time_t secnow;
+  time(&secnow);
+  struct tm *tmptr=localtime(&secnow);
+  day=tmptr->tm_mday; month=tmptr->tm_mon+1; year=tmptr->tm_year-100;
+  READ_PROBER_XY(X_CO,Y_CO);
+  SOCKET_INC(FRZ_OFF)
+  {
+    JUDGE_VARIABLE(SOCKET,X_CO[SOCKET],-1200,5000,"X_CO");
+    JUDGE_VARIABLE(SOCKET,Y_CO[SOCKET],-1200,5000,"Y_CO");
+  }
+  SOCKET_INC(FRZ_OFF)
+  {
+    unsigned char ucPtr[14];
+    ucPtr[0]=LOT_ID[0];
+    ucPtr[1]=LOT_ID[1];
+    ucPtr[2]=LOT_ID[2];
+    ucPtr[3]=LOT_ID[3];
+    ucPtr[4]=LOT_ID[4];
+    ucPtr[5]=LOT_ID[5];
+    ucPtr[6]=LOT_ID[6];
+    ucPtr[7]=WAFER_SLOT;
+    ucPtr[8]=((abs(Y_CO[SOCKET])>>8)&0xF)*16+((abs(X_CO[SOCKET])>>8)&0xF);
+    ucPtr[9]=X_CO[SOCKET]&0xFF;
+    ucPtr[10]=Y_CO[SOCKET]&0xFF;
+    ucPtr[11]=((year%10)<<4)+month;
+    ucPtr[12]=TESTING_HOUSE_ID;
+    ucPtr[13]=CP_VERNO;
+    unsigned char CRC8=GetCRC8(ucPtr,0x0E);
+    BUILD_UID_CP3_LOT0[SOCKET]=0x00000000U|(((uint32_t)(((uint32_t)(unsigned char)LOT_ID[0]<<24)|((uint32_t)(unsigned char)LOT_ID[1]<<16)|((uint32_t)(unsigned char)LOT_ID[2]<<8)|((uint32_t)(unsigned char)LOT_ID[3]<<0))&0xFFFFFFFFU)<<0);
+    BUILD_UID_CP3_LOT1[SOCKET]=0x00000000U|(((uint32_t)(((uint32_t)(unsigned char)LOT_ID[4]<<16)|((uint32_t)(unsigned char)LOT_ID[5]<<8)|((uint32_t)(unsigned char)LOT_ID[6]<<0))&0xFFFFFFU)<<8)|(((uint32_t)(WAFER_SLOT)&0xFFU)<<0);
+    BUILD_UID_CP3_UID_XY[SOCKET]=0x00000000U|(((uint32_t)(((Y_CO[SOCKET]>>4)&0xF0)|((X_CO[SOCKET]>>8)&0x0F))&0xFFU)<<24)|(((uint32_t)(X_CO[SOCKET]&0xFF)&0xFFU)<<16)|(((uint32_t)(Y_CO[SOCKET]&0xFF)&0xFFU)<<8)|(((uint32_t)(((year%10)<<4)+month)&0xFFU)<<0);
+    BUILD_UID_CP3_UID_INFO[SOCKET]=0x00000078U|(((uint32_t)(TESTING_HOUSE_ID)&0xFFU)<<24)|(((uint32_t)(CP_VERNO)&0xFFU)<<16)|(((uint32_t)(CRC8)&0xFFU)<<8);
+    BUILD_UID_CP3_CP_VER[SOCKET]=0x0000FFFFU|(((uint32_t)(CP1_VERSION)&0xFFU)<<24)|(((uint32_t)(CP2_VERSION)&0xFFU)<<16);
+    BUILD_UID_CP3_CP12_ID[SOCKET]=0x65BA78BAU;
+    BUILD_UID_CP3_CP34_ID[SOCKET]=0x9AFFFFFFU;
+    BUILD_UID_CP3_PROJECT[SOCKET]=0x00000000U|(((uint32_t)(~(PROJECT_NAME*256+PROJECT_VERSION))&0xFFFFU)<<16)|(((uint32_t)(PROJECT_NAME*256+PROJECT_VERSION)&0xFFFFU)<<0);
+  }
+  SOCKET_INC(FRZ_OFF)
+  {
+    //REG_HSI_8M_TRIM[SOCKET]=(REG_HSI_8M_TRIM[SOCKET]&0xF000)|((HSI_8M_DAC_FINAL[SOCKET]&0xFFF)<<0);
+    //REG_HSI_16M_TRIM[SOCKET]=(REG_HSI_16M_TRIM[SOCKET]&0xF000)|((HSI_16M_DAC_FINAL[SOCKET]&0xFFF)<<0);
+    //REG_HSI_24M_TRIM[SOCKET]=(REG_HSI_24M_TRIM[SOCKET]&0xF000)|((HSI_24M_DAC_FINAL[SOCKET]&0xFFF)<<0);
+    //REG_HSI_48M_TRIM[SOCKET]=(REG_HSI_48M_TRIM[SOCKET]&0xF000)|((HSI_48M_DAC_FINAL[SOCKET]&0xFFF)<<0);
+    convert_to_string(REG_HSI_8M_TRIM[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:hsi_8m_trim_w+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:hsi_8m_trim_r+I,,BUFF_R_P[I]);
+    }
+    convert_to_string(REG_HSI_16M_TRIM[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:hsi_16m_trim_w+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:hsi_16m_trim_r+I,,BUFF_R_P[I]);
+    }
+    convert_to_string(REG_HSI_24M_TRIM[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:hsi_24m_trim_w+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:hsi_24m_trim_r+I,,BUFF_R_P[I]);
+    }
+    convert_to_string(REG_HSI_48M_TRIM[SOCKET],16,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<16;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:hsi_48m_trim_w+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:hsi_48m_trim_r+I,,BUFF_R_P[I]);
+    }
+    convert_to_string(BUILD_UID_CP3_LOT0[SOCKET],32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:lot0_w+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:lot0_r+I,,BUFF_R_P[I]);
+    }
+    convert_to_string(BUILD_UID_CP3_LOT1[SOCKET],32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:lot1_w+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:lot1_r+I,,BUFF_R_P[I]);
+    }
+    convert_to_string(BUILD_UID_CP3_UID_XY[SOCKET],32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:uid_xy_w+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:uid_xy_r+I,,BUFF_R_P[I]);
+    }
+    convert_to_string(BUILD_UID_CP3_UID_INFO[SOCKET],32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:uid_info_w+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:uid_info_r+I,,BUFF_R_P[I]);
+    }
+    convert_to_string(BUILD_UID_CP3_CP_VER[SOCKET],32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:cp_ver_w+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:cp_ver_r+I,,BUFF_R_P[I]);
+    }
+    convert_to_string(BUILD_UID_CP3_CP12_ID[SOCKET],32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:cp12_id_w+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:cp12_id_r+I,,BUFF_R_P[I]);
+    }
+    convert_to_string(BUILD_UID_CP3_CP34_ID[SOCKET],32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:cp34_id_w+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:cp34_id_r+I,,BUFF_R_P[I]);
+    }
+    convert_to_string(0x99E5661A,32,BUFF_W_P,BUFF_W_N,BUFF_R_P,BUFF_R_N);
+    for(I=0;I<32;I++)
+    {
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_prog_cp3_id:project_w+I,,BUFF_W_P[I]);
+      WRITE_PAT_MEM(SOCKET,PD9,fbist_page_read_cp3_id:project_r+I,,BUFF_R_P[I]);
+    }
+  }
+  {
+    LUINT shift_site;
+    POWER_ON(VCC_TYP);
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+    JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="set_all_final_vposp";
+    JUDGE_PAT(set_all_final_vposp,__set_all_final_vposp);
+
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_erase_uid";
+    JUDGE_PAT(fbist_page_erase_uid,__fbist_page_erase_uid);
+
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_prog_cp3_id";
+    JUDGE_PAT(fbist_page_prog_cp3_id,__fbist_page_prog_cp3_id);
+
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_read_cp3_id";
+    JUDGE_PAT(fbist_page_read_cp3_id,__fbist_page_read_cp3_id);
+
+    SOCKET_INC(FRZ_OFF)
+    {
+      shift_site[SOCKET]=(JUDGE_RESULT_MS[SOCKET]==FAIL)?1:0;
+    }
+    POWER_OFF();
+    // Re-erase failed UID sites only
+    SOCKET_SET(B:shift_site,FRZ_OFF)
+    {
+      POWER_ON(VCC_TYP);
+      TEST_NUM++;
+      TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+      JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+      TEST_NUM++;
+      TEST_NO(TEST_NUM); DATALOG_MSG="set_all_final_vposp";
+      JUDGE_PAT(set_all_final_vposp,__set_all_final_vposp);
+
+      TEST_NUM++;
+      TEST_NO(TEST_NUM); DATALOG_MSG="fbist_page_erase_uid";
+      JUDGE_PAT(fbist_page_erase_uid,__fbist_page_erase_uid);
+
+      POWER_OFF();
+    }
+  }
+}
+
+//////////////////////////////////////////////////////////////////
+//
+//           Debug Flow
+//
+//////////////////////////////////////////////////////////////////
+
+OTP_Read()
+{
+  // System test: read OTP contents.
+  TEST_NUM=999900;
+  TEST_NO(TEST_NUM);DATALOG_MSG="OTP_Read";
+
+  int byte_count=256;
+  int otp_read_bit[2048];//256 byte
+  int otp_data[1][256];//page,byte
+  int temp=0;
+  int addr_arry[9]={0x17,0x18,0x19,0x1A,0x1B,0x1C,0x1D,0x1E,0x1F};
+
+  POWER_ON(VCC_TYP);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+  JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+  SET_CAPTURE_MEM_MODE(PD9, PEL_K, ON, 64K);
+
+  for(int cyc=0;cyc<sizeof(addr_arry)/sizeof(addr_arry[0]);cyc++)
+  {
+    SOCKET_INC(FRZ_OFF)
+    {
+      temp=addr_arry[cyc];
+      for(J=0;J<=7;J++){BIT[J]=temp%2;temp=temp/2;}
+      for(J=7;J>=0;J--)
+      {
+        if(BIT[J]==0)
+        {
+          WRITE_PAT_MEM(SOCKET,PD9,otp_read:addr+7-J,,"0");
+        }
+        else
+        {
+          WRITE_PAT_MEM(SOCKET,PD9,otp_read:addr+7-J,,"1");
+        }
+      }
+    }
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="otp_read";
+    JUDGE_PAT(otp_read,__otp_read);
+
+    SOCKET_INC(FRZ_OFF)
+    {
+      for(J=0;J<byte_count*8;J++) otp_read_bit[J]=8;
+      READ_CAPTURE_MEM_BLOCK(SOCKET,PD9,0,2047,otp_read_bit);
+      for(I=0;I<1;I++)
+      {
+        for(J=0;J<byte_count;J++)
+        {
+          otp_data[I][J]=0;
+          for(K=0;K<8;K++)
+          {
+            if(otp_read_bit[byte_count*8*I+8*J+K]!=8)
+            {
+              otp_data[I][J]+=otp_read_bit[byte_count*8*I+8*J+K]<<(7-K);
+            }
+          }
+        }
+      }
+      for(I=0;I<1;I++)
+      {
+        printf("- SM - Bit31  -->   Bit0\n");
+        for(J=0;J<byte_count/4;J++)
+        {
+          int index=(J/2)*2+(2-1-(J%2));
+          printf("0x%04X:",addr_arry[cyc]*byte_count+J*4);
+          for(K=0;K<4;K++)
+          {
+            if(otp_data[I][4*index+K]<=0xF&&otp_data[I][4*index+K]>=0x0) printf("  0%X",otp_data[I][4*index+K]);
+            else printf("  %2X",otp_data[I][4*index+K]);
+          }
+          printf("\n");
+        }
+        printf("\n");
+      }
+      fflush(stdout);
+    }
+  }
+
+  SET_CAPTURE_MEM_MODE(PD9, PEL_K, OFF, 64K);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="exit_fbist_mode";
+  JUDGE_PAT(exit_fbist_mode,__exit_fbist_mode);
+  POWER_OFF();
+}
+
+NM_Data_Read()
+{
+  // System test: dump nonvolatile memory data.
+  TEST_NUM=999800;
+  TEST_NO(TEST_NUM);DATALOG_MSG="NM_Data_Read";
+
+  int page_count=1024;
+  int page_byte=256;
+  CUSTOM_3DIM_BOOL temp_nm_data;
+  int main_data[256];//one page bytes
+  FILE *fp1;
+  char filepath[255];
+
+  POWER_ON(VCC_TYP);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="enter_fbist_mode";
+  JUDGE_PAT(enter_fbist_mode,__enter_fbist_mode);
+
+  SET_ECM_MODE(PD9,PEL_K,ON,X8);
+
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="nm_read";
+  JUDGE_PAT(nm_read,__nm_read);
+  READ_ECM_BLOCK(PD9,0,page_count*page_byte*8-1,temp_nm_data);
+  SOCKET_INC(FRZ_OFF)
+  {
+    sprintf(filepath,".\\..\\S%d_main.txt",SOCKET);
+    fp1=fopen(filepath,"w");
+    fprintf(fp1,"=============================== Site %d ===============================\n",SOCKET);
+    fprintf(fp1,"  -user-    0x0 0x1 0x2 0x3 0x4 0x5 0x6 0x7 0x8 0x9 0xA 0xB 0xC 0xD 0xE 0xF\n");
+    for(I=0;I<page_count;I++)
+    {
+      for(J=0;J<page_byte;J++)
+      {
+        main_data[J]=0;
+        for(K=0;K<8;K++)
+        {
+          main_data[J]+=(temp_nm_data[SOCKET][0][page_byte*8*I+8*J+K]<<(7-K));
+        }
+      }
+      for(J=0;J<16;J++)
+      {
+        fprintf(fp1,"0x080%03X%02X:",I,J*16);
+        for(K=0;K<16;K++)
+        {
+          int index=(K/8)*8+(8-1-(K%8));
+          fprintf(fp1,"  %02X",main_data[16*J+index]);
+        }
+        fprintf(fp1,"\n");
+      }
+    }
+    fclose(fp1);
+  }
+  fflush(stdout);
+  SET_ECM_MODE(PD9,PEL_K,OFF,X8);
+  TEST_NUM++;
+  TEST_NO(TEST_NUM); DATALOG_MSG="exit_fbist_mode";
+  JUDGE_PAT(exit_fbist_mode,__exit_fbist_mode);
+  POWER_OFF();
+}
+
+// Schedule
+
+last_item_test()
+{
+  TEST_NUM++;
+  TEST_NO(TEST_NUM);DATALOG_MSG="last_item_test";
+  printf("last item test finished !!");
+}
+
+TEST_PRO{
+  BEFORE_TEST: test_start;
+  Os_Test                           ?                       : #C(hw_Os_Test                            ,sw_Os_Test                            );  // SBin=3
+  Read_Cp2_Bakeid                   ?                       : #C(hw_Read_Cp2_Bakeid                    ,sw_Read_Cp2_Bakeid                    );  // SBin=4
+  Check_Cp2Id                       ?                       : #C(hw_Check_Cp2Id                        ,sw_Check_Cp2Id                        );  // SBin=5
+  Vte_Ckb_Bake_Margin               ?                       : #C(hw_Vte_Ckb_Bake_Margin                ,sw_Vte_Ckb_Bake_Margin                );  // SBin=6
+  Vtp_Ckb_Bake_Margin               ?                       : #C(hw_Vtp_Ckb_Bake_Margin                ,sw_Vtp_Ckb_Bake_Margin                );  // SBin=7
+  Vte_Ckb_Bake_Verify               ?                       : #C(hw_Vte_Ckb_Bake_Verify                ,sw_Vte_Ckb_Bake_Verify                );  // SBin=8
+  Vtp_Ckb_Bake_Verify               ?                       : #C(hw_Vtp_Ckb_Bake_Verify                ,sw_Vtp_Ckb_Bake_Verify                );  // SBin=9
+  Pgm_Cp2_Bakeid                    ?                       : #C(hw_Pgm_Cp2_Bakeid                     ,sw_Pgm_Cp2_Bakeid                     );  // SBin=10
+  Trimdata_Read                     ?                       : #C(hw_Trimdata_Read                      ,sw_Trimdata_Read                      );  // SBin=11
+  Hsi_Pre_Check_Verify              ?                       : #C(hw_Hsi_Pre_Check_Verify               ,sw_Hsi_Pre_Check_Verify               );  // SBin=12
+  //Hsi_8M_Trim                       ?                       : #C(hw_Hsi_8M_Trim                        ,sw_Hsi_8M_Trim                        );  // SBin=13
+  //Hsi_8M_Dac_Loop                 ?                       : #C(hw_Hsi_8M_Trim                        ,sw_Hsi_8M_Trim                        );  // SBin=13
+  //Hsi_16M_Trim                      ?                       : #C(hw_Hsi_16M_Trim                       ,sw_Hsi_16M_Trim                       );  // SBin=14
+  //Hsi_16M_Dac_Loop                ?                       : #C(hw_Hsi_16M_Trim                       ,sw_Hsi_16M_Trim                       );  // SBin=14
+  //Hsi_24M_Trim                      ?                       : #C(hw_Hsi_24M_Trim                       ,sw_Hsi_24M_Trim                       );  // SBin=15
+  //Hsi_24M_Dac_Loop                ?                       : #C(hw_Hsi_24M_Trim                       ,sw_Hsi_24M_Trim                       );  // SBin=15
+  //Hsi_48M_Trim                      ?                       : #C(hw_Hsi_48M_Trim                       ,sw_Hsi_48M_Trim                       );  // SBin=16
+  //Hsi_48M_Dac_Loop                ?                       : #C(hw_Hsi_48M_Trim                       ,sw_Hsi_48M_Trim                       );  // SBin=16
+  Dc_Leakage_Test                   ?                       : #C(hw_Dc_Leakage_Test                    ,sw_Dc_Leakage_Test                    );  // SBin=17
+  Dc_Volvoh_Test                    ?                       : #C(hw_Dc_Volvoh_Test                     ,sw_Dc_Volvoh_Test                     );  // SBin=18
+  Dc_Rpdrpu_Test                    ?                       : #C(hw_Dc_Rpdrpu_Test                     ,sw_Dc_Rpdrpu_Test                     );  // SBin=19
+  Dc_Vihvil_Test                    ?                       : #C(hw_Dc_Vihvil_Test                     ,sw_Dc_Vihvil_Test                     );  // SBin=20
+  Download_Code                     ?                       : #C(hw_Download_Code                      ,sw_Download_Code                      );  // SBin=21
+  Power_Test                        ?                       : #C(hw_Power_Test                         ,sw_Power_Test                         );  // SBin=22
+  Clock_Check_Test                  ?                       : #C(hw_Clock_Check_Test                   ,sw_Clock_Check_Test                   );  // SBin=23
+  Hse_Test                          ?                       : #C(hw_Hse_Test                           ,sw_Hse_Test                           );  // SBin=24
+  Lse_Test                          ?                       : #C(hw_Lse_Test                           ,sw_Lse_Test                           );  // SBin=25
+  Rcc_Freq_Test                     ?                       : #C(hw_Rcc_Freq_Test                      ,sw_Rcc_Freq_Test                      );  // SBin=26
+  Pll_Test                          ?                       : #C(hw_Pll_Test                           ,sw_Pll_Test                           );  // SBin=27
+  //Adc_Test                          ?                       : #C(hw_Adc_Test                           ,sw_Adc_Test                           );  // SBin=28
+  Opa_Test                          ?                       : #C(hw_Opa_Test                           ,sw_Opa_Test                           );  // SBin=31
+  //Dac_Test                          ?                       : #C(hw_Dac_Test                           ,sw_Dac_Test                           );  // SBin=32
+  //Pvd_Test                          ?                       : #C(hw_Pvd_Test                           ,sw_Pvd_Test                           );  // SBin=33
+  //Rcc_Test                          ?                       : #C(hw_Rcc_Test                           ,sw_Rcc_Test                           );  // SBin=34
+  Rtc_Test                          ?                       : #C(hw_Rtc_Test                           ,sw_Rtc_Test                           );  // SBin=35
+  Trimdata_Write                    ?                       : #C(hw_Trimdata_Write                     ,sw_Trimdata_Write                     );  // SBin=36
+  Initialization                    ?                       : #C(hw_Initialization                     ,sw_Initialization                     );  // SBin=37
+  Trimdata_Rewrite                  ?                       : #C(hw_Trimdata_Rewrite                   ,sw_Trimdata_Rewrite                   );  // SBin=38
+  Pgm_Cp3Id_Read                    ?                       : #C(hw_Pgm_Cp3Id_Read                     ,sw_Pgm_Cp3Id_Read                     );  // SBin=39
+  //OTP_Read                          ?                       : #C(hw_Debug                              ,sw_Debug                              );  // SBin=250
+  //NM_Data_Read                      ?                       : #C(hw_Debug                              ,sw_Debug                              );  // SBin=250
+  last_item_test                    ?#C(all_pass,all_pass)  : #C(fail_last_item_test                   ,fail_last_item_test                   );  // SBin=255
+  AFTER_TEST: test_end;
+}

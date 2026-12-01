@@ -1,0 +1,31 @@
+{
+  "CP1_archive": "D:\\Codex\\MCU\\TEMP\\430CP1\\V_PCD2604V1_PY32F430A_30C_V00_50_72SC_CP1.zip",
+  "CP1_archive_sha256": "532195ae01f48ee4dcfb29f469182009543015d0fd699750ea0f76ef58caa7a3",
+  "PLN_member": "V_PCD2604V1_PY32F430A_30C_V00_50_72SC_CP1/V_PCD2604V1_PY32F430A_30C_V00_50_72SC_CP1.pln",
+  "PAT_members": [
+    {
+      "archive_path": "V_PCD2604V1_PY32F430A_30C_V00_50_72SC_CP1/pat/TrigPin_send_num.pat",
+      "sha256": "2d42a30ada022d5cb8d9681f0020d79e0232da5dcfda30e07a7cdba58802f37e"
+    },
+    {
+      "archive_path": "V_PCD2604V1_PY32F430A_30C_V00_50_72SC_CP1/pat/PD10_PC1_Compare.pat",
+      "sha256": "34985070acb27df1d5f20fe23465cb7338ed35cd27675a47e0f6fd2f652e5528"
+    }
+  ],
+  "level_slots_in_baseline": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8
+  ],
+  "new_slot": 5,
+  "firmware_HEX": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_PVD_SWEEP_V01_10_20261127\\CP1_PVD_SWEEP_V01_10.hex",
+  "firmware_HEX_sha256": "35a482572847c584ac2fdfc87dbde3c2a0827d6e2dd99a7ab12ccf24bee980fd",
+  "baseline_copied_not_modified": true,
+  "HEX_modified": false,
+  "generator_modified": false,
+  "workbook_modified": false
+}

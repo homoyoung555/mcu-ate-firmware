@@ -1,0 +1,5 @@
+V01_07 single full27ADC-pad FT table also runsHSI case PC4/PC5; extra ADC/candidate pads ignored; unused FT tail poison has no effect PASS
+Actual FT group roles/dispatch: three tolerance choices, supported TIM3 AF pairs, HSI8 MR run -> LPR Stop1, prearmed dual DMA, 16-bit wrap and complete -> HH PASS
+Actual first-window evaluator: inclusive +/-15/20/25% boundaries; bad cycle1/2/3 cannot be rescued by later good cycles; incomplete/tied/reversed/duplicate samples rejected PASS
+V01_04: pre-WFE pending event (including long awake delay) cannot HH; low-clock witness faults rejected; phases1..79 pass, exact same-tick remains coverage error; no CPU CCR reads PASS
+Actual failure paths: missing reference/wake stamp, early/wrong wake, DMA/overcapture/full buffer, ambiguous boundary, invalid FT roles/tolerance/options; no stimulus remains asleep with no HH PASS

@@ -1,0 +1,43 @@
+{
+  "result": "PASS",
+  "AXF_sha256": "a30175a5b6d0cac1c4bf795fd98a1e760a5b845809123f5154c650eb8fc858f4",
+  "successful_collection_cases": 90,
+  "full_reset_scatter_main_case": "PASS",
+  "faults_rejected": [
+    "no_calibration",
+    "no_adc_ready",
+    "no_dma",
+    "dma_error",
+    "short_dma",
+    "no_eos",
+    "overrun",
+    "stop_stuck",
+    "no_hsi",
+    "no_pll",
+    "adc_sws_blocked",
+    "adc_clock_route_blocked",
+    "adc_clock_mode_blocked",
+    "{'n': 0}",
+    "{'n': 17}",
+    "{'adc': 0}",
+    "{'adc': 4}",
+    "{'mode': 1}",
+    "{'mode': 4}",
+    "{'adc': 1, 'ch': 0}",
+    "{'adc': 3, 'ch': 20}",
+    "{'adc': 3, 'ch': 6, 'mode': 3}",
+    "{'trigger': 1207962629}",
+    "FT-selected mask excludesADC pad",
+    "FT-selected mask excludes differential negative pad"
+  ],
+  "CPU_ADC_DR_reads": 0,
+  "CPU_sample_buffer_writes": 0,
+  "result_region": [
+    "0x20006000",
+    "0x20006060"
+  ],
+  "data_address": "0x20006040",
+  "header_READY_written_last": true,
+  "SWD_kept_available": true,
+  "boundary": "Synthetic ADC/DMA MMIO, actual linked ARM code; no analog, silicon timing, or ATE proof"
+}

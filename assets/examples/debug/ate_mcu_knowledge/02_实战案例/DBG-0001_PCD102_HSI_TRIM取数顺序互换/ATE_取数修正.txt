@@ -1,0 +1,37 @@
+﻿HSI Trim FBIST/capture 四档取数修正（2026-11-04）
+
+实测：固件按08010000/04/08/0C写入A/B/C/D；现有机台打印8/16/24/48为B/A/D/C。
+因此现有四个结果变量必须相邻交换一次，再用于日志、OTP写入或加载。
+该结论只适用于此次HSI四个结果的现有capture及解包路径。
+
+最省事的改法：保留现有四行取数，在其后、printf和OTP写入之前加入下面这段。
+放在现有每个T_SOCKET的循环内。只加一次；如果已经修改原始索引做过交换，就不再加。
+
+{
+    int trim_swap;
+    trim_swap = HSI_8M_DAC_FINAL[T_SOCKET];
+    HSI_8M_DAC_FINAL[T_SOCKET] = HSI_16M_DAC_FINAL[T_SOCKET];
+    HSI_16M_DAC_FINAL[T_SOCKET] = trim_swap;
+
+    trim_swap = HSI_24M_DAC_FINAL[T_SOCKET];
+    HSI_24M_DAC_FINAL[T_SOCKET] = HSI_48M_DAC_FINAL[T_SOCKET];
+    HSI_48M_DAC_FINAL[T_SOCKET] = trim_swap;
+}
+
+也可以直接交换原来8M/16M两行的取数右侧，以及24M/48M两行的取数右侧；两种方法选一种。
+无需翻转每个16位值的字节，也无需修改固件保存顺序。
+
+按此前那次8117/8117/810A/8111日志映射，正确四档应为：
+8MHz=8117，16MHz=8117，24MHz=8111，48MHz=810A。
+这是旧数据按已确认映射纠正的结果；重新运行Trim时应使用该次新capture数据。
+保留完整16位TC/ABS；已有(value & 0xFFF) | 0x8000做法与本次顺序修正是两回事。
+
+验证顺序：
+1. 仍用ABCD debug，加入一次交换后，四行应按8/16/24/48打印000A/000B/000C/000D。
+2. 恢复真正PCD102_HSI_TRIM_V01_00.hex，再跑Trim和capture。
+3. 用修正后的结果执行原OTP/加载流程，再测四档MCO。
+ABCD只用于读回位置验证，不作为OTP Trim值。
+
+已确认：当前capture解包四个结果的映射错误。
+待确认：交换后24/48MHz的MCO是否恢复原判限；不能将尚未复测的频率登记为PASS。
+本轮未修改固件HEX，也未修改现场ATE工程；此文件为直接可粘贴的修正片段。

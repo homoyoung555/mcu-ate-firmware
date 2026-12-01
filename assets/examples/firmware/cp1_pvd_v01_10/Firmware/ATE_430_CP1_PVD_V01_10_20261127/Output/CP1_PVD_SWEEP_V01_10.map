@@ -1,0 +1,1313 @@
+Component: ARM Compiler 6.7 Tool: armlink [5c9ef700]
+
+==============================================================================
+
+Section Cross References
+
+    startup_py32f430xx.o(RESET) refers to startup_py32f430xx.o(STACK) for __initial_sp
+    startup_py32f430xx.o(RESET) refers to startup_py32f430xx.o(.text) for Reset_Handler
+    startup_py32f430xx.o(RESET) refers to ate_diag_430.o(.text.HardFault_Handler) for HardFault_Handler
+    startup_py32f430xx.o(RESET) refers to ate_rtc_430.o(.text.RTC_IRQHandler) for RTC_IRQHandler
+    startup_py32f430xx.o(RESET) refers to ate_board_430.o(.text.TIM2_IRQHandler) for TIM2_IRQHandler
+    startup_py32f430xx.o(RESET) refers to ate_lsi_430.o(.text.TIM8_CC_IRQHandler) for TIM8_CC_IRQHandler
+    startup_py32f430xx.o(RESET) refers to ate_power_430.o(.text.LPTIM_IRQHandler) for LPTIM_IRQHandler
+    startup_py32f430xx.o(.text) refers to ate_board_430.o(.text.SystemInit) for SystemInit
+    startup_py32f430xx.o(.text) refers to entry.o(.ARM.Collect$$$$00000000) for __main
+    main.o(.text.main) refers to ate_diag_430.o(.text.ATE430_DiagMark) for ATE430_DiagMark
+    main.o(.text.main) refers to ate_core.o(.text.ATE_RunVerification) for ATE_RunVerification
+    main.o(.text.main) refers to ate_core.o(.bss.g_ate_diag) for g_ate_diag
+    main.o(.text.main) refers to ate_board_430.o(.text.ATE430_RecordCoreError) for ATE430_RecordCoreError
+    main.o(.ARM.exidx.text.main) refers to main.o(.text.main) for [Anonymous Symbol]
+    ate_board_430.o(.text.SystemInit) refers to ate_power_430.o(.text.ATE430_Cp1PowerEarlyBoot) for ATE430_Cp1PowerEarlyBoot
+    ate_board_430.o(.text.SystemInit) refers to ate_iwdg_430.o(.text.ATE430_IwdgEarlyBoot) for ATE430_IwdgEarlyBoot
+    ate_board_430.o(.text.SystemInit) refers to ate_iwdg_430.o(.text.ATE430_IwdgHold) for ATE430_IwdgHold
+    ate_board_430.o(.text.SystemInit) refers to ate_diag_430.o(.text.ATE430_DiagBoot) for ATE430_DiagBoot
+    ate_board_430.o(.ARM.exidx.text.SystemInit) refers to ate_board_430.o(.text.SystemInit) for [Anonymous Symbol]
+    ate_board_430.o(.text.SystemCoreClockUpdate) refers to ate_board_430.o(.data.ate_clock_430) for SystemCoreClock
+    ate_board_430.o(.text.SystemCoreClockUpdate) refers to ate_board_430.o(.rodata.SystemCoreClockUpdate.hsi_frequency) for SystemCoreClockUpdate.hsi_frequency
+    ate_board_430.o(.text.SystemCoreClockUpdate) refers to ate_board_430.o(.rodata.SystemCoreClockUpdate.ahb_shift) for SystemCoreClockUpdate.ahb_shift
+    ate_board_430.o(.ARM.exidx.text.SystemCoreClockUpdate) refers to ate_board_430.o(.text.SystemCoreClockUpdate) for [Anonymous Symbol]
+    ate_board_430.o(.text.ATE430_RecordCoreError) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_board_430.o(.ARM.exidx.text.ATE430_RecordCoreError) refers to ate_board_430.o(.text.ATE430_RecordCoreError) for [Anonymous Symbol]
+    ate_board_430.o(.text.ATE430_RefreshReceiveTimer) refers to ate_board_430.o(.text.timer_clock_hz) for timer_clock_hz
+    ate_board_430.o(.text.ATE430_RefreshReceiveTimer) refers to ate_core.o(.text.ATE_TimerReload) for ATE_TimerReload
+    ate_board_430.o(.text.ATE430_RefreshReceiveTimer) refers to ate_board_430.o(.text.__NVIC_ClearPendingIRQ) for __NVIC_ClearPendingIRQ
+    ate_board_430.o(.text.ATE430_RefreshReceiveTimer) refers to ate_core.o(.bss.g_ate_diag) for g_ate_diag
+    ate_board_430.o(.ARM.exidx.text.ATE430_RefreshReceiveTimer) refers to ate_board_430.o(.text.ATE430_RefreshReceiveTimer) for [Anonymous Symbol]
+    ate_board_430.o(.text.timer_clock_hz) refers to ate_board_430.o(.data.ate_clock_430) for SystemCoreClock
+    ate_board_430.o(.ARM.exidx.text.timer_clock_hz) refers to ate_board_430.o(.text.timer_clock_hz) for [Anonymous Symbol]
+    ate_board_430.o(.ARM.exidx.text.__NVIC_ClearPendingIRQ) refers to ate_board_430.o(.text.__NVIC_ClearPendingIRQ) for [Anonymous Symbol]
+    ate_board_430.o(.text.ATE_PlatformSetClock) refers to ate_diag_430.o(.text.ATE430_DiagRead) for ATE430_DiagRead
+    ate_board_430.o(.text.ATE_PlatformSetClock) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_board_430.o(.text.ATE_PlatformSetClock) refers to ate_diag_430.o(.text.ATE430_DiagStage) for ATE430_DiagStage
+    ate_board_430.o(.text.ATE_PlatformSetClock) refers to ate_board_430.o(.rodata.ATE_PlatformSetClock.trim_address) for ATE_PlatformSetClock.trim_address
+    ate_board_430.o(.text.ATE_PlatformSetClock) refers to ate_diag_430.o(.text.ATE430_WaitRegister) for ATE430_WaitRegister
+    ate_board_430.o(.text.ATE_PlatformSetClock) refers to ate_board_430.o(.text.SystemCoreClockUpdate) for SystemCoreClockUpdate
+    ate_board_430.o(.text.ATE_PlatformSetClock) refers to ate_board_430.o(.text.ATE430_RefreshReceiveTimer) for ATE430_RefreshReceiveTimer
+    ate_board_430.o(.text.ATE_PlatformSetClock) refers to ate_core.o(.bss.g_ate_diag) for g_ate_diag
+    ate_board_430.o(.ARM.exidx.text.ATE_PlatformSetClock) refers to ate_board_430.o(.text.ATE_PlatformSetClock) for [Anonymous Symbol]
+    ate_board_430.o(.text.ATE_PlatformInitialize) refers to ate_result_430.o(.text.ATE430_ResultTriggerAllowed) for ATE430_ResultTriggerAllowed
+    ate_board_430.o(.text.ATE_PlatformInitialize) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_board_430.o(.text.ATE_PlatformInitialize) refers to ate_config_430.o(.text.ATE_PlatformPinProfile) for ATE_PlatformPinProfile
+    ate_board_430.o(.text.ATE_PlatformInitialize) refers to ate_board_430.o(.bss.trigger_gpio) for trigger_gpio
+    ate_board_430.o(.text.ATE_PlatformInitialize) refers to ate_board_430.o(.bss.trigger_pin) for trigger_pin
+    ate_board_430.o(.text.ATE_PlatformInitialize) refers to ate_board_430.o(.text.__NVIC_DisableIRQ) for __NVIC_DisableIRQ
+    ate_board_430.o(.text.ATE_PlatformInitialize) refers to ate_board_430.o(.text.__NVIC_SetPriority) for __NVIC_SetPriority
+    ate_board_430.o(.text.ATE_PlatformInitialize) refers to ate_board_430.o(.text.ATE_PlatformSetClock) for ATE_PlatformSetClock
+    ate_board_430.o(.text.ATE_PlatformInitialize) refers to ate_receiver.o(.bss.g_ate_receiver) for g_ate_receiver
+    ate_board_430.o(.text.ATE_PlatformInitialize) refers to ate_receiver.o(.text.ATE_ReceiverReset) for ATE_ReceiverReset
+    ate_board_430.o(.text.ATE_PlatformInitialize) refers to ate_board_430.o(.text.__NVIC_EnableIRQ) for __NVIC_EnableIRQ
+    ate_board_430.o(.ARM.exidx.text.ATE_PlatformInitialize) refers to ate_board_430.o(.text.ATE_PlatformInitialize) for [Anonymous Symbol]
+    ate_board_430.o(.ARM.exidx.text.__NVIC_DisableIRQ) refers to ate_board_430.o(.text.__NVIC_DisableIRQ) for [Anonymous Symbol]
+    ate_board_430.o(.ARM.exidx.text.__NVIC_SetPriority) refers to ate_board_430.o(.text.__NVIC_SetPriority) for [Anonymous Symbol]
+    ate_board_430.o(.ARM.exidx.text.__NVIC_EnableIRQ) refers to ate_board_430.o(.text.__NVIC_EnableIRQ) for [Anonymous Symbol]
+    ate_board_430.o(.text.ATE_PlatformWaitHandshake) refers to ate_diag_430.o(.text.ATE430_DiagMark) for ATE430_DiagMark
+    ate_board_430.o(.text.ATE_PlatformWaitHandshake) refers to ate_board_430.o(.text.trigger_level) for trigger_level
+    ate_board_430.o(.text.ATE_PlatformWaitHandshake) refers to ate_board_430.o(.text.delay_100us) for delay_100us
+    ate_board_430.o(.ARM.exidx.text.ATE_PlatformWaitHandshake) refers to ate_board_430.o(.text.ATE_PlatformWaitHandshake) for [Anonymous Symbol]
+    ate_board_430.o(.text.trigger_level) refers to ate_board_430.o(.bss.trigger_gpio) for trigger_gpio
+    ate_board_430.o(.text.trigger_level) refers to ate_board_430.o(.bss.trigger_pin) for trigger_pin
+    ate_board_430.o(.ARM.exidx.text.trigger_level) refers to ate_board_430.o(.text.trigger_level) for [Anonymous Symbol]
+    ate_board_430.o(.text.delay_100us) refers to ate_board_430.o(.text.timer_clock_hz) for timer_clock_hz
+    ate_board_430.o(.ARM.exidx.text.delay_100us) refers to ate_board_430.o(.text.delay_100us) for [Anonymous Symbol]
+    ate_board_430.o(.text.ATE_PlatformReceiveByte) refers to ate_board_430.o(.text.mark_receive_wait) for mark_receive_wait
+    ate_board_430.o(.text.ATE_PlatformReceiveByte) refers to ate_board_430.o(.text.__NVIC_ClearPendingIRQ) for __NVIC_ClearPendingIRQ
+    ate_board_430.o(.text.ATE_PlatformReceiveByte) refers to ate_receiver.o(.bss.g_ate_receiver) for g_ate_receiver
+    ate_board_430.o(.text.ATE_PlatformReceiveByte) refers to ate_receiver.o(.text.ATE_ReceiverReset) for ATE_ReceiverReset
+    ate_board_430.o(.text.ATE_PlatformReceiveByte) refers to ate_board_430.o(.text.timer_clock_hz) for timer_clock_hz
+    ate_board_430.o(.text.ATE_PlatformReceiveByte) refers to ate_core.o(.bss.g_ate_diag) for g_ate_diag
+    ate_board_430.o(.text.ATE_PlatformReceiveByte) refers to ate_board_430.o(.text.trigger_level) for trigger_level
+    ate_board_430.o(.text.ATE_PlatformReceiveByte) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_board_430.o(.ARM.exidx.text.ATE_PlatformReceiveByte) refers to ate_board_430.o(.text.ATE_PlatformReceiveByte) for [Anonymous Symbol]
+    ate_board_430.o(.text.mark_receive_wait) refers to ate_core.o(.bss.g_ate_diag) for g_ate_diag
+    ate_board_430.o(.text.mark_receive_wait) refers to ate_diag_430.o(.text.ATE430_DiagMark) for ATE430_DiagMark
+    ate_board_430.o(.text.mark_receive_wait) refers to ate_board_430.o(.text.diagnostic_test) for diagnostic_test
+    ate_board_430.o(.ARM.exidx.text.mark_receive_wait) refers to ate_board_430.o(.text.mark_receive_wait) for [Anonymous Symbol]
+    ate_board_430.o(.text.TIM2_IRQHandler) refers to ate_board_430.o(.text.trigger_level) for trigger_level
+    ate_board_430.o(.text.TIM2_IRQHandler) refers to ate_receiver.o(.bss.g_ate_receiver) for g_ate_receiver
+    ate_board_430.o(.text.TIM2_IRQHandler) refers to ate_receiver.o(.text.ATE_ReceiverSample) for ATE_ReceiverSample
+    ate_board_430.o(.text.TIM2_IRQHandler) refers to ate_lsi_430.o(.text.ATE430_LsiReceiveTick) for ATE430_LsiReceiveTick
+    ate_board_430.o(.ARM.exidx.text.TIM2_IRQHandler) refers to ate_board_430.o(.text.TIM2_IRQHandler) for [Anonymous Symbol]
+    ate_board_430.o(.text.ATE_PlatformSetStatus) refers to ate_core.o(.bss.g_ate_diag) for g_ate_diag
+    ate_board_430.o(.text.ATE_PlatformSetStatus) refers to ate_board_430.o(.text.diagnostic_test) for diagnostic_test
+    ate_board_430.o(.text.ATE_PlatformSetStatus) refers to ate_diag_430.o(.text.ATE430_DiagMark) for ATE430_DiagMark
+    ate_board_430.o(.text.ATE_PlatformSetStatus) refers to ate_board_430.o(.text.ATE430_RecordCoreError) for ATE430_RecordCoreError
+    ate_board_430.o(.text.ATE_PlatformSetStatus) refers to ate_diag_430.o(.text.ATE430_DiagStage) for ATE430_DiagStage
+    ate_board_430.o(.text.ATE_PlatformSetStatus) refers to ate_result_430.o(.text.ATE430_ResultPublishPass) for ATE430_ResultPublishPass
+    ate_board_430.o(.ARM.exidx.text.ATE_PlatformSetStatus) refers to ate_board_430.o(.text.ATE_PlatformSetStatus) for [Anonymous Symbol]
+    ate_board_430.o(.ARM.exidx.text.diagnostic_test) refers to ate_board_430.o(.text.diagnostic_test) for [Anonymous Symbol]
+    ate_board_430.o(.text.ATE430_AsyncReceiveBegin) refers to ate_board_430.o(.text.__NVIC_ClearPendingIRQ) for __NVIC_ClearPendingIRQ
+    ate_board_430.o(.text.ATE430_AsyncReceiveBegin) refers to ate_receiver.o(.bss.g_ate_receiver) for g_ate_receiver
+    ate_board_430.o(.text.ATE430_AsyncReceiveBegin) refers to ate_receiver.o(.text.ATE_ReceiverReset) for ATE_ReceiverReset
+    ate_board_430.o(.text.ATE430_AsyncReceiveBegin) refers to ate_board_430.o(.bss.async_started) for async_started
+    ate_board_430.o(.ARM.exidx.text.ATE430_AsyncReceiveBegin) refers to ate_board_430.o(.text.ATE430_AsyncReceiveBegin) for [Anonymous Symbol]
+    ate_board_430.o(.text.ATE430_AsyncReceivePoll) refers to ate_board_430.o(.bss.async_started) for async_started
+    ate_board_430.o(.text.ATE430_AsyncReceivePoll) refers to ate_board_430.o(.text.trigger_level) for trigger_level
+    ate_board_430.o(.text.ATE430_AsyncReceivePoll) refers to ate_receiver.o(.bss.g_ate_receiver) for g_ate_receiver
+    ate_board_430.o(.text.ATE430_AsyncReceivePoll) refers to ate_board_430.o(.text.ATE430_AsyncReceiveBegin) for ATE430_AsyncReceiveBegin
+    ate_board_430.o(.ARM.exidx.text.ATE430_AsyncReceivePoll) refers to ate_board_430.o(.text.ATE430_AsyncReceivePoll) for [Anonymous Symbol]
+    ate_board_430.o(.text.ATE430_AsyncReceiveStop) refers to ate_board_430.o(.text.__NVIC_ClearPendingIRQ) for __NVIC_ClearPendingIRQ
+    ate_board_430.o(.text.ATE430_AsyncReceiveStop) refers to ate_board_430.o(.bss.async_started) for async_started
+    ate_board_430.o(.ARM.exidx.text.ATE430_AsyncReceiveStop) refers to ate_board_430.o(.text.ATE430_AsyncReceiveStop) for [Anonymous Symbol]
+    ate_config_430.o(.text.ATE_PlatformPinProfile) refers to ate_config_430.o(.rodata.profile) for profile
+    ate_config_430.o(.ARM.exidx.text.ATE_PlatformPinProfile) refers to ate_config_430.o(.text.ATE_PlatformPinProfile) for [Anonymous Symbol]
+    ate_config_430.o(.ARM.exidx.text.ATE430_DecodeConfigValue) refers to ate_config_430.o(.text.ATE430_DecodeConfigValue) for [Anonymous Symbol]
+    ate_config_430.o(.ARM.exidx.text.ATE_PlatformReadWord) refers to ate_config_430.o(.text.ATE_PlatformReadWord) for [Anonymous Symbol]
+    ate_diag_430.o(.text.ATE430_DiagBoot) refers to ate_diag_430.o(.bss.ate_diag_430) for g_ate430_diag_word
+    ate_diag_430.o(.ARM.exidx.text.ATE430_DiagBoot) refers to ate_diag_430.o(.text.ATE430_DiagBoot) for [Anonymous Symbol]
+    ate_diag_430.o(.text.ATE430_DiagMark) refers to ate_diag_430.o(.bss.ate_diag_430) for g_ate430_diag_word
+    ate_diag_430.o(.ARM.exidx.text.ATE430_DiagMark) refers to ate_diag_430.o(.text.ATE430_DiagMark) for [Anonymous Symbol]
+    ate_diag_430.o(.text.ATE430_DiagStage) refers to ate_diag_430.o(.bss.ate_diag_430) for g_ate430_diag_word
+    ate_diag_430.o(.ARM.exidx.text.ATE430_DiagStage) refers to ate_diag_430.o(.text.ATE430_DiagStage) for [Anonymous Symbol]
+    ate_diag_430.o(.text.ATE430_DiagFail) refers to ate_diag_430.o(.bss.ate_diag_430) for g_ate430_diag_word
+    ate_diag_430.o(.ARM.exidx.text.ATE430_DiagFail) refers to ate_diag_430.o(.text.ATE430_DiagFail) for [Anonymous Symbol]
+    ate_diag_430.o(.text.ATE430_DiagRead) refers to ate_diag_430.o(.bss.ate_diag_430) for g_ate430_diag_word
+    ate_diag_430.o(.ARM.exidx.text.ATE430_DiagRead) refers to ate_diag_430.o(.text.ATE430_DiagRead) for [Anonymous Symbol]
+    ate_diag_430.o(.text.ATE430_WaitRegister) refers to ate_diag_430.o(.bss.ate_diag_430) for g_ate430_diag_word
+    ate_diag_430.o(.ARM.exidx.text.ATE430_WaitRegister) refers to ate_diag_430.o(.text.ATE430_WaitRegister) for [Anonymous Symbol]
+    ate_diag_430.o(.text.HardFault_Handler) refers to ate_diag_430.o(.bss.ate_diag_430) for g_ate430_diag_word
+    ate_diag_430.o(.ARM.exidx.text.HardFault_Handler) refers to ate_diag_430.o(.text.HardFault_Handler) for [Anonymous Symbol]
+    ate_dispatch_430.o(.ARM.exidx.text.ATE_PlatformApplyPinGroup) refers to ate_dispatch_430.o(.text.ATE_PlatformApplyPinGroup) for [Anonymous Symbol]
+    ate_dispatch_430.o(.text.ATE_PlatformRunLegacyCase) refers to ate_core.o(.bss.g_ate_diag) for g_ate_diag
+    ate_dispatch_430.o(.text.ATE_PlatformRunLegacyCase) refers to ate_board_430.o(.text.ATE_PlatformSetStatus) for ATE_PlatformSetStatus
+    ate_dispatch_430.o(.text.ATE_PlatformRunLegacyCase) refers to ate_flash_430.o(.text.ATE430_Cp1Flash) for ATE430_Cp1Flash
+    ate_dispatch_430.o(.text.ATE_PlatformRunLegacyCase) refers to ate_core.o(.text.ATE_ReceiveByte) for ATE_ReceiveByte
+    ate_dispatch_430.o(.text.ATE_PlatformRunLegacyCase) refers to ate_lsi_430.o(.text.ATE430_LsiRun) for ATE430_LsiRun
+    ate_dispatch_430.o(.text.ATE_PlatformRunLegacyCase) refers to ate_power_430.o(.text.ATE430_Cp1PowerRun) for ATE430_Cp1PowerRun
+    ate_dispatch_430.o(.text.ATE_PlatformRunLegacyCase) refers to ate_pvd_cp1_430.o(.text.ATE430_Cp1PvdRun) for ATE430_Cp1PvdRun
+    ate_dispatch_430.o(.text.ATE_PlatformRunLegacyCase) refers to ate_rtc_430.o(.text.ATE430_RtcRun) for ATE430_RtcRun
+    ate_dispatch_430.o(.text.ATE_PlatformRunLegacyCase) refers to ate_bkp_430.o(.text.ATE430_BkpRun) for ATE430_BkpRun
+    ate_dispatch_430.o(.text.ATE_PlatformRunLegacyCase) refers to ate_diag_430.o(.text.ATE430_DiagRead) for ATE430_DiagRead
+    ate_dispatch_430.o(.text.ATE_PlatformRunLegacyCase) refers to ate_iwdg_430.o(.text.ATE430_IwdgRun) for ATE430_IwdgRun
+    ate_dispatch_430.o(.text.ATE_PlatformRunLegacyCase) refers to ate_iwdg_430.o(.text.ATE430_IwdgHold) for ATE430_IwdgHold
+    ate_dispatch_430.o(.ARM.exidx.text.ATE_PlatformRunLegacyCase) refers to ate_dispatch_430.o(.text.ATE_PlatformRunLegacyCase) for [Anonymous Symbol]
+    ate_result_430.o(.ARM.exidx.text.ATE430_ResultTriggerAllowed) refers to ate_result_430.o(.text.ATE430_ResultTriggerAllowed) for [Anonymous Symbol]
+    ate_result_430.o(.ARM.exidx.text.ATE430_ResultPinReserved) refers to ate_result_430.o(.text.ATE430_ResultPinReserved) for [Anonymous Symbol]
+    ate_result_430.o(.ARM.exidx.text.ATE430_ResultWakeAllowed) refers to ate_result_430.o(.text.ATE430_ResultWakeAllowed) for [Anonymous Symbol]
+    ate_result_430.o(.text.ATE430_ResultPublishPass) refers to ate_result_430.o(.text.publish) for publish
+    ate_result_430.o(.ARM.exidx.text.ATE430_ResultPublishPass) refers to ate_result_430.o(.text.ATE430_ResultPublishPass) for [Anonymous Symbol]
+    ate_result_430.o(.text.publish) refers to ate_diag_430.o(.text.ATE430_DiagRead) for ATE430_DiagRead
+    ate_result_430.o(.text.publish) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_result_430.o(.ARM.exidx.text.publish) refers to ate_result_430.o(.text.publish) for [Anonymous Symbol]
+    ate_result_430.o(.text.ATE430_ResultPublishIwdgHardware) refers to ate_result_430.o(.text.publish) for publish
+    ate_result_430.o(.ARM.exidx.text.ATE430_ResultPublishIwdgHardware) refers to ate_result_430.o(.text.ATE430_ResultPublishIwdgHardware) for [Anonymous Symbol]
+    ate_bkp_430.o(.text.ATE430_BkpRun) refers to ate_diag_430.o(.text.ATE430_DiagMark) for ATE430_DiagMark
+    ate_bkp_430.o(.text.ATE430_BkpRun) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_bkp_430.o(.text.ATE430_BkpRun) refers to ate_diag_430.o(.text.ATE430_DiagRead) for ATE430_DiagRead
+    ate_bkp_430.o(.text.ATE430_BkpRun) refers to ate_bkp_430.o(.text.open_backup_access) for open_backup_access
+    ate_bkp_430.o(.text.ATE430_BkpRun) refers to ate_bkp_430.o(.text.reset_backup_domain) for reset_backup_domain
+    ate_bkp_430.o(.text.ATE430_BkpRun) refers to ate_bkp_430.o(.text.establish_rtc_access) for establish_rtc_access
+    ate_bkp_430.o(.text.ATE430_BkpRun) refers to ate_bkp_430.o(.text.compare_words) for compare_words
+    ate_bkp_430.o(.text.ATE430_BkpRun) refers to ate_diag_430.o(.text.ATE430_DiagStage) for ATE430_DiagStage
+    ate_bkp_430.o(.text.ATE430_BkpRun) refers to ate_bkp_430.o(.rodata.backup_words) for backup_words
+    ate_bkp_430.o(.text.ATE430_BkpRun) refers to ate_bkp_430.o(.text.write_register) for write_register
+    ate_bkp_430.o(.ARM.exidx.text.ATE430_BkpRun) refers to ate_bkp_430.o(.text.ATE430_BkpRun) for [Anonymous Symbol]
+    ate_bkp_430.o(.text.open_backup_access) refers to ate_bkp_430.o(.text.read_register) for read_register
+    ate_bkp_430.o(.text.open_backup_access) refers to ate_bkp_430.o(.text.write_register) for write_register
+    ate_bkp_430.o(.text.open_backup_access) refers to ate_bkp_430.o(.text.wait_bits) for wait_bits
+    ate_bkp_430.o(.ARM.exidx.text.open_backup_access) refers to ate_bkp_430.o(.text.open_backup_access) for [Anonymous Symbol]
+    ate_bkp_430.o(.text.reset_backup_domain) refers to ate_bkp_430.o(.text.read_register) for read_register
+    ate_bkp_430.o(.text.reset_backup_domain) refers to ate_bkp_430.o(.text.write_register) for write_register
+    ate_bkp_430.o(.text.reset_backup_domain) refers to ate_bkp_430.o(.text.wait_bits) for wait_bits
+    ate_bkp_430.o(.ARM.exidx.text.reset_backup_domain) refers to ate_bkp_430.o(.text.reset_backup_domain) for [Anonymous Symbol]
+    ate_bkp_430.o(.text.establish_rtc_access) refers to ate_bkp_430.o(.text.open_backup_access) for open_backup_access
+    ate_bkp_430.o(.text.establish_rtc_access) refers to ate_bkp_430.o(.text.read_register) for read_register
+    ate_bkp_430.o(.text.establish_rtc_access) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_bkp_430.o(.text.establish_rtc_access) refers to ate_bkp_430.o(.text.write_register) for write_register
+    ate_bkp_430.o(.text.establish_rtc_access) refers to ate_bkp_430.o(.text.wait_bits) for wait_bits
+    ate_bkp_430.o(.text.establish_rtc_access) refers to ate_bkp_430.o(.text.__NVIC_DisableIRQ) for __NVIC_DisableIRQ
+    ate_bkp_430.o(.ARM.exidx.text.establish_rtc_access) refers to ate_bkp_430.o(.text.establish_rtc_access) for [Anonymous Symbol]
+    ate_bkp_430.o(.text.compare_words) refers to ate_diag_430.o(.text.ATE430_DiagStage) for ATE430_DiagStage
+    ate_bkp_430.o(.text.compare_words) refers to ate_bkp_430.o(.rodata.backup_words) for backup_words
+    ate_bkp_430.o(.text.compare_words) refers to ate_bkp_430.o(.text.read_register) for read_register
+    ate_bkp_430.o(.text.compare_words) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_bkp_430.o(.ARM.exidx.text.compare_words) refers to ate_bkp_430.o(.text.compare_words) for [Anonymous Symbol]
+    ate_bkp_430.o(.ARM.exidx.text.write_register) refers to ate_bkp_430.o(.text.write_register) for [Anonymous Symbol]
+    ate_bkp_430.o(.ARM.exidx.text.read_register) refers to ate_bkp_430.o(.text.read_register) for [Anonymous Symbol]
+    ate_bkp_430.o(.text.wait_bits) refers to ate_diag_430.o(.text.ATE430_DiagStage) for ATE430_DiagStage
+    ate_bkp_430.o(.text.wait_bits) refers to ate_bkp_430.o(.text.read_register) for read_register
+    ate_bkp_430.o(.text.wait_bits) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_bkp_430.o(.ARM.exidx.text.wait_bits) refers to ate_bkp_430.o(.text.wait_bits) for [Anonymous Symbol]
+    ate_bkp_430.o(.ARM.exidx.text.__NVIC_DisableIRQ) refers to ate_bkp_430.o(.text.__NVIC_DisableIRQ) for [Anonymous Symbol]
+    ate_rtc_430.o(.text.RTC_IRQHandler) refers to ate_rtc_430.o(.text.__NVIC_DisableIRQ) for __NVIC_DisableIRQ
+    ate_rtc_430.o(.text.RTC_IRQHandler) refers to ate_rtc_430.o(.bss.event_armed) for event_armed
+    ate_rtc_430.o(.text.RTC_IRQHandler) refers to ate_rtc_430.o(.text.read_register) for read_register
+    ate_rtc_430.o(.text.RTC_IRQHandler) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_rtc_430.o(.text.RTC_IRQHandler) refers to ate_rtc_430.o(.bss.expected_event) for expected_event
+    ate_rtc_430.o(.text.RTC_IRQHandler) refers to ate_rtc_430.o(.text.control) for control
+    ate_rtc_430.o(.text.RTC_IRQHandler) refers to ate_rtc_430.o(.bss.seen_event) for seen_event
+    ate_rtc_430.o(.ARM.exidx.text.RTC_IRQHandler) refers to ate_rtc_430.o(.text.RTC_IRQHandler) for [Anonymous Symbol]
+    ate_rtc_430.o(.ARM.exidx.text.__NVIC_DisableIRQ) refers to ate_rtc_430.o(.text.__NVIC_DisableIRQ) for [Anonymous Symbol]
+    ate_rtc_430.o(.ARM.exidx.text.read_register) refers to ate_rtc_430.o(.text.read_register) for [Anonymous Symbol]
+    ate_rtc_430.o(.text.control) refers to ate_rtc_430.o(.text.read_register) for read_register
+    ate_rtc_430.o(.text.control) refers to ate_rtc_430.o(.text.write_register) for write_register
+    ate_rtc_430.o(.ARM.exidx.text.control) refers to ate_rtc_430.o(.text.control) for [Anonymous Symbol]
+    ate_rtc_430.o(.text.ATE430_RtcRun) refers to ate_diag_430.o(.text.ATE430_DiagMark) for ATE430_DiagMark
+    ate_rtc_430.o(.text.ATE430_RtcRun) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_rtc_430.o(.text.ATE430_RtcRun) refers to ate_diag_430.o(.text.ATE430_DiagRead) for ATE430_DiagRead
+    ate_rtc_430.o(.text.ATE430_RtcRun) refers to ate_board_430.o(.data.ate_clock_430) for SystemCoreClock
+    ate_rtc_430.o(.text.ATE430_RtcRun) refers to ate_rtc_430.o(.text.read_register) for read_register
+    ate_rtc_430.o(.text.ATE430_RtcRun) refers to ate_rtc_430.o(.text.write_register) for write_register
+    ate_rtc_430.o(.text.ATE430_RtcRun) refers to ate_rtc_430.o(.text.prepare_source) for prepare_source
+    ate_rtc_430.o(.text.ATE430_RtcRun) refers to ate_rtc_430.o(.text.run_event) for run_event
+    ate_rtc_430.o(.text.ATE430_RtcRun) refers to ate_diag_430.o(.text.ATE430_DiagStage) for ATE430_DiagStage
+    ate_rtc_430.o(.text.ATE430_RtcRun) refers to ate_rtc_430.o(.text.disable_events) for disable_events
+    ate_rtc_430.o(.ARM.exidx.text.ATE430_RtcRun) refers to ate_rtc_430.o(.text.ATE430_RtcRun) for [Anonymous Symbol]
+    ate_rtc_430.o(.ARM.exidx.text.write_register) refers to ate_rtc_430.o(.text.write_register) for [Anonymous Symbol]
+    ate_rtc_430.o(.text.prepare_source) refers to ate_rtc_430.o(.text.disable_events) for disable_events
+    ate_rtc_430.o(.text.prepare_source) refers to ate_rtc_430.o(.bss.expected_event) for expected_event
+    ate_rtc_430.o(.text.prepare_source) refers to ate_rtc_430.o(.bss.seen_event) for seen_event
+    ate_rtc_430.o(.text.prepare_source) refers to ate_diag_430.o(.text.ATE430_DiagMark) for ATE430_DiagMark
+    ate_rtc_430.o(.text.prepare_source) refers to ate_rtc_430.o(.text.read_register) for read_register
+    ate_rtc_430.o(.text.prepare_source) refers to ate_rtc_430.o(.text.write_register) for write_register
+    ate_rtc_430.o(.text.prepare_source) refers to ate_rtc_430.o(.text.wait_bits) for wait_bits
+    ate_rtc_430.o(.text.prepare_source) refers to ate_rtc_430.o(.text.synchronize) for synchronize
+    ate_rtc_430.o(.text.prepare_source) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_rtc_430.o(.ARM.exidx.text.prepare_source) refers to ate_rtc_430.o(.text.prepare_source) for [Anonymous Symbol]
+    ate_rtc_430.o(.text.run_event) refers to ate_rtc_430.o(.text.__NVIC_DisableIRQ) for __NVIC_DisableIRQ
+    ate_rtc_430.o(.text.run_event) refers to ate_rtc_430.o(.bss.event_armed) for event_armed
+    ate_rtc_430.o(.text.run_event) refers to ate_rtc_430.o(.text.wait_bits) for wait_bits
+    ate_rtc_430.o(.text.run_event) refers to ate_rtc_430.o(.text.write_register) for write_register
+    ate_rtc_430.o(.text.run_event) refers to ate_rtc_430.o(.text.control) for control
+    ate_rtc_430.o(.text.run_event) refers to ate_diag_430.o(.text.ATE430_DiagStage) for ATE430_DiagStage
+    ate_rtc_430.o(.text.run_event) refers to ate_rtc_430.o(.bss.expected_event) for expected_event
+    ate_rtc_430.o(.text.run_event) refers to ate_rtc_430.o(.bss.seen_event) for seen_event
+    ate_rtc_430.o(.text.run_event) refers to ate_rtc_430.o(.text.__NVIC_ClearPendingIRQ) for __NVIC_ClearPendingIRQ
+    ate_rtc_430.o(.text.run_event) refers to ate_rtc_430.o(.text.__NVIC_SetPriority) for __NVIC_SetPriority
+    ate_rtc_430.o(.text.run_event) refers to ate_rtc_430.o(.text.read_register) for read_register
+    ate_rtc_430.o(.text.run_event) refers to ate_rtc_430.o(.text.__NVIC_EnableIRQ) for __NVIC_EnableIRQ
+    ate_rtc_430.o(.text.run_event) refers to ate_diag_430.o(.text.ATE430_DiagRead) for ATE430_DiagRead
+    ate_rtc_430.o(.text.run_event) refers to ate_rtc_430.o(.text.expired) for expired
+    ate_rtc_430.o(.text.run_event) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_rtc_430.o(.ARM.exidx.text.run_event) refers to ate_rtc_430.o(.text.run_event) for [Anonymous Symbol]
+    ate_rtc_430.o(.text.disable_events) refers to ate_rtc_430.o(.text.__NVIC_DisableIRQ) for __NVIC_DisableIRQ
+    ate_rtc_430.o(.text.disable_events) refers to ate_rtc_430.o(.bss.event_armed) for event_armed
+    ate_rtc_430.o(.ARM.exidx.text.disable_events) refers to ate_rtc_430.o(.text.disable_events) for [Anonymous Symbol]
+    ate_rtc_430.o(.text.wait_bits) refers to ate_rtc_430.o(.text.read_register) for read_register
+    ate_rtc_430.o(.text.wait_bits) refers to ate_diag_430.o(.text.ATE430_DiagStage) for ATE430_DiagStage
+    ate_rtc_430.o(.text.wait_bits) refers to ate_diag_430.o(.text.ATE430_DiagRead) for ATE430_DiagRead
+    ate_rtc_430.o(.text.wait_bits) refers to ate_rtc_430.o(.text.expired) for expired
+    ate_rtc_430.o(.text.wait_bits) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_rtc_430.o(.ARM.exidx.text.wait_bits) refers to ate_rtc_430.o(.text.wait_bits) for [Anonymous Symbol]
+    ate_rtc_430.o(.text.synchronize) refers to ate_rtc_430.o(.text.wait_bits) for wait_bits
+    ate_rtc_430.o(.text.synchronize) refers to ate_rtc_430.o(.text.control) for control
+    ate_rtc_430.o(.ARM.exidx.text.synchronize) refers to ate_rtc_430.o(.text.synchronize) for [Anonymous Symbol]
+    ate_rtc_430.o(.text.expired) refers to ate_rtc_430.o(.text.read_register) for read_register
+    ate_rtc_430.o(.ARM.exidx.text.expired) refers to ate_rtc_430.o(.text.expired) for [Anonymous Symbol]
+    ate_rtc_430.o(.ARM.exidx.text.__NVIC_ClearPendingIRQ) refers to ate_rtc_430.o(.text.__NVIC_ClearPendingIRQ) for [Anonymous Symbol]
+    ate_rtc_430.o(.ARM.exidx.text.__NVIC_SetPriority) refers to ate_rtc_430.o(.text.__NVIC_SetPriority) for [Anonymous Symbol]
+    ate_rtc_430.o(.ARM.exidx.text.__NVIC_EnableIRQ) refers to ate_rtc_430.o(.text.__NVIC_EnableIRQ) for [Anonymous Symbol]
+    ate_iwdg_430.o(.text.ATE430_IwdgRun) refers to ate_diag_430.o(.text.ATE430_DiagMark) for ATE430_DiagMark
+    ate_iwdg_430.o(.text.ATE430_IwdgRun) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_iwdg_430.o(.text.ATE430_IwdgRun) refers to ate_diag_430.o(.text.ATE430_DiagRead) for ATE430_DiagRead
+    ate_iwdg_430.o(.text.ATE430_IwdgRun) refers to ate_iwdg_430.o(.text.read_register) for read_register
+    ate_iwdg_430.o(.text.ATE430_IwdgRun) refers to ate_iwdg_430.o(.text.arm_reset) for arm_reset
+    ate_iwdg_430.o(.text.ATE430_IwdgRun) refers to ate_iwdg_430.o(.text.backup_access) for backup_access
+    ate_iwdg_430.o(.text.ATE430_IwdgRun) refers to ate_iwdg_430.o(.text.marker_write) for marker_write
+    ate_iwdg_430.o(.text.ATE430_IwdgRun) refers to ate_iwdg_430.o(.text.program_mode) for program_mode
+    ate_iwdg_430.o(.ARM.exidx.text.ATE430_IwdgRun) refers to ate_iwdg_430.o(.text.ATE430_IwdgRun) for [Anonymous Symbol]
+    ate_iwdg_430.o(.ARM.exidx.text.read_register) refers to ate_iwdg_430.o(.text.read_register) for [Anonymous Symbol]
+    ate_iwdg_430.o(.text.arm_reset) refers to ate_iwdg_430.o(.text.clock_on) for clock_on
+    ate_iwdg_430.o(.text.arm_reset) refers to ate_iwdg_430.o(.text.marker_write) for marker_write
+    ate_iwdg_430.o(.text.arm_reset) refers to ate_iwdg_430.o(.text.clear_reset_flags) for clear_reset_flags
+    ate_iwdg_430.o(.text.arm_reset) refers to ate_iwdg_430.o(.text.read_register) for read_register
+    ate_iwdg_430.o(.text.arm_reset) refers to ate_iwdg_430.o(.text.write_register) for write_register
+    ate_iwdg_430.o(.text.arm_reset) refers to ate_iwdg_430.o(.text.watchdog_config) for watchdog_config
+    ate_iwdg_430.o(.text.arm_reset) refers to ate_diag_430.o(.text.ATE430_DiagStage) for ATE430_DiagStage
+    ate_iwdg_430.o(.ARM.exidx.text.arm_reset) refers to ate_iwdg_430.o(.text.arm_reset) for [Anonymous Symbol]
+    ate_iwdg_430.o(.text.backup_access) refers to ate_iwdg_430.o(.text.read_register) for read_register
+    ate_iwdg_430.o(.text.backup_access) refers to ate_iwdg_430.o(.text.write_register) for write_register
+    ate_iwdg_430.o(.text.backup_access) refers to ate_iwdg_430.o(.text.wait_bits) for wait_bits
+    ate_iwdg_430.o(.ARM.exidx.text.backup_access) refers to ate_iwdg_430.o(.text.backup_access) for [Anonymous Symbol]
+    ate_iwdg_430.o(.text.marker_write) refers to ate_iwdg_430.o(.text.write_register) for write_register
+    ate_iwdg_430.o(.text.marker_write) refers to ate_iwdg_430.o(.text.read_register) for read_register
+    ate_iwdg_430.o(.text.marker_write) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_iwdg_430.o(.ARM.exidx.text.marker_write) refers to ate_iwdg_430.o(.text.marker_write) for [Anonymous Symbol]
+    ate_iwdg_430.o(.text.program_mode) refers to ate_diag_430.o(.text.ATE430_DiagStage) for ATE430_DiagStage
+    ate_iwdg_430.o(.text.program_mode) refers to ate_iwdg_430.o(.text.read_register) for read_register
+    ate_iwdg_430.o(.text.program_mode) refers to ate_iwdg_430.o(.text.wait_bits) for wait_bits
+    ate_iwdg_430.o(.text.program_mode) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_iwdg_430.o(.text.program_mode) refers to ate_iwdg_430.o(.text.write_register) for write_register
+    ate_iwdg_430.o(.text.program_mode) refers to ate_iwdg_430.o(.text.__NVIC_DisableIRQ) for __NVIC_DisableIRQ
+    ate_iwdg_430.o(.text.program_mode) refers to ate_iwdg_430.o(.text.__NVIC_ClearPendingIRQ) for __NVIC_ClearPendingIRQ
+    ate_iwdg_430.o(.ARM.exidx.text.program_mode) refers to ate_iwdg_430.o(.text.program_mode) for [Anonymous Symbol]
+    ate_iwdg_430.o(.text.ATE430_IwdgEarlyBoot) refers to ate_iwdg_430.o(.text.read_register) for read_register
+    ate_iwdg_430.o(.text.ATE430_IwdgEarlyBoot) refers to ate_diag_430.o(.text.ATE430_DiagRead) for ATE430_DiagRead
+    ate_iwdg_430.o(.text.ATE430_IwdgEarlyBoot) refers to ate_diag_430.o(.text.ATE430_DiagBoot) for ATE430_DiagBoot
+    ate_iwdg_430.o(.text.ATE430_IwdgEarlyBoot) refers to ate_diag_430.o(.text.ATE430_DiagMark) for ATE430_DiagMark
+    ate_iwdg_430.o(.text.ATE430_IwdgEarlyBoot) refers to ate_iwdg_430.o(.text.recovery_window) for recovery_window
+    ate_iwdg_430.o(.text.ATE430_IwdgEarlyBoot) refers to ate_iwdg_430.o(.text.write_register) for write_register
+    ate_iwdg_430.o(.text.ATE430_IwdgEarlyBoot) refers to ate_iwdg_430.o(.text.feed) for feed
+    ate_iwdg_430.o(.text.ATE430_IwdgEarlyBoot) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_iwdg_430.o(.text.ATE430_IwdgEarlyBoot) refers to ate_iwdg_430.o(.text.backup_clock) for backup_clock
+    ate_iwdg_430.o(.text.ATE430_IwdgEarlyBoot) refers to ate_diag_430.o(.text.ATE430_DiagStage) for ATE430_DiagStage
+    ate_iwdg_430.o(.text.ATE430_IwdgEarlyBoot) refers to ate_iwdg_430.o(.text.program_mode) for program_mode
+    ate_iwdg_430.o(.text.ATE430_IwdgEarlyBoot) refers to ate_iwdg_430.o(.text.marker_write) for marker_write
+    ate_iwdg_430.o(.text.ATE430_IwdgEarlyBoot) refers to ate_iwdg_430.o(.text.clear_reset_flags) for clear_reset_flags
+    ate_iwdg_430.o(.text.ATE430_IwdgEarlyBoot) refers to ate_iwdg_430.o(.text.arm_reset) for arm_reset
+    ate_iwdg_430.o(.ARM.exidx.text.ATE430_IwdgEarlyBoot) refers to ate_iwdg_430.o(.text.ATE430_IwdgEarlyBoot) for [Anonymous Symbol]
+    ate_iwdg_430.o(.text.recovery_window) refers to ate_iwdg_430.o(.text.feed) for feed
+    ate_iwdg_430.o(.text.recovery_window) refers to ate_iwdg_430.o(.text.watchdog_config) for watchdog_config
+    ate_iwdg_430.o(.ARM.exidx.text.recovery_window) refers to ate_iwdg_430.o(.text.recovery_window) for [Anonymous Symbol]
+    ate_iwdg_430.o(.ARM.exidx.text.write_register) refers to ate_iwdg_430.o(.text.write_register) for [Anonymous Symbol]
+    ate_iwdg_430.o(.text.feed) refers to ate_iwdg_430.o(.text.write_register) for write_register
+    ate_iwdg_430.o(.ARM.exidx.text.feed) refers to ate_iwdg_430.o(.text.feed) for [Anonymous Symbol]
+    ate_iwdg_430.o(.text.backup_clock) refers to ate_iwdg_430.o(.text.read_register) for read_register
+    ate_iwdg_430.o(.text.backup_clock) refers to ate_iwdg_430.o(.text.write_register) for write_register
+    ate_iwdg_430.o(.text.backup_clock) refers to ate_iwdg_430.o(.text.wait_bits) for wait_bits
+    ate_iwdg_430.o(.ARM.exidx.text.backup_clock) refers to ate_iwdg_430.o(.text.backup_clock) for [Anonymous Symbol]
+    ate_iwdg_430.o(.text.clear_reset_flags) refers to ate_iwdg_430.o(.text.read_register) for read_register
+    ate_iwdg_430.o(.text.clear_reset_flags) refers to ate_iwdg_430.o(.text.write_register) for write_register
+    ate_iwdg_430.o(.text.clear_reset_flags) refers to ate_iwdg_430.o(.text.wait_bits) for wait_bits
+    ate_iwdg_430.o(.ARM.exidx.text.clear_reset_flags) refers to ate_iwdg_430.o(.text.clear_reset_flags) for [Anonymous Symbol]
+    ate_iwdg_430.o(.text.ATE430_IwdgHold) refers to ate_diag_430.o(.text.ATE430_DiagStage) for ATE430_DiagStage
+    ate_iwdg_430.o(.text.ATE430_IwdgHold) refers to ate_result_430.o(.text.ATE430_ResultPublishIwdgHardware) for ATE430_ResultPublishIwdgHardware
+    ate_iwdg_430.o(.text.ATE430_IwdgHold) refers to ate_result_430.o(.text.ATE430_ResultPublishPass) for ATE430_ResultPublishPass
+    ate_iwdg_430.o(.text.ATE430_IwdgHold) refers to ate_iwdg_430.o(.text.feed) for feed
+    ate_iwdg_430.o(.ARM.exidx.text.ATE430_IwdgHold) refers to ate_iwdg_430.o(.text.ATE430_IwdgHold) for [Anonymous Symbol]
+    ate_iwdg_430.o(.text.clock_on) refers to ate_iwdg_430.o(.text.backup_access) for backup_access
+    ate_iwdg_430.o(.text.clock_on) refers to ate_iwdg_430.o(.text.read_register) for read_register
+    ate_iwdg_430.o(.text.clock_on) refers to ate_iwdg_430.o(.text.write_register) for write_register
+    ate_iwdg_430.o(.text.clock_on) refers to ate_iwdg_430.o(.text.wait_bits) for wait_bits
+    ate_iwdg_430.o(.text.clock_on) refers to ate_iwdg_430.o(.text.backup_clock) for backup_clock
+    ate_iwdg_430.o(.ARM.exidx.text.clock_on) refers to ate_iwdg_430.o(.text.clock_on) for [Anonymous Symbol]
+    ate_iwdg_430.o(.text.watchdog_config) refers to ate_iwdg_430.o(.text.wait_bits) for wait_bits
+    ate_iwdg_430.o(.text.watchdog_config) refers to ate_iwdg_430.o(.text.write_register) for write_register
+    ate_iwdg_430.o(.text.watchdog_config) refers to ate_iwdg_430.o(.text.read_register) for read_register
+    ate_iwdg_430.o(.text.watchdog_config) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_iwdg_430.o(.text.watchdog_config) refers to ate_iwdg_430.o(.text.feed) for feed
+    ate_iwdg_430.o(.ARM.exidx.text.watchdog_config) refers to ate_iwdg_430.o(.text.watchdog_config) for [Anonymous Symbol]
+    ate_iwdg_430.o(.text.wait_bits) refers to ate_diag_430.o(.text.ATE430_DiagStage) for ATE430_DiagStage
+    ate_iwdg_430.o(.text.wait_bits) refers to ate_iwdg_430.o(.text.read_register) for read_register
+    ate_iwdg_430.o(.text.wait_bits) refers to ate_iwdg_430.o(.text.feed) for feed
+    ate_iwdg_430.o(.text.wait_bits) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_iwdg_430.o(.ARM.exidx.text.wait_bits) refers to ate_iwdg_430.o(.text.wait_bits) for [Anonymous Symbol]
+    ate_iwdg_430.o(.ARM.exidx.text.__NVIC_DisableIRQ) refers to ate_iwdg_430.o(.text.__NVIC_DisableIRQ) for [Anonymous Symbol]
+    ate_iwdg_430.o(.ARM.exidx.text.__NVIC_ClearPendingIRQ) refers to ate_iwdg_430.o(.text.__NVIC_ClearPendingIRQ) for [Anonymous Symbol]
+    ate_lsi_430.o(.ARM.exidx.text.ATE430_LsiReceiveTick) refers to ate_lsi_430.o(.text.ATE430_LsiReceiveTick) for [Anonymous Symbol]
+    ate_lsi_430.o(.text.TIM8_CC_IRQHandler) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_lsi_430.o(.ARM.exidx.text.TIM8_CC_IRQHandler) refers to ate_lsi_430.o(.text.TIM8_CC_IRQHandler) for [Anonymous Symbol]
+    ate_lsi_430.o(.text.ATE430_LsiRun) refers to ate_diag_430.o(.text.ATE430_DiagMark) for ATE430_DiagMark
+    ate_lsi_430.o(.text.ATE430_LsiRun) refers to ate_board_430.o(.text.ATE_PlatformSetClock) for ATE_PlatformSetClock
+    ate_lsi_430.o(.text.ATE430_LsiRun) refers to ate_diag_430.o(.text.ATE430_WaitRegister) for ATE430_WaitRegister
+    ate_lsi_430.o(.text.ATE430_LsiRun) refers to ate_core.o(.bss.g_ate_diag) for g_ate_diag
+    ate_lsi_430.o(.text.ATE430_LsiRun) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_lsi_430.o(.text.ATE430_LsiRun) refers to ate_receiver.o(.text.ATE_ReceiverReset) for ATE_ReceiverReset
+    ate_lsi_430.o(.text.ATE430_LsiRun) refers to ate_diag_430.o(.text.ATE430_DiagStage) for ATE430_DiagStage
+    ate_lsi_430.o(.text.ATE430_LsiRun) refers to ate_receiver.o(.text.ATE_ReceiverSample) for ATE_ReceiverSample
+    ate_lsi_430.o(.ARM.exidx.text.ATE430_LsiRun) refers to ate_lsi_430.o(.text.ATE430_LsiRun) for [Anonymous Symbol]
+    ate_cp1_clock_430.o(.text.ATE430_Cp1Clock) refers to ate_cp1_clock_430.o(.text.pll_clock) for pll_clock
+    ate_cp1_clock_430.o(.text.ATE430_Cp1Clock) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_cp1_clock_430.o(.ARM.exidx.text.ATE430_Cp1Clock) refers to ate_cp1_clock_430.o(.text.ATE430_Cp1Clock) for [Anonymous Symbol]
+    ate_cp1_clock_430.o(.text.pll_clock) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_cp1_clock_430.o(.text.pll_clock) refers to ate_cp1_clock_430.o(.text.__NVIC_DisableIRQ) for __NVIC_DisableIRQ
+    ate_cp1_clock_430.o(.text.pll_clock) refers to ate_board_430.o(.text.ATE_PlatformSetClock) for ATE_PlatformSetClock
+    ate_cp1_clock_430.o(.text.pll_clock) refers to ate_diag_430.o(.text.ATE430_WaitRegister) for ATE430_WaitRegister
+    ate_cp1_clock_430.o(.text.pll_clock) refers to ate_board_430.o(.data.ate_clock_430) for SystemCoreClock
+    ate_cp1_clock_430.o(.ARM.exidx.text.pll_clock) refers to ate_cp1_clock_430.o(.text.pll_clock) for [Anonymous Symbol]
+    ate_cp1_clock_430.o(.text.ATE430_PowerRunClock) refers to ate_cp1_clock_430.o(.text.pll_clock) for pll_clock
+    ate_cp1_clock_430.o(.text.ATE430_PowerRunClock) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_cp1_clock_430.o(.ARM.exidx.text.ATE430_PowerRunClock) refers to ate_cp1_clock_430.o(.text.ATE430_PowerRunClock) for [Anonymous Symbol]
+    ate_cp1_clock_430.o(.ARM.exidx.text.__NVIC_DisableIRQ) refers to ate_cp1_clock_430.o(.text.__NVIC_DisableIRQ) for [Anonymous Symbol]
+    ate_flash_430.o(.text.ATE430_Cp1Flash) refers to ate_diag_430.o(.text.ATE430_DiagMark) for ATE430_DiagMark
+    ate_flash_430.o(.text.ATE430_Cp1Flash) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_flash_430.o(.text.ATE430_Cp1Flash) refers to ate_cp1_clock_430.o(.text.ATE430_Cp1Clock) for ATE430_Cp1Clock
+    ate_flash_430.o(.text.ATE430_Cp1Flash) refers to ate_flash_430.o(.rodata.flash_data) for flash_data
+    ate_flash_430.o(.text.ATE430_Cp1Flash) refers to ate_flash_430.o(.bss.rww_expected) for rww_expected
+    ate_flash_430.o(.text.ATE430_Cp1Flash) refers to ate_flash_430.o(.bss.rww_index) for rww_index
+    ate_flash_430.o(.text.ATE430_Cp1Flash) refers to ate_diag_430.o(.text.ATE430_WaitRegister) for ATE430_WaitRegister
+    ate_flash_430.o(.text.ATE430_Cp1Flash) refers to ate_diag_430.o(.text.ATE430_DiagStage) for ATE430_DiagStage
+    ate_flash_430.o(.text.ATE430_Cp1Flash) refers to ate_flash_430.o(.text.finish_operation) for finish_operation
+    ate_flash_430.o(.ARM.exidx.text.ATE430_Cp1Flash) refers to ate_flash_430.o(.text.ATE430_Cp1Flash) for [Anonymous Symbol]
+    ate_flash_430.o(.text.finish_operation) refers to ate_flash_430.o(.bss.rww_index) for rww_index
+    ate_flash_430.o(.text.finish_operation) refers to ate_flash_430.o(.rodata.flash_data) for flash_data
+    ate_flash_430.o(.text.finish_operation) refers to ate_flash_430.o(.bss.rww_expected) for rww_expected
+    ate_flash_430.o(.text.finish_operation) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_flash_430.o(.ARM.exidx.text.finish_operation) refers to ate_flash_430.o(.text.finish_operation) for [Anonymous Symbol]
+    ate_power_430.o(.text.ATE430_Cp1PowerEarlyBoot) refers to ate_diag_430.o(.text.ATE430_DiagBoot) for ATE430_DiagBoot
+    ate_power_430.o(.text.ATE430_Cp1PowerEarlyBoot) refers to ate_diag_430.o(.text.ATE430_DiagMark) for ATE430_DiagMark
+    ate_power_430.o(.text.ATE430_Cp1PowerEarlyBoot) refers to ate_power_430.o(.text.watchdog) for watchdog
+    ate_power_430.o(.text.ATE430_Cp1PowerEarlyBoot) refers to ate_power_430.o(.text.wait_bits) for wait_bits
+    ate_power_430.o(.text.ATE430_Cp1PowerEarlyBoot) refers to ate_power_430.o(.text.rtc_counter) for rtc_counter
+    ate_power_430.o(.text.ATE430_Cp1PowerEarlyBoot) refers to ate_power_430.o(.text.backup_access) for backup_access
+    ate_power_430.o(.text.ATE430_Cp1PowerEarlyBoot) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_power_430.o(.ARM.exidx.text.ATE430_Cp1PowerEarlyBoot) refers to ate_power_430.o(.text.ATE430_Cp1PowerEarlyBoot) for [Anonymous Symbol]
+    ate_power_430.o(.text.watchdog) refers to ate_power_430.o(.text.wait_bits) for wait_bits
+    ate_power_430.o(.text.watchdog) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_power_430.o(.ARM.exidx.text.watchdog) refers to ate_power_430.o(.text.watchdog) for [Anonymous Symbol]
+    ate_power_430.o(.text.wait_bits) refers to ate_diag_430.o(.text.ATE430_DiagStage) for ATE430_DiagStage
+    ate_power_430.o(.text.wait_bits) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_power_430.o(.ARM.exidx.text.wait_bits) refers to ate_power_430.o(.text.wait_bits) for [Anonymous Symbol]
+    ate_power_430.o(.ARM.exidx.text.rtc_counter) refers to ate_power_430.o(.text.rtc_counter) for [Anonymous Symbol]
+    ate_power_430.o(.text.backup_access) refers to ate_power_430.o(.text.wait_bits) for wait_bits
+    ate_power_430.o(.ARM.exidx.text.backup_access) refers to ate_power_430.o(.text.backup_access) for [Anonymous Symbol]
+    ate_power_430.o(.text.LPTIM_IRQHandler) refers to ate_power_430.o(.bss.lptim_wake_armed) for lptim_wake_armed
+    ate_power_430.o(.text.LPTIM_IRQHandler) refers to ate_power_430.o(.bss.lptim_wake_seen) for lptim_wake_seen
+    ate_power_430.o(.text.LPTIM_IRQHandler) refers to ate_power_430.o(.text.lptim_wake_stop) for lptim_wake_stop
+    ate_power_430.o(.ARM.exidx.text.LPTIM_IRQHandler) refers to ate_power_430.o(.text.LPTIM_IRQHandler) for [Anonymous Symbol]
+    ate_power_430.o(.text.lptim_wake_stop) refers to ate_power_430.o(.text.__NVIC_DisableIRQ) for __NVIC_DisableIRQ
+    ate_power_430.o(.text.lptim_wake_stop) refers to ate_power_430.o(.bss.lptim_wake_armed) for lptim_wake_armed
+    ate_power_430.o(.text.lptim_wake_stop) refers to ate_power_430.o(.text.__NVIC_ClearPendingIRQ) for __NVIC_ClearPendingIRQ
+    ate_power_430.o(.ARM.exidx.text.lptim_wake_stop) refers to ate_power_430.o(.text.lptim_wake_stop) for [Anonymous Symbol]
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_core.o(.text.ATE_ReceiveByte) for ATE_ReceiveByte
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_power_430.o(.text.receive_number) for receive_number
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_diag_430.o(.text.ATE430_DiagMark) for ATE430_DiagMark
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_result_430.o(.text.ATE430_ResultWakeAllowed) for ATE430_ResultWakeAllowed
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_core.o(.bss.g_ate_diag) for g_ate_diag
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_board_430.o(.text.ATE_PlatformSetClock) for ATE_PlatformSetClock
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_power_430.o(.text.backup_access) for backup_access
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_power_430.o(.text.wait_bits) for wait_bits
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_power_430.o(.text.rtc_prepare) for rtc_prepare
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_power_430.o(.text.watchdog) for watchdog
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_power_430.o(.text.quiet_peripherals) for quiet_peripherals
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_power_430.o(.text.gpio_wake_time_prepare) for gpio_wake_time_prepare
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_power_430.o(.text.lptim_wake_prepare) for lptim_wake_prepare
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_board_430.o(.data.ate_clock_430) for SystemCoreClock
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_cp1_clock_430.o(.text.ATE430_PowerRunClock) for ATE430_PowerRunClock
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_power_430.o(.text.apply_peripheral_clocks) for apply_peripheral_clocks
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_diag_430.o(.text.ATE430_DiagStage) for ATE430_DiagStage
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_power_430.o(.text.__NVIC_DisableIRQ) for __NVIC_DisableIRQ
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_power_430.o(.text.__NVIC_ClearPendingIRQ) for __NVIC_ClearPendingIRQ
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_power_430.o(.text.lptim_wake_sleep) for lptim_wake_sleep
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_power_430.o(.text.gpio_wake_time_edge) for gpio_wake_time_edge
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_iwdg_430.o(.text.ATE430_IwdgHold) for ATE430_IwdgHold
+    ate_power_430.o(.text.ATE430_Cp1PowerRun) refers to ate_power_430.o(.text.gpio_wake_time_hold) for gpio_wake_time_hold
+    ate_power_430.o(.ARM.exidx.text.ATE430_Cp1PowerRun) refers to ate_power_430.o(.text.ATE430_Cp1PowerRun) for [Anonymous Symbol]
+    ate_power_430.o(.text.receive_number) refers to ate_core.o(.text.ATE_ReceiveByte) for ATE_ReceiveByte
+    ate_power_430.o(.ARM.exidx.text.receive_number) refers to ate_power_430.o(.text.receive_number) for [Anonymous Symbol]
+    ate_power_430.o(.text.rtc_prepare) refers to ate_power_430.o(.text.wait_bits) for wait_bits
+    ate_power_430.o(.ARM.exidx.text.rtc_prepare) refers to ate_power_430.o(.text.rtc_prepare) for [Anonymous Symbol]
+    ate_power_430.o(.text.quiet_peripherals) refers to ate_power_430.o(.text.__NVIC_DisableIRQ) for __NVIC_DisableIRQ
+    ate_power_430.o(.text.quiet_peripherals) refers to ate_power_430.o(.text.__NVIC_ClearPendingIRQ) for __NVIC_ClearPendingIRQ
+    ate_power_430.o(.text.quiet_peripherals) refers to ate_result_430.o(.text.ATE430_ResultPinReserved) for ATE430_ResultPinReserved
+    ate_power_430.o(.ARM.exidx.text.quiet_peripherals) refers to ate_power_430.o(.text.quiet_peripherals) for [Anonymous Symbol]
+    ate_power_430.o(.ARM.exidx.text.gpio_wake_time_prepare) refers to ate_power_430.o(.text.gpio_wake_time_prepare) for [Anonymous Symbol]
+    ate_power_430.o(.text.lptim_wake_prepare) refers to ate_power_430.o(.bss.lptim_wake_armed) for lptim_wake_armed
+    ate_power_430.o(.text.lptim_wake_prepare) refers to ate_power_430.o(.bss.lptim_wake_seen) for lptim_wake_seen
+    ate_power_430.o(.text.lptim_wake_prepare) refers to ate_power_430.o(.text.wait_bits) for wait_bits
+    ate_power_430.o(.text.lptim_wake_prepare) refers to ate_power_430.o(.text.lptim_wake_stop) for lptim_wake_stop
+    ate_power_430.o(.text.lptim_wake_prepare) refers to ate_power_430.o(.text.lptim_enable_settle) for lptim_enable_settle
+    ate_power_430.o(.text.lptim_wake_prepare) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_power_430.o(.text.lptim_wake_prepare) refers to ate_power_430.o(.text.__NVIC_ClearPendingIRQ) for __NVIC_ClearPendingIRQ
+    ate_power_430.o(.text.lptim_wake_prepare) refers to ate_power_430.o(.text.__NVIC_SetPriority) for __NVIC_SetPriority
+    ate_power_430.o(.ARM.exidx.text.lptim_wake_prepare) refers to ate_power_430.o(.text.lptim_wake_prepare) for [Anonymous Symbol]
+    ate_power_430.o(.text.apply_peripheral_clocks) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_power_430.o(.text.apply_peripheral_clocks) refers to ate_power_430.o(.rodata.apply_peripheral_clocks.gates) for apply_peripheral_clocks.gates
+    ate_power_430.o(.ARM.exidx.text.apply_peripheral_clocks) refers to ate_power_430.o(.text.apply_peripheral_clocks) for [Anonymous Symbol]
+    ate_power_430.o(.ARM.exidx.text.__NVIC_DisableIRQ) refers to ate_power_430.o(.text.__NVIC_DisableIRQ) for [Anonymous Symbol]
+    ate_power_430.o(.ARM.exidx.text.__NVIC_ClearPendingIRQ) refers to ate_power_430.o(.text.__NVIC_ClearPendingIRQ) for [Anonymous Symbol]
+    ate_power_430.o(.text.lptim_wake_sleep) refers to ate_power_430.o(.bss.lptim_wake_armed) for lptim_wake_armed
+    ate_power_430.o(.text.lptim_wake_sleep) refers to ate_power_430.o(.bss.lptim_wake_seen) for lptim_wake_seen
+    ate_power_430.o(.text.lptim_wake_sleep) refers to ate_power_430.o(.text.__NVIC_ClearPendingIRQ) for __NVIC_ClearPendingIRQ
+    ate_power_430.o(.text.lptim_wake_sleep) refers to ate_power_430.o(.text.__NVIC_EnableIRQ) for __NVIC_EnableIRQ
+    ate_power_430.o(.text.lptim_wake_sleep) refers to ate_power_430.o(.text.__NVIC_GetEnableIRQ) for __NVIC_GetEnableIRQ
+    ate_power_430.o(.text.lptim_wake_sleep) refers to ate_power_430.o(.text.__NVIC_GetPendingIRQ) for __NVIC_GetPendingIRQ
+    ate_power_430.o(.text.lptim_wake_sleep) refers to ate_power_430.o(.text.lptim_wake_stop) for lptim_wake_stop
+    ate_power_430.o(.text.lptim_wake_sleep) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_power_430.o(.ARM.exidx.text.lptim_wake_sleep) refers to ate_power_430.o(.text.lptim_wake_sleep) for [Anonymous Symbol]
+    ate_power_430.o(.ARM.exidx.text.gpio_wake_time_edge) refers to ate_power_430.o(.text.gpio_wake_time_edge) for [Anonymous Symbol]
+    ate_power_430.o(.ARM.exidx.text.gpio_wake_time_hold) refers to ate_power_430.o(.text.gpio_wake_time_hold) for [Anonymous Symbol]
+    ate_power_430.o(.text.lptim_enable_settle) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_power_430.o(.ARM.exidx.text.lptim_enable_settle) refers to ate_power_430.o(.text.lptim_enable_settle) for [Anonymous Symbol]
+    ate_power_430.o(.ARM.exidx.text.__NVIC_SetPriority) refers to ate_power_430.o(.text.__NVIC_SetPriority) for [Anonymous Symbol]
+    ate_power_430.o(.ARM.exidx.text.__NVIC_EnableIRQ) refers to ate_power_430.o(.text.__NVIC_EnableIRQ) for [Anonymous Symbol]
+    ate_power_430.o(.ARM.exidx.text.__NVIC_GetEnableIRQ) refers to ate_power_430.o(.text.__NVIC_GetEnableIRQ) for [Anonymous Symbol]
+    ate_power_430.o(.ARM.exidx.text.__NVIC_GetPendingIRQ) refers to ate_power_430.o(.text.__NVIC_GetPendingIRQ) for [Anonymous Symbol]
+    ate_pvd_cp1_430.o(.text.ATE430_Cp1PvdRun) refers to ate_core.o(.text.ATE_ReceiveByte) for ATE_ReceiveByte
+    ate_pvd_cp1_430.o(.text.ATE430_Cp1PvdRun) refers to ate_diag_430.o(.text.ATE430_DiagMark) for ATE430_DiagMark
+    ate_pvd_cp1_430.o(.text.ATE430_Cp1PvdRun) refers to ate_diag_430.o(.text.ATE430_DiagRead) for ATE430_DiagRead
+    ate_pvd_cp1_430.o(.text.ATE430_Cp1PvdRun) refers to ate_diag_430.o(.text.ATE430_DiagFail) for ATE430_DiagFail
+    ate_pvd_cp1_430.o(.text.ATE430_Cp1PvdRun) refers to ate_diag_430.o(.text.ATE430_DiagStage) for ATE430_DiagStage
+    ate_pvd_cp1_430.o(.text.ATE430_Cp1PvdRun) refers to ate_board_430.o(.text.ATE_PlatformSetClock) for ATE_PlatformSetClock
+    ate_pvd_cp1_430.o(.text.ATE430_Cp1PvdRun) refers to ate_board_430.o(.data.ate_clock_430) for SystemCoreClock
+    ate_pvd_cp1_430.o(.ARM.exidx.text.ATE430_Cp1PvdRun) refers to ate_pvd_cp1_430.o(.text.ATE430_Cp1PvdRun) for [Anonymous Symbol]
+    ate_receiver.o(.ARM.exidx.text.ATE_ReceiverReset) refers to ate_receiver.o(.text.ATE_ReceiverReset) for [Anonymous Symbol]
+    ate_receiver.o(.ARM.exidx.text.ATE_ReceiverSample) refers to ate_receiver.o(.text.ATE_ReceiverSample) for [Anonymous Symbol]
+    ate_core.o(.ARM.exidx.text.ATE_DecodeTrigger) refers to ate_core.o(.text.ATE_DecodeTrigger) for [Anonymous Symbol]
+    ate_core.o(.text.ATE_SelectPinGroup) refers to ate_core.o(.bss.g_ate_diag) for g_ate_diag
+    ate_core.o(.ARM.exidx.text.ATE_SelectPinGroup) refers to ate_core.o(.text.ATE_SelectPinGroup) for [Anonymous Symbol]
+    ate_core.o(.ARM.exidx.text.ATE_TimerReload) refers to ate_core.o(.text.ATE_TimerReload) for [Anonymous Symbol]
+    ate_core.o(.text.ATE_ReceiveByte) refers to ate_board_430.o(.text.ATE_PlatformReceiveByte) for ATE_PlatformReceiveByte
+    ate_core.o(.text.ATE_ReceiveByte) refers to ate_core.o(.bss.g_ate_diag) for g_ate_diag
+    ate_core.o(.ARM.exidx.text.ATE_ReceiveByte) refers to ate_core.o(.text.ATE_ReceiveByte) for [Anonymous Symbol]
+    ate_core.o(.text.ATE_RunVerification) refers to ate_core.o(.bss.g_ate_diag) for g_ate_diag
+    ate_core.o(.text.ATE_RunVerification) refers to ate_config_430.o(.text.ATE_PlatformPinProfile) for ATE_PlatformPinProfile
+    ate_core.o(.text.ATE_RunVerification) refers to ate_config_430.o(.text.ATE_PlatformReadWord) for ATE_PlatformReadWord
+    ate_core.o(.text.ATE_RunVerification) refers to ate_board_430.o(.text.ATE_PlatformInitialize) for ATE_PlatformInitialize
+    ate_core.o(.text.ATE_RunVerification) refers to ate_board_430.o(.text.ATE_PlatformWaitHandshake) for ATE_PlatformWaitHandshake
+    ate_core.o(.text.ATE_RunVerification) refers to ate_board_430.o(.text.ATE_PlatformReceiveByte) for ATE_PlatformReceiveByte
+    ate_core.o(.text.ATE_RunVerification) refers to ate_dispatch_430.o(.text.ATE_PlatformApplyPinGroup) for ATE_PlatformApplyPinGroup
+    ate_core.o(.text.ATE_RunVerification) refers to ate_dispatch_430.o(.text.ATE_PlatformRunLegacyCase) for ATE_PlatformRunLegacyCase
+    ate_core.o(.text.ATE_RunVerification) refers to ate_board_430.o(.text.ATE_PlatformSetStatus) for ATE_PlatformSetStatus
+    ate_core.o(.text.ATE_RunVerification) refers to ate_board_430.o(.text.ATE_PlatformSetClock) for ATE_PlatformSetClock
+    ate_core.o(.ARM.exidx.text.ATE_RunVerification) refers to ate_core.o(.text.ATE_RunVerification) for [Anonymous Symbol]
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry10a.o(.ARM.Collect$$$$0000000D) for __rt_final_cpp
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry11a.o(.ARM.Collect$$$$0000000F) for __rt_final_exit
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry7b.o(.ARM.Collect$$$$00000008) for _main_clock
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry8b.o(.ARM.Collect$$$$0000000A) for _main_cpp_init
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry9a.o(.ARM.Collect$$$$0000000B) for _main_init
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry5.o(.ARM.Collect$$$$00000004) for _main_scatterload
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry2.o(.ARM.Collect$$$$00000001) for _main_stk
+    entry2.o(.ARM.Collect$$$$00000001) refers to entry2.o(.ARM.Collect$$$$00002712) for __lit__00000000
+    entry2.o(.ARM.Collect$$$$00002712) refers to startup_py32f430xx.o(STACK) for __initial_sp
+    entry2.o(__vectab_stack_and_reset_area) refers to startup_py32f430xx.o(STACK) for __initial_sp
+    entry2.o(__vectab_stack_and_reset_area) refers to entry.o(.ARM.Collect$$$$00000000) for __main
+    entry5.o(.ARM.Collect$$$$00000004) refers to init.o(.text) for __scatterload
+    entry9a.o(.ARM.Collect$$$$0000000B) refers to main.o(.text.main) for main
+    entry9b.o(.ARM.Collect$$$$0000000C) refers to main.o(.text.main) for main
+    init.o(.text) refers to entry5.o(.ARM.Collect$$$$00000004) for __main_after_scatterload
+
+
+==============================================================================
+
+Image Symbol Table
+
+    Local Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
+    ..\..\ATE_Common\Src\ate_core.c          0x00000000   Number         0  ate_core.o ABSOLUTE
+    ..\..\ATE_Common\Src\ate_receiver.c      0x00000000   Number         0  ate_receiver.o ABSOLUTE
+    ..\Src\ate_bkp_430.c                     0x00000000   Number         0  ate_bkp_430.o ABSOLUTE
+    ..\Src\ate_board_430.c                   0x00000000   Number         0  ate_board_430.o ABSOLUTE
+    ..\Src\ate_config_430.c                  0x00000000   Number         0  ate_config_430.o ABSOLUTE
+    ..\Src\ate_cp1_clock_430.c               0x00000000   Number         0  ate_cp1_clock_430.o ABSOLUTE
+    ..\Src\ate_diag_430.c                    0x00000000   Number         0  ate_diag_430.o ABSOLUTE
+    ..\Src\ate_dispatch_430.c                0x00000000   Number         0  ate_dispatch_430.o ABSOLUTE
+    ..\Src\ate_flash_430.c                   0x00000000   Number         0  ate_flash_430.o ABSOLUTE
+    ..\Src\ate_iwdg_430.c                    0x00000000   Number         0  ate_iwdg_430.o ABSOLUTE
+    ..\Src\ate_lsi_430.c                     0x00000000   Number         0  ate_lsi_430.o ABSOLUTE
+    ..\Src\ate_power_430.c                   0x00000000   Number         0  ate_power_430.o ABSOLUTE
+    ..\Src\ate_pvd_cp1_430.c                 0x00000000   Number         0  ate_pvd_cp1_430.o ABSOLUTE
+    ..\Src\ate_result_430.c                  0x00000000   Number         0  ate_result_430.o ABSOLUTE
+    ..\Src\ate_rtc_430.c                     0x00000000   Number         0  ate_rtc_430.o ABSOLUTE
+    ..\Src\main.c                            0x00000000   Number         0  main.o ABSOLUTE
+    .\startup_py32f430xx.s                   0x00000000   Number         0  startup_py32f430xx.o ABSOLUTE
+    dc.s                                     0x00000000   Number         0  dc.o ABSOLUTE
+    handlers.s                               0x00000000   Number         0  handlers.o ABSOLUTE
+    init.s                                   0x00000000   Number         0  init.o ABSOLUTE
+    RESET                                    0x08000000   Section      416  startup_py32f430xx.o(RESET)
+    .ARM.Collect$$$$00000000                 0x080001a0   Section        0  entry.o(.ARM.Collect$$$$00000000)
+    .ARM.Collect$$$$00000001                 0x080001a0   Section        4  entry2.o(.ARM.Collect$$$$00000001)
+    .ARM.Collect$$$$00000004                 0x080001a4   Section        4  entry5.o(.ARM.Collect$$$$00000004)
+    .ARM.Collect$$$$00000008                 0x080001a8   Section        0  entry7b.o(.ARM.Collect$$$$00000008)
+    .ARM.Collect$$$$0000000A                 0x080001a8   Section        0  entry8b.o(.ARM.Collect$$$$0000000A)
+    .ARM.Collect$$$$0000000B                 0x080001a8   Section        8  entry9a.o(.ARM.Collect$$$$0000000B)
+    .ARM.Collect$$$$0000000D                 0x080001b0   Section        0  entry10a.o(.ARM.Collect$$$$0000000D)
+    .ARM.Collect$$$$0000000F                 0x080001b0   Section        0  entry11a.o(.ARM.Collect$$$$0000000F)
+    .ARM.Collect$$$$00002712                 0x080001b0   Section        4  entry2.o(.ARM.Collect$$$$00002712)
+    __lit__00000000                          0x080001b0   Data           4  entry2.o(.ARM.Collect$$$$00002712)
+    .text                                    0x080001b4   Section       40  startup_py32f430xx.o(.text)
+    $v0                                      0x080001b4   Number         0  startup_py32f430xx.o(.text)
+    .text                                    0x080001dc   Section       36  init.o(.text)
+    [Anonymous Symbol]                       0x08000200   Section        0  ate_bkp_430.o(.text.ATE430_BkpRun)
+    [Anonymous Symbol]                       0x08000364   Section        0  ate_cp1_clock_430.o(.text.ATE430_Cp1Clock)
+    [Anonymous Symbol]                       0x08000410   Section        0  ate_flash_430.o(.text.ATE430_Cp1Flash)
+    [Anonymous Symbol]                       0x08000698   Section        0  ate_power_430.o(.text.ATE430_Cp1PowerEarlyBoot)
+    [Anonymous Symbol]                       0x080009c0   Section        0  ate_power_430.o(.text.ATE430_Cp1PowerRun)
+    [Anonymous Symbol]                       0x0800171c   Section        0  ate_pvd_cp1_430.o(.text.ATE430_Cp1PvdRun)
+    [Anonymous Symbol]                       0x0800197c   Section        0  ate_diag_430.o(.text.ATE430_DiagBoot)
+    [Anonymous Symbol]                       0x080019a0   Section        0  ate_diag_430.o(.text.ATE430_DiagFail)
+    [Anonymous Symbol]                       0x080019d8   Section        0  ate_diag_430.o(.text.ATE430_DiagMark)
+    [Anonymous Symbol]                       0x08001a14   Section        0  ate_diag_430.o(.text.ATE430_DiagRead)
+    [Anonymous Symbol]                       0x08001a20   Section        0  ate_diag_430.o(.text.ATE430_DiagStage)
+    [Anonymous Symbol]                       0x08001a5c   Section        0  ate_iwdg_430.o(.text.ATE430_IwdgEarlyBoot)
+    [Anonymous Symbol]                       0x08001e40   Section        0  ate_iwdg_430.o(.text.ATE430_IwdgHold)
+    [Anonymous Symbol]                       0x08001e9c   Section        0  ate_iwdg_430.o(.text.ATE430_IwdgRun)
+    [Anonymous Symbol]                       0x08001fac   Section        0  ate_lsi_430.o(.text.ATE430_LsiReceiveTick)
+    [Anonymous Symbol]                       0x08001fb0   Section        0  ate_lsi_430.o(.text.ATE430_LsiRun)
+    [Anonymous Symbol]                       0x080024c4   Section        0  ate_cp1_clock_430.o(.text.ATE430_PowerRunClock)
+    [Anonymous Symbol]                       0x0800252c   Section        0  ate_board_430.o(.text.ATE430_RecordCoreError)
+    [Anonymous Symbol]                       0x08002574   Section        0  ate_board_430.o(.text.ATE430_RefreshReceiveTimer)
+    [Anonymous Symbol]                       0x0800260c   Section        0  ate_result_430.o(.text.ATE430_ResultPinReserved)
+    [Anonymous Symbol]                       0x0800262c   Section        0  ate_result_430.o(.text.ATE430_ResultPublishIwdgHardware)
+    [Anonymous Symbol]                       0x08002634   Section        0  ate_result_430.o(.text.ATE430_ResultPublishPass)
+    [Anonymous Symbol]                       0x0800263c   Section        0  ate_result_430.o(.text.ATE430_ResultTriggerAllowed)
+    [Anonymous Symbol]                       0x08002650   Section        0  ate_result_430.o(.text.ATE430_ResultWakeAllowed)
+    [Anonymous Symbol]                       0x08002668   Section        0  ate_rtc_430.o(.text.ATE430_RtcRun)
+    [Anonymous Symbol]                       0x080028cc   Section        0  ate_diag_430.o(.text.ATE430_WaitRegister)
+    [Anonymous Symbol]                       0x08002958   Section        0  ate_dispatch_430.o(.text.ATE_PlatformApplyPinGroup)
+    [Anonymous Symbol]                       0x0800295c   Section        0  ate_board_430.o(.text.ATE_PlatformInitialize)
+    [Anonymous Symbol]                       0x08002ab0   Section        0  ate_config_430.o(.text.ATE_PlatformPinProfile)
+    [Anonymous Symbol]                       0x08002abc   Section        0  ate_config_430.o(.text.ATE_PlatformReadWord)
+    [Anonymous Symbol]                       0x08002b10   Section        0  ate_board_430.o(.text.ATE_PlatformReceiveByte)
+    [Anonymous Symbol]                       0x08002c98   Section        0  ate_dispatch_430.o(.text.ATE_PlatformRunLegacyCase)
+    [Anonymous Symbol]                       0x08002d90   Section        0  ate_board_430.o(.text.ATE_PlatformSetClock)
+    [Anonymous Symbol]                       0x08002f34   Section        0  ate_board_430.o(.text.ATE_PlatformSetStatus)
+    [Anonymous Symbol]                       0x08002f98   Section        0  ate_board_430.o(.text.ATE_PlatformWaitHandshake)
+    [Anonymous Symbol]                       0x08002ff0   Section        0  ate_core.o(.text.ATE_ReceiveByte)
+    [Anonymous Symbol]                       0x08003030   Section        0  ate_receiver.o(.text.ATE_ReceiverReset)
+    [Anonymous Symbol]                       0x0800303c   Section        0  ate_receiver.o(.text.ATE_ReceiverSample)
+    [Anonymous Symbol]                       0x0800309c   Section        0  ate_core.o(.text.ATE_RunVerification)
+    [Anonymous Symbol]                       0x08003648   Section        0  ate_core.o(.text.ATE_TimerReload)
+    [Anonymous Symbol]                       0x08003660   Section        0  ate_diag_430.o(.text.HardFault_Handler)
+    [Anonymous Symbol]                       0x0800367c   Section        0  ate_power_430.o(.text.LPTIM_IRQHandler)
+    [Anonymous Symbol]                       0x080036d8   Section        0  ate_rtc_430.o(.text.RTC_IRQHandler)
+    [Anonymous Symbol]                       0x0800376c   Section        0  ate_board_430.o(.text.SystemCoreClockUpdate)
+    [Anonymous Symbol]                       0x080037fc   Section        0  ate_board_430.o(.text.SystemInit)
+    [Anonymous Symbol]                       0x0800386c   Section        0  ate_board_430.o(.text.TIM2_IRQHandler)
+    [Anonymous Symbol]                       0x080038dc   Section        0  ate_lsi_430.o(.text.TIM8_CC_IRQHandler)
+    [Anonymous Symbol]                       0x080038f0   Section        0  ate_board_430.o(.text.__NVIC_ClearPendingIRQ)
+    __NVIC_ClearPendingIRQ                   0x080038f1   Thumb Code    54  ate_board_430.o(.text.__NVIC_ClearPendingIRQ)
+    [Anonymous Symbol]                       0x08003928   Section        0  ate_rtc_430.o(.text.__NVIC_ClearPendingIRQ)
+    __NVIC_ClearPendingIRQ                   0x08003929   Thumb Code    54  ate_rtc_430.o(.text.__NVIC_ClearPendingIRQ)
+    [Anonymous Symbol]                       0x08003960   Section        0  ate_iwdg_430.o(.text.__NVIC_ClearPendingIRQ)
+    __NVIC_ClearPendingIRQ                   0x08003961   Thumb Code    54  ate_iwdg_430.o(.text.__NVIC_ClearPendingIRQ)
+    [Anonymous Symbol]                       0x08003998   Section        0  ate_power_430.o(.text.__NVIC_ClearPendingIRQ)
+    __NVIC_ClearPendingIRQ                   0x08003999   Thumb Code    54  ate_power_430.o(.text.__NVIC_ClearPendingIRQ)
+    [Anonymous Symbol]                       0x080039d0   Section        0  ate_board_430.o(.text.__NVIC_DisableIRQ)
+    __NVIC_DisableIRQ                        0x080039d1   Thumb Code    62  ate_board_430.o(.text.__NVIC_DisableIRQ)
+    [Anonymous Symbol]                       0x08003a10   Section        0  ate_bkp_430.o(.text.__NVIC_DisableIRQ)
+    __NVIC_DisableIRQ                        0x08003a11   Thumb Code    62  ate_bkp_430.o(.text.__NVIC_DisableIRQ)
+    [Anonymous Symbol]                       0x08003a50   Section        0  ate_rtc_430.o(.text.__NVIC_DisableIRQ)
+    __NVIC_DisableIRQ                        0x08003a51   Thumb Code    62  ate_rtc_430.o(.text.__NVIC_DisableIRQ)
+    [Anonymous Symbol]                       0x08003a90   Section        0  ate_iwdg_430.o(.text.__NVIC_DisableIRQ)
+    __NVIC_DisableIRQ                        0x08003a91   Thumb Code    62  ate_iwdg_430.o(.text.__NVIC_DisableIRQ)
+    [Anonymous Symbol]                       0x08003ad0   Section        0  ate_cp1_clock_430.o(.text.__NVIC_DisableIRQ)
+    __NVIC_DisableIRQ                        0x08003ad1   Thumb Code    62  ate_cp1_clock_430.o(.text.__NVIC_DisableIRQ)
+    [Anonymous Symbol]                       0x08003b10   Section        0  ate_power_430.o(.text.__NVIC_DisableIRQ)
+    __NVIC_DisableIRQ                        0x08003b11   Thumb Code    62  ate_power_430.o(.text.__NVIC_DisableIRQ)
+    [Anonymous Symbol]                       0x08003b50   Section        0  ate_board_430.o(.text.__NVIC_EnableIRQ)
+    __NVIC_EnableIRQ                         0x08003b51   Thumb Code    54  ate_board_430.o(.text.__NVIC_EnableIRQ)
+    [Anonymous Symbol]                       0x08003b88   Section        0  ate_rtc_430.o(.text.__NVIC_EnableIRQ)
+    __NVIC_EnableIRQ                         0x08003b89   Thumb Code    54  ate_rtc_430.o(.text.__NVIC_EnableIRQ)
+    [Anonymous Symbol]                       0x08003bc0   Section        0  ate_power_430.o(.text.__NVIC_EnableIRQ)
+    __NVIC_EnableIRQ                         0x08003bc1   Thumb Code    54  ate_power_430.o(.text.__NVIC_EnableIRQ)
+    [Anonymous Symbol]                       0x08003bf8   Section        0  ate_power_430.o(.text.__NVIC_GetEnableIRQ)
+    __NVIC_GetEnableIRQ                      0x08003bf9   Thumb Code    76  ate_power_430.o(.text.__NVIC_GetEnableIRQ)
+    [Anonymous Symbol]                       0x08003c44   Section        0  ate_power_430.o(.text.__NVIC_GetPendingIRQ)
+    __NVIC_GetPendingIRQ                     0x08003c45   Thumb Code    76  ate_power_430.o(.text.__NVIC_GetPendingIRQ)
+    [Anonymous Symbol]                       0x08003c90   Section        0  ate_board_430.o(.text.__NVIC_SetPriority)
+    __NVIC_SetPriority                       0x08003c91   Thumb Code    74  ate_board_430.o(.text.__NVIC_SetPriority)
+    [Anonymous Symbol]                       0x08003cdc   Section        0  ate_rtc_430.o(.text.__NVIC_SetPriority)
+    __NVIC_SetPriority                       0x08003cdd   Thumb Code    74  ate_rtc_430.o(.text.__NVIC_SetPriority)
+    [Anonymous Symbol]                       0x08003d28   Section        0  ate_power_430.o(.text.__NVIC_SetPriority)
+    __NVIC_SetPriority                       0x08003d29   Thumb Code    74  ate_power_430.o(.text.__NVIC_SetPriority)
+    [Anonymous Symbol]                       0x08003d74   Section        0  ate_power_430.o(.text.apply_peripheral_clocks)
+    apply_peripheral_clocks                  0x08003d75   Thumb Code   366  ate_power_430.o(.text.apply_peripheral_clocks)
+    [Anonymous Symbol]                       0x08003ee4   Section        0  ate_iwdg_430.o(.text.arm_reset)
+    arm_reset                                0x08003ee5   Thumb Code   184  ate_iwdg_430.o(.text.arm_reset)
+    [Anonymous Symbol]                       0x08003f9c   Section        0  ate_iwdg_430.o(.text.backup_access)
+    backup_access                            0x08003f9d   Thumb Code   156  ate_iwdg_430.o(.text.backup_access)
+    [Anonymous Symbol]                       0x08004038   Section        0  ate_power_430.o(.text.backup_access)
+    backup_access                            0x08004039   Thumb Code    52  ate_power_430.o(.text.backup_access)
+    [Anonymous Symbol]                       0x0800406c   Section        0  ate_iwdg_430.o(.text.backup_clock)
+    backup_clock                             0x0800406d   Thumb Code   194  ate_iwdg_430.o(.text.backup_clock)
+    [Anonymous Symbol]                       0x08004130   Section        0  ate_iwdg_430.o(.text.clear_reset_flags)
+    clear_reset_flags                        0x08004131   Thumb Code    68  ate_iwdg_430.o(.text.clear_reset_flags)
+    [Anonymous Symbol]                       0x08004174   Section        0  ate_iwdg_430.o(.text.clock_on)
+    clock_on                                 0x08004175   Thumb Code   126  ate_iwdg_430.o(.text.clock_on)
+    [Anonymous Symbol]                       0x080041f4   Section        0  ate_bkp_430.o(.text.compare_words)
+    compare_words                            0x080041f5   Thumb Code   116  ate_bkp_430.o(.text.compare_words)
+    [Anonymous Symbol]                       0x08004268   Section        0  ate_rtc_430.o(.text.control)
+    control                                  0x08004269   Thumb Code   102  ate_rtc_430.o(.text.control)
+    [Anonymous Symbol]                       0x080042d0   Section        0  ate_board_430.o(.text.delay_100us)
+    delay_100us                              0x080042d1   Thumb Code   128  ate_board_430.o(.text.delay_100us)
+    [Anonymous Symbol]                       0x08004350   Section        0  ate_board_430.o(.text.diagnostic_test)
+    diagnostic_test                          0x08004351   Thumb Code   540  ate_board_430.o(.text.diagnostic_test)
+    [Anonymous Symbol]                       0x0800456c   Section        0  ate_rtc_430.o(.text.disable_events)
+    disable_events                           0x0800456d   Thumb Code    38  ate_rtc_430.o(.text.disable_events)
+    [Anonymous Symbol]                       0x08004594   Section        0  ate_bkp_430.o(.text.establish_rtc_access)
+    establish_rtc_access                     0x08004595   Thumb Code   506  ate_bkp_430.o(.text.establish_rtc_access)
+    [Anonymous Symbol]                       0x08004790   Section        0  ate_rtc_430.o(.text.expired)
+    expired                                  0x08004791   Thumb Code   104  ate_rtc_430.o(.text.expired)
+    [Anonymous Symbol]                       0x080047f8   Section        0  ate_iwdg_430.o(.text.feed)
+    feed                                     0x080047f9   Thumb Code    20  ate_iwdg_430.o(.text.feed)
+    [Anonymous Symbol]                       0x0800480c   Section        0  ate_flash_430.o(.text.finish_operation)
+    finish_operation                         0x0800480d   Thumb Code   184  ate_flash_430.o(.text.finish_operation)
+    [Anonymous Symbol]                       0x080048c4   Section        0  ate_power_430.o(.text.gpio_wake_time_edge)
+    gpio_wake_time_edge                      0x080048c5   Thumb Code    10  ate_power_430.o(.text.gpio_wake_time_edge)
+    [Anonymous Symbol]                       0x080048d0   Section        0  ate_power_430.o(.text.gpio_wake_time_hold)
+    gpio_wake_time_hold                      0x080048d1   Thumb Code     6  ate_power_430.o(.text.gpio_wake_time_hold)
+    [Anonymous Symbol]                       0x080048d8   Section        0  ate_power_430.o(.text.gpio_wake_time_prepare)
+    gpio_wake_time_prepare                   0x080048d9   Thumb Code   110  ate_power_430.o(.text.gpio_wake_time_prepare)
+    [Anonymous Symbol]                       0x08004948   Section        0  ate_power_430.o(.text.lptim_enable_settle)
+    lptim_enable_settle                      0x08004949   Thumb Code   264  ate_power_430.o(.text.lptim_enable_settle)
+    [Anonymous Symbol]                       0x08004a50   Section        0  ate_power_430.o(.text.lptim_wake_prepare)
+    lptim_wake_prepare                       0x08004a51   Thumb Code   490  ate_power_430.o(.text.lptim_wake_prepare)
+    [Anonymous Symbol]                       0x08004c3c   Section        0  ate_power_430.o(.text.lptim_wake_sleep)
+    lptim_wake_sleep                         0x08004c3d   Thumb Code   224  ate_power_430.o(.text.lptim_wake_sleep)
+    [Anonymous Symbol]                       0x08004d1c   Section        0  ate_power_430.o(.text.lptim_wake_stop)
+    lptim_wake_stop                          0x08004d1d   Thumb Code    98  ate_power_430.o(.text.lptim_wake_stop)
+    [Anonymous Symbol]                       0x08004d80   Section        0  main.o(.text.main)
+    [Anonymous Symbol]                       0x08004dcc   Section        0  ate_board_430.o(.text.mark_receive_wait)
+    mark_receive_wait                        0x08004dcd   Thumb Code    94  ate_board_430.o(.text.mark_receive_wait)
+    [Anonymous Symbol]                       0x08004e2c   Section        0  ate_iwdg_430.o(.text.marker_write)
+    marker_write                             0x08004e2d   Thumb Code    78  ate_iwdg_430.o(.text.marker_write)
+    [Anonymous Symbol]                       0x08004e7c   Section        0  ate_bkp_430.o(.text.open_backup_access)
+    open_backup_access                       0x08004e7d   Thumb Code   132  ate_bkp_430.o(.text.open_backup_access)
+    [Anonymous Symbol]                       0x08004f00   Section        0  ate_cp1_clock_430.o(.text.pll_clock)
+    pll_clock                                0x08004f01   Thumb Code   548  ate_cp1_clock_430.o(.text.pll_clock)
+    [Anonymous Symbol]                       0x08005124   Section        0  ate_rtc_430.o(.text.prepare_source)
+    prepare_source                           0x08005125   Thumb Code  1118  ate_rtc_430.o(.text.prepare_source)
+    [Anonymous Symbol]                       0x08005584   Section        0  ate_iwdg_430.o(.text.program_mode)
+    program_mode                             0x08005585   Thumb Code   618  ate_iwdg_430.o(.text.program_mode)
+    [Anonymous Symbol]                       0x080057f0   Section        0  ate_result_430.o(.text.publish)
+    publish                                  0x080057f1   Thumb Code   220  ate_result_430.o(.text.publish)
+    [Anonymous Symbol]                       0x080058cc   Section        0  ate_power_430.o(.text.quiet_peripherals)
+    quiet_peripherals                        0x080058cd   Thumb Code   346  ate_power_430.o(.text.quiet_peripherals)
+    [Anonymous Symbol]                       0x08005a28   Section        0  ate_bkp_430.o(.text.read_register)
+    read_register                            0x08005a29   Thumb Code    56  ate_bkp_430.o(.text.read_register)
+    [Anonymous Symbol]                       0x08005a60   Section        0  ate_rtc_430.o(.text.read_register)
+    read_register                            0x08005a61   Thumb Code    56  ate_rtc_430.o(.text.read_register)
+    [Anonymous Symbol]                       0x08005a98   Section        0  ate_iwdg_430.o(.text.read_register)
+    read_register                            0x08005a99   Thumb Code    16  ate_iwdg_430.o(.text.read_register)
+    [Anonymous Symbol]                       0x08005aa8   Section        0  ate_power_430.o(.text.receive_number)
+    receive_number                           0x08005aa9   Thumb Code    60  ate_power_430.o(.text.receive_number)
+    [Anonymous Symbol]                       0x08005ae4   Section        0  ate_iwdg_430.o(.text.recovery_window)
+    recovery_window                          0x08005ae5   Thumb Code    20  ate_iwdg_430.o(.text.recovery_window)
+    [Anonymous Symbol]                       0x08005af8   Section        0  ate_bkp_430.o(.text.reset_backup_domain)
+    reset_backup_domain                      0x08005af9   Thumb Code   126  ate_bkp_430.o(.text.reset_backup_domain)
+    [Anonymous Symbol]                       0x08005b78   Section        0  ate_power_430.o(.text.rtc_counter)
+    rtc_counter                              0x08005b79   Thumb Code    66  ate_power_430.o(.text.rtc_counter)
+    [Anonymous Symbol]                       0x08005bbc   Section        0  ate_power_430.o(.text.rtc_prepare)
+    rtc_prepare                              0x08005bbd   Thumb Code   500  ate_power_430.o(.text.rtc_prepare)
+    [Anonymous Symbol]                       0x08005db0   Section        0  ate_rtc_430.o(.text.run_event)
+    run_event                                0x08005db1   Thumb Code   706  ate_rtc_430.o(.text.run_event)
+    [Anonymous Symbol]                       0x08006074   Section        0  ate_rtc_430.o(.text.synchronize)
+    synchronize                              0x08006075   Thumb Code   104  ate_rtc_430.o(.text.synchronize)
+    [Anonymous Symbol]                       0x080060dc   Section        0  ate_board_430.o(.text.timer_clock_hz)
+    timer_clock_hz                           0x080060dd   Thumb Code    66  ate_board_430.o(.text.timer_clock_hz)
+    [Anonymous Symbol]                       0x08006120   Section        0  ate_board_430.o(.text.trigger_level)
+    trigger_level                            0x08006121   Thumb Code    30  ate_board_430.o(.text.trigger_level)
+    [Anonymous Symbol]                       0x08006140   Section        0  ate_bkp_430.o(.text.wait_bits)
+    wait_bits                                0x08006141   Thumb Code   132  ate_bkp_430.o(.text.wait_bits)
+    [Anonymous Symbol]                       0x080061c4   Section        0  ate_rtc_430.o(.text.wait_bits)
+    wait_bits                                0x080061c5   Thumb Code   176  ate_rtc_430.o(.text.wait_bits)
+    [Anonymous Symbol]                       0x08006274   Section        0  ate_iwdg_430.o(.text.wait_bits)
+    wait_bits                                0x08006275   Thumb Code   154  ate_iwdg_430.o(.text.wait_bits)
+    [Anonymous Symbol]                       0x08006310   Section        0  ate_power_430.o(.text.wait_bits)
+    wait_bits                                0x08006311   Thumb Code   118  ate_power_430.o(.text.wait_bits)
+    [Anonymous Symbol]                       0x08006388   Section        0  ate_power_430.o(.text.watchdog)
+    watchdog                                 0x08006389   Thumb Code   288  ate_power_430.o(.text.watchdog)
+    [Anonymous Symbol]                       0x080064a8   Section        0  ate_iwdg_430.o(.text.watchdog_config)
+    watchdog_config                          0x080064a9   Thumb Code   320  ate_iwdg_430.o(.text.watchdog_config)
+    [Anonymous Symbol]                       0x080065e8   Section        0  ate_bkp_430.o(.text.write_register)
+    write_register                           0x080065e9   Thumb Code    28  ate_bkp_430.o(.text.write_register)
+    [Anonymous Symbol]                       0x08006604   Section        0  ate_rtc_430.o(.text.write_register)
+    write_register                           0x08006605   Thumb Code    28  ate_rtc_430.o(.text.write_register)
+    [Anonymous Symbol]                       0x08006620   Section        0  ate_iwdg_430.o(.text.write_register)
+    write_register                           0x08006621   Thumb Code    28  ate_iwdg_430.o(.text.write_register)
+    i.__scatterload_copy                     0x0800663c   Section       14  handlers.o(i.__scatterload_copy)
+    i.__scatterload_null                     0x0800664a   Section        2  handlers.o(i.__scatterload_null)
+    i.__scatterload_zeroinit                 0x0800664c   Section       14  handlers.o(i.__scatterload_zeroinit)
+    [Anonymous Symbol]                       0x0800665c   Section        0  ate_board_430.o(.rodata.ATE_PlatformSetClock.trim_address)
+    ATE_PlatformSetClock.trim_address        0x0800665c   Data          16  ate_board_430.o(.rodata.ATE_PlatformSetClock.trim_address)
+    [Anonymous Symbol]                       0x0800666c   Section        0  ate_board_430.o(.rodata.SystemCoreClockUpdate.ahb_shift)
+    SystemCoreClockUpdate.ahb_shift          0x0800666c   Data          16  ate_board_430.o(.rodata.SystemCoreClockUpdate.ahb_shift)
+    [Anonymous Symbol]                       0x0800667c   Section        0  ate_board_430.o(.rodata.SystemCoreClockUpdate.hsi_frequency)
+    SystemCoreClockUpdate.hsi_frequency      0x0800667c   Data          16  ate_board_430.o(.rodata.SystemCoreClockUpdate.hsi_frequency)
+    [Anonymous Symbol]                       0x0800668c   Section        0  ate_power_430.o(.rodata.apply_peripheral_clocks.gates)
+    apply_peripheral_clocks.gates            0x0800668c   Data          56  ate_power_430.o(.rodata.apply_peripheral_clocks.gates)
+    [Anonymous Symbol]                       0x080066c4   Section        0  ate_bkp_430.o(.rodata.backup_words)
+    backup_words                             0x080066c4   Data          20  ate_bkp_430.o(.rodata.backup_words)
+    [Anonymous Symbol]                       0x080066d8   Section        0  ate_flash_430.o(.rodata.flash_data)
+    flash_data                               0x080066d8   Data         512  ate_flash_430.o(.rodata.flash_data)
+    [Anonymous Symbol]                       0x080068d8   Section        0  ate_config_430.o(.rodata.profile)
+    profile                                  0x080068d8   Data         124  ate_config_430.o(.rodata.profile)
+    [Anonymous Symbol]                       0x20000008   Section        0  ate_rtc_430.o(.bss.event_armed)
+    event_armed                              0x20000008   Data           1  ate_rtc_430.o(.bss.event_armed)
+    [Anonymous Symbol]                       0x2000000c   Section        0  ate_rtc_430.o(.bss.expected_event)
+    expected_event                           0x2000000c   Data           4  ate_rtc_430.o(.bss.expected_event)
+    [Anonymous Symbol]                       0x200003cf   Section        0  ate_power_430.o(.bss.lptim_wake_armed)
+    lptim_wake_armed                         0x200003cf   Data           1  ate_power_430.o(.bss.lptim_wake_armed)
+    [Anonymous Symbol]                       0x200003d0   Section        0  ate_power_430.o(.bss.lptim_wake_seen)
+    lptim_wake_seen                          0x200003d0   Data           1  ate_power_430.o(.bss.lptim_wake_seen)
+    [Anonymous Symbol]                       0x200003d4   Section        0  ate_flash_430.o(.bss.rww_expected)
+    rww_expected                             0x200003d4   Data         512  ate_flash_430.o(.bss.rww_expected)
+    [Anonymous Symbol]                       0x200005d4   Section        0  ate_flash_430.o(.bss.rww_index)
+    rww_index                                0x200005d4   Data           4  ate_flash_430.o(.bss.rww_index)
+    [Anonymous Symbol]                       0x200005d8   Section        0  ate_rtc_430.o(.bss.seen_event)
+    seen_event                               0x200005d8   Data           4  ate_rtc_430.o(.bss.seen_event)
+    [Anonymous Symbol]                       0x200005dc   Section        0  ate_board_430.o(.bss.trigger_gpio)
+    trigger_gpio                             0x200005dc   Data           4  ate_board_430.o(.bss.trigger_gpio)
+    [Anonymous Symbol]                       0x200005e0   Section        0  ate_board_430.o(.bss.trigger_pin)
+    trigger_pin                              0x200005e0   Data           1  ate_board_430.o(.bss.trigger_pin)
+    STACK                                    0x200005e8   Section     1024  startup_py32f430xx.o(STACK)
+
+    Global Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    BuildAttributes$$THM_ISAv4$E$P$D$K$B$S$7EM$8M$VFPi5$EXTD16$VFPS$VFMA$PE$A:L22UL41UL21$X:L11$S22US41US21$IEEE1$IW$USESV6$~STKCKD$USESV7$~SHL$OTIME$EBA8$MICROLIB$REQ8$PRES8$EABIv2 0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    __cpp_initialize__aeabi_                  - Undefined Weak Reference
+    __cxa_finalize                            - Undefined Weak Reference
+    __decompress                              - Undefined Weak Reference
+    _clock_init                               - Undefined Weak Reference
+    _microlib_exit                            - Undefined Weak Reference
+    __Vectors_Size                           0x000001a0   Number         0  startup_py32f430xx.o ABSOLUTE
+    __Vectors                                0x08000000   Data           4  startup_py32f430xx.o(RESET)
+    __Vectors_End                            0x080001a0   Data           0  startup_py32f430xx.o(RESET)
+    __main                                   0x080001a1   Thumb Code     0  entry.o(.ARM.Collect$$$$00000000)
+    _main_stk                                0x080001a1   Thumb Code     0  entry2.o(.ARM.Collect$$$$00000001)
+    _main_scatterload                        0x080001a5   Thumb Code     0  entry5.o(.ARM.Collect$$$$00000004)
+    __main_after_scatterload                 0x080001a9   Thumb Code     0  entry5.o(.ARM.Collect$$$$00000004)
+    _main_clock                              0x080001a9   Thumb Code     0  entry7b.o(.ARM.Collect$$$$00000008)
+    _main_cpp_init                           0x080001a9   Thumb Code     0  entry8b.o(.ARM.Collect$$$$0000000A)
+    _main_init                               0x080001a9   Thumb Code     0  entry9a.o(.ARM.Collect$$$$0000000B)
+    __rt_final_cpp                           0x080001b1   Thumb Code     0  entry10a.o(.ARM.Collect$$$$0000000D)
+    __rt_final_exit                          0x080001b1   Thumb Code     0  entry11a.o(.ARM.Collect$$$$0000000F)
+    Reset_Handler                            0x080001b5   Thumb Code     8  startup_py32f430xx.o(.text)
+    NMI_Handler                              0x080001bd   Thumb Code     2  startup_py32f430xx.o(.text)
+    SVC_Handler                              0x080001c9   Thumb Code     2  startup_py32f430xx.o(.text)
+    DebugMon_Handler                         0x080001cb   Thumb Code     2  startup_py32f430xx.o(.text)
+    PendSV_Handler                           0x080001cd   Thumb Code     2  startup_py32f430xx.o(.text)
+    SysTick_Handler                          0x080001cf   Thumb Code     2  startup_py32f430xx.o(.text)
+    ADC1_IRQHandler                          0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    ADC2_IRQHandler                          0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    ADC3_IRQHandler                          0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    COMP1_IRQHandler                         0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    COMP2_IRQHandler                         0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    COMP3_IRQHandler                         0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    COMP4_IRQHandler                         0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    COMP5_IRQHandler                         0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    COMP6_IRQHandler                         0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    DAC12_IRQHandler                         0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    DISP_IRQHandler                          0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    DMA1_Channel1_IRQHandler                 0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    DMA1_Channel2_IRQHandler                 0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    DMA1_Channel3_IRQHandler                 0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    DMA1_Channel4_IRQHandler                 0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    DMA1_Channel5_IRQHandler                 0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    DMA1_Channel6_IRQHandler                 0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    DMA1_Channel7_IRQHandler                 0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    DMA2_Channel1_IRQHandler                 0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    DMA2_Channel2_IRQHandler                 0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    DMA2_Channel3_IRQHandler                 0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    DMA2_Channel4_IRQHandler                 0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    DMA2_Channel5_IRQHandler                 0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    DMA2_Channel6_IRQHandler                 0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    DMA2_Channel7_IRQHandler                 0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    EPWM1_IRQHandler                         0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    EPWM1_TZ_IRQHandler                      0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    EPWM2_IRQHandler                         0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    EPWM2_TZ_IRQHandler                      0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    EPWM3_IRQHandler                         0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    EPWM3_TZ_IRQHandler                      0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    EPWM4_IRQHandler                         0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    EPWM4_TZ_IRQHandler                      0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    EPWM5_IRQHandler                         0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    EPWM5_TZ_IRQHandler                      0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    EPWM6_IRQHandler                         0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    EPWM6_TZ_IRQHandler                      0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    EXTI0_IRQHandler                         0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    EXTI15_10_IRQHandler                     0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    EXTI1_IRQHandler                         0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    EXTI2_IRQHandler                         0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    EXTI3_IRQHandler                         0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    EXTI4_IRQHandler                         0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    EXTI9_5_IRQHandler                       0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    FDCAN_INT0_IRQHandler                    0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    FDCAN_INT1_IRQHandler                    0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    FLASH_IRQHandler                         0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    FPU_IRQHandler                           0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    G2D_IRQHandler                           0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    I2C1_ER_IRQHandler                       0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    I2C1_EV_IRQHandler                       0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    I2C2_ER_IRQHandler                       0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    I2C2_EV_IRQHandler                       0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    ICACHE_IRQHandler                        0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    LPUART_IRQHandler                        0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    PSRAM_IRQHandler                         0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    PVD_IRQHandler                           0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    QSPI_IRQHandler                          0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    RCC_IRQHandler                           0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    RTC_Alarm_IRQHandler                     0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    SPI1_IRQHandler                          0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    SPI2_IRQHandler                          0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    TAMPER_IRQHandler                        0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    TIM1_BRK_IRQHandler                      0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    TIM1_CC_IRQHandler                       0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    TIM1_TRG_COM_IRQHandler                  0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    TIM1_UP_IRQHandler                       0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    TIM20_BRK_IRQHandler                     0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    TIM20_CC_IRQHandler                      0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    TIM20_TRG_COM_IRQHandler                 0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    TIM20_UP_IRQHandler                      0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    TIM3_IRQHandler                          0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    TIM4_IRQHandler                          0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    TIM5_IRQHandler                          0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    TIM6_IRQHandler                          0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    TIM7_IRQHandler                          0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    TIM8_BRK_IRQHandler                      0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    TIM8_TRG_COM_IRQHandler                  0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    TIM8_UP_IRQHandler                       0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    UART1_IRQHandler                         0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    UART2_IRQHandler                         0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    UART3_IRQHandler                         0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    USART1_IRQHandler                        0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    WWDG_IRQHandler                          0x080001d1   Thumb Code     0  startup_py32f430xx.o(.text)
+    __scatterload                            0x080001dd   Thumb Code    28  init.o(.text)
+    __scatterload_rt2                        0x080001dd   Thumb Code     0  init.o(.text)
+    ATE430_BkpRun                            0x08000201   Thumb Code   354  ate_bkp_430.o(.text.ATE430_BkpRun)
+    ATE430_Cp1Clock                          0x08000365   Thumb Code   172  ate_cp1_clock_430.o(.text.ATE430_Cp1Clock)
+    ATE430_Cp1Flash                          0x08000411   Thumb Code   648  ate_flash_430.o(.text.ATE430_Cp1Flash)
+    ATE430_Cp1PowerEarlyBoot                 0x08000699   Thumb Code   806  ate_power_430.o(.text.ATE430_Cp1PowerEarlyBoot)
+    ATE430_Cp1PowerRun                       0x080009c1   Thumb Code  3418  ate_power_430.o(.text.ATE430_Cp1PowerRun)
+    ATE430_Cp1PvdRun                         0x0800171d   Thumb Code   606  ate_pvd_cp1_430.o(.text.ATE430_Cp1PvdRun)
+    ATE430_DiagBoot                          0x0800197d   Thumb Code    34  ate_diag_430.o(.text.ATE430_DiagBoot)
+    ATE430_DiagFail                          0x080019a1   Thumb Code    56  ate_diag_430.o(.text.ATE430_DiagFail)
+    ATE430_DiagMark                          0x080019d9   Thumb Code    60  ate_diag_430.o(.text.ATE430_DiagMark)
+    ATE430_DiagRead                          0x08001a15   Thumb Code    12  ate_diag_430.o(.text.ATE430_DiagRead)
+    ATE430_DiagStage                         0x08001a21   Thumb Code    60  ate_diag_430.o(.text.ATE430_DiagStage)
+    ATE430_IwdgEarlyBoot                     0x08001a5d   Thumb Code   996  ate_iwdg_430.o(.text.ATE430_IwdgEarlyBoot)
+    ATE430_IwdgHold                          0x08001e41   Thumb Code    90  ate_iwdg_430.o(.text.ATE430_IwdgHold)
+    ATE430_IwdgRun                           0x08001e9d   Thumb Code   272  ate_iwdg_430.o(.text.ATE430_IwdgRun)
+    ATE430_LsiReceiveTick                    0x08001fad   Thumb Code     2  ate_lsi_430.o(.text.ATE430_LsiReceiveTick)
+    ATE430_LsiRun                            0x08001fb1   Thumb Code  1300  ate_lsi_430.o(.text.ATE430_LsiRun)
+    ATE430_PowerRunClock                     0x080024c5   Thumb Code   104  ate_cp1_clock_430.o(.text.ATE430_PowerRunClock)
+    ATE430_RecordCoreError                   0x0800252d   Thumb Code    70  ate_board_430.o(.text.ATE430_RecordCoreError)
+    ATE430_RefreshReceiveTimer               0x08002575   Thumb Code   150  ate_board_430.o(.text.ATE430_RefreshReceiveTimer)
+    ATE430_ResultPinReserved                 0x0800260d   Thumb Code    32  ate_result_430.o(.text.ATE430_ResultPinReserved)
+    ATE430_ResultPublishIwdgHardware         0x0800262d   Thumb Code     6  ate_result_430.o(.text.ATE430_ResultPublishIwdgHardware)
+    ATE430_ResultPublishPass                 0x08002635   Thumb Code     6  ate_result_430.o(.text.ATE430_ResultPublishPass)
+    ATE430_ResultTriggerAllowed              0x0800263d   Thumb Code    20  ate_result_430.o(.text.ATE430_ResultTriggerAllowed)
+    ATE430_ResultWakeAllowed                 0x08002651   Thumb Code    22  ate_result_430.o(.text.ATE430_ResultWakeAllowed)
+    ATE430_RtcRun                            0x08002669   Thumb Code   612  ate_rtc_430.o(.text.ATE430_RtcRun)
+    ATE430_WaitRegister                      0x080028cd   Thumb Code   138  ate_diag_430.o(.text.ATE430_WaitRegister)
+    ATE_PlatformApplyPinGroup                0x08002959   Thumb Code     2  ate_dispatch_430.o(.text.ATE_PlatformApplyPinGroup)
+    ATE_PlatformInitialize                   0x0800295d   Thumb Code   340  ate_board_430.o(.text.ATE_PlatformInitialize)
+    ATE_PlatformPinProfile                   0x08002ab1   Thumb Code    10  ate_config_430.o(.text.ATE_PlatformPinProfile)
+    ATE_PlatformReadWord                     0x08002abd   Thumb Code    84  ate_config_430.o(.text.ATE_PlatformReadWord)
+    ATE_PlatformReceiveByte                  0x08002b11   Thumb Code   392  ate_board_430.o(.text.ATE_PlatformReceiveByte)
+    ATE_PlatformRunLegacyCase                0x08002c99   Thumb Code   246  ate_dispatch_430.o(.text.ATE_PlatformRunLegacyCase)
+    ATE_PlatformSetClock                     0x08002d91   Thumb Code   420  ate_board_430.o(.text.ATE_PlatformSetClock)
+    ATE_PlatformSetStatus                    0x08002f35   Thumb Code    98  ate_board_430.o(.text.ATE_PlatformSetStatus)
+    ATE_PlatformWaitHandshake                0x08002f99   Thumb Code    88  ate_board_430.o(.text.ATE_PlatformWaitHandshake)
+    ATE_ReceiveByte                          0x08002ff1   Thumb Code    62  ate_core.o(.text.ATE_ReceiveByte)
+    ATE_ReceiverReset                        0x08003031   Thumb Code    10  ate_receiver.o(.text.ATE_ReceiverReset)
+    ATE_ReceiverSample                       0x0800303d   Thumb Code    96  ate_receiver.o(.text.ATE_ReceiverSample)
+    ATE_RunVerification                      0x0800309d   Thumb Code  1450  ate_core.o(.text.ATE_RunVerification)
+    ATE_TimerReload                          0x08003649   Thumb Code    22  ate_core.o(.text.ATE_TimerReload)
+    BusFault_Handler                         0x08003661   Thumb Code    22  ate_diag_430.o(.text.HardFault_Handler)
+    HardFault_Handler                        0x08003661   Thumb Code    22  ate_diag_430.o(.text.HardFault_Handler)
+    MemManage_Handler                        0x08003661   Thumb Code    22  ate_diag_430.o(.text.HardFault_Handler)
+    SecureFault_Handler                      0x08003661   Thumb Code    22  ate_diag_430.o(.text.HardFault_Handler)
+    UsageFault_Handler                       0x08003661   Thumb Code    22  ate_diag_430.o(.text.HardFault_Handler)
+    LPTIM_IRQHandler                         0x0800367d   Thumb Code    92  ate_power_430.o(.text.LPTIM_IRQHandler)
+    RTC_IRQHandler                           0x080036d9   Thumb Code   146  ate_rtc_430.o(.text.RTC_IRQHandler)
+    SystemCoreClockUpdate                    0x0800376d   Thumb Code   142  ate_board_430.o(.text.SystemCoreClockUpdate)
+    SystemInit                               0x080037fd   Thumb Code   110  ate_board_430.o(.text.SystemInit)
+    TIM2_IRQHandler                          0x0800386d   Thumb Code   110  ate_board_430.o(.text.TIM2_IRQHandler)
+    TIM8_CC_IRQHandler                       0x080038dd   Thumb Code    18  ate_lsi_430.o(.text.TIM8_CC_IRQHandler)
+    main                                     0x08004d81   Thumb Code    76  main.o(.text.main)
+    __scatterload_copy                       0x0800663d   Thumb Code    14  handlers.o(i.__scatterload_copy)
+    __scatterload_null                       0x0800664b   Thumb Code     2  handlers.o(i.__scatterload_null)
+    __scatterload_zeroinit                   0x0800664d   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
+    Region$$Table$$Base                      0x08006954   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x08006974   Number         0  anon$$obj.o(Region$$Table)
+    g_ate430_diag_word                       0x20000000   Data           4  ate_diag_430.o(.bss.ate_diag_430)
+    SystemCoreClock                          0x20000004   Data           4  ate_board_430.o(.data.ate_clock_430)
+    g_ate_diag                               0x20000010   Data         956  ate_core.o(.bss.g_ate_diag)
+    g_ate_receiver                           0x200003cc   Data           3  ate_receiver.o(.bss.g_ate_receiver)
+    __initial_sp                             0x200009e8   Data           0  startup_py32f430xx.o(STACK)
+
+
+
+==============================================================================
+
+Memory Map of the image
+
+  Image Entry point : 0x080001b5
+
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00006978, Max: 0x00020000, ABSOLUTE)
+
+    Execution Region ER_IROM1 (Base: 0x08000000, Size: 0x00006974, Max: 0x00020000, ABSOLUTE)
+
+    Base Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x08000000   0x000001a0   Data   RO            3    RESET               startup_py32f430xx.o
+    0x080001a0   0x00000000   Code   RO          455  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
+    0x080001a0   0x00000004   Code   RO          458    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
+    0x080001a4   0x00000004   Code   RO          461    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
+    0x080001a8   0x00000000   Code   RO          463    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
+    0x080001a8   0x00000000   Code   RO          465    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
+    0x080001a8   0x00000008   Code   RO          466    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
+    0x080001b0   0x00000000   Code   RO          468    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
+    0x080001b0   0x00000000   Code   RO          470    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
+    0x080001b0   0x00000004   Code   RO          459    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
+    0x080001b4   0x00000028   Code   RO            4  * .text               startup_py32f430xx.o
+    0x080001dc   0x00000024   Code   RO          472    .text               mc_w.l(init.o)
+    0x08000200   0x00000162   Code   RO          168    .text.ATE430_BkpRun  ate_bkp_430.o
+    0x08000362   0x00000002   PAD
+    0x08000364   0x000000ac   Code   RO          306    .text.ATE430_Cp1Clock  ate_cp1_clock_430.o
+    0x08000410   0x00000288   Code   RO          325    .text.ATE430_Cp1Flash  ate_flash_430.o
+    0x08000698   0x00000326   Code   RO          343    .text.ATE430_Cp1PowerEarlyBoot  ate_power_430.o
+    0x080009be   0x00000002   PAD
+    0x080009c0   0x00000d5a   Code   RO          357    .text.ATE430_Cp1PowerRun  ate_power_430.o
+    0x0800171a   0x00000002   PAD
+    0x0800171c   0x0000025e   Code   RO          405    .text.ATE430_Cp1PvdRun  ate_pvd_cp1_430.o
+    0x0800197a   0x00000002   PAD
+    0x0800197c   0x00000022   Code   RO          104    .text.ATE430_DiagBoot  ate_diag_430.o
+    0x0800199e   0x00000002   PAD
+    0x080019a0   0x00000038   Code   RO          110    .text.ATE430_DiagFail  ate_diag_430.o
+    0x080019d8   0x0000003c   Code   RO          106    .text.ATE430_DiagMark  ate_diag_430.o
+    0x08001a14   0x0000000c   Code   RO          112    .text.ATE430_DiagRead  ate_diag_430.o
+    0x08001a20   0x0000003c   Code   RO          108    .text.ATE430_DiagStage  ate_diag_430.o
+    0x08001a5c   0x000003e4   Code   RO          254    .text.ATE430_IwdgEarlyBoot  ate_iwdg_430.o
+    0x08001e40   0x0000005a   Code   RO          266    .text.ATE430_IwdgHold  ate_iwdg_430.o
+    0x08001e9a   0x00000002   PAD
+    0x08001e9c   0x00000110   Code   RO          242    .text.ATE430_IwdgRun  ate_iwdg_430.o
+    0x08001fac   0x00000002   Code   RO          289    .text.ATE430_LsiReceiveTick  ate_lsi_430.o
+    0x08001fae   0x00000002   PAD
+    0x08001fb0   0x00000514   Code   RO          293    .text.ATE430_LsiRun  ate_lsi_430.o
+    0x080024c4   0x00000068   Code   RO          310    .text.ATE430_PowerRunClock  ate_cp1_clock_430.o
+    0x0800252c   0x00000046   Code   RO           28    .text.ATE430_RecordCoreError  ate_board_430.o
+    0x08002572   0x00000002   PAD
+    0x08002574   0x00000096   Code   RO           30    .text.ATE430_RefreshReceiveTimer  ate_board_430.o
+    0x0800260a   0x00000002   PAD
+    0x0800260c   0x00000020   Code   RO          147    .text.ATE430_ResultPinReserved  ate_result_430.o
+    0x0800262c   0x00000006   Code   RO          155    .text.ATE430_ResultPublishIwdgHardware  ate_result_430.o
+    0x08002632   0x00000002   PAD
+    0x08002634   0x00000006   Code   RO          151    .text.ATE430_ResultPublishPass  ate_result_430.o
+    0x0800263a   0x00000002   PAD
+    0x0800263c   0x00000014   Code   RO          145    .text.ATE430_ResultTriggerAllowed  ate_result_430.o
+    0x08002650   0x00000016   Code   RO          149    .text.ATE430_ResultWakeAllowed  ate_result_430.o
+    0x08002666   0x00000002   PAD
+    0x08002668   0x00000264   Code   RO          206    .text.ATE430_RtcRun  ate_rtc_430.o
+    0x080028cc   0x0000008a   Code   RO          114    .text.ATE430_WaitRegister  ate_diag_430.o
+    0x08002956   0x00000002   PAD
+    0x08002958   0x00000002   Code   RO          130    .text.ATE_PlatformApplyPinGroup  ate_dispatch_430.o
+    0x0800295a   0x00000002   PAD
+    0x0800295c   0x00000154   Code   RO           38    .text.ATE_PlatformInitialize  ate_board_430.o
+    0x08002ab0   0x0000000a   Code   RO           86    .text.ATE_PlatformPinProfile  ate_config_430.o
+    0x08002aba   0x00000002   PAD
+    0x08002abc   0x00000054   Code   RO           90    .text.ATE_PlatformReadWord  ate_config_430.o
+    0x08002b10   0x00000188   Code   RO           52    .text.ATE_PlatformReceiveByte  ate_board_430.o
+    0x08002c98   0x000000f6   Code   RO          132    .text.ATE_PlatformRunLegacyCase  ate_dispatch_430.o
+    0x08002d8e   0x00000002   PAD
+    0x08002d90   0x000001a4   Code   RO           36    .text.ATE_PlatformSetClock  ate_board_430.o
+    0x08002f34   0x00000062   Code   RO           58    .text.ATE_PlatformSetStatus  ate_board_430.o
+    0x08002f96   0x00000002   PAD
+    0x08002f98   0x00000058   Code   RO           46    .text.ATE_PlatformWaitHandshake  ate_board_430.o
+    0x08002ff0   0x0000003e   Code   RO          440    .text.ATE_ReceiveByte  ate_core.o
+    0x0800302e   0x00000002   PAD
+    0x08003030   0x0000000a   Code   RO          418    .text.ATE_ReceiverReset  ate_receiver.o
+    0x0800303a   0x00000002   PAD
+    0x0800303c   0x00000060   Code   RO          420    .text.ATE_ReceiverSample  ate_receiver.o
+    0x0800309c   0x000005aa   Code   RO          442    .text.ATE_RunVerification  ate_core.o
+    0x08003646   0x00000002   PAD
+    0x08003648   0x00000016   Code   RO          438    .text.ATE_TimerReload  ate_core.o
+    0x0800365e   0x00000002   PAD
+    0x08003660   0x0000001c   Code   RO          116    .text.HardFault_Handler  ate_diag_430.o
+    0x0800367c   0x0000005c   Code   RO          353    .text.LPTIM_IRQHandler  ate_power_430.o
+    0x080036d8   0x00000092   Code   RO          198    .text.RTC_IRQHandler  ate_rtc_430.o
+    0x0800376a   0x00000002   PAD
+    0x0800376c   0x0000008e   Code   RO           26    .text.SystemCoreClockUpdate  ate_board_430.o
+    0x080037fa   0x00000002   PAD
+    0x080037fc   0x0000006e   Code   RO           24    .text.SystemInit    ate_board_430.o
+    0x0800386a   0x00000002   PAD
+    0x0800386c   0x0000006e   Code   RO           56    .text.TIM2_IRQHandler  ate_board_430.o
+    0x080038da   0x00000002   PAD
+    0x080038dc   0x00000012   Code   RO          291    .text.TIM8_CC_IRQHandler  ate_lsi_430.o
+    0x080038ee   0x00000002   PAD
+    0x080038f0   0x00000036   Code   RO           34    .text.__NVIC_ClearPendingIRQ  ate_board_430.o
+    0x08003926   0x00000002   PAD
+    0x08003928   0x00000036   Code   RO          222    .text.__NVIC_ClearPendingIRQ  ate_rtc_430.o
+    0x0800395e   0x00000002   PAD
+    0x08003960   0x00000036   Code   RO          276    .text.__NVIC_ClearPendingIRQ  ate_iwdg_430.o
+    0x08003996   0x00000002   PAD
+    0x08003998   0x00000036   Code   RO          373    .text.__NVIC_ClearPendingIRQ  ate_power_430.o
+    0x080039ce   0x00000002   PAD
+    0x080039d0   0x0000003e   Code   RO           40    .text.__NVIC_DisableIRQ  ate_board_430.o
+    0x08003a0e   0x00000002   PAD
+    0x08003a10   0x0000003e   Code   RO          184    .text.__NVIC_DisableIRQ  ate_bkp_430.o
+    0x08003a4e   0x00000002   PAD
+    0x08003a50   0x0000003e   Code   RO          200    .text.__NVIC_DisableIRQ  ate_rtc_430.o
+    0x08003a8e   0x00000002   PAD
+    0x08003a90   0x0000003e   Code   RO          274    .text.__NVIC_DisableIRQ  ate_iwdg_430.o
+    0x08003ace   0x00000002   PAD
+    0x08003ad0   0x0000003e   Code   RO          312    .text.__NVIC_DisableIRQ  ate_cp1_clock_430.o
+    0x08003b0e   0x00000002   PAD
+    0x08003b10   0x0000003e   Code   RO          371    .text.__NVIC_DisableIRQ  ate_power_430.o
+    0x08003b4e   0x00000002   PAD
+    0x08003b50   0x00000036   Code   RO           44    .text.__NVIC_EnableIRQ  ate_board_430.o
+    0x08003b86   0x00000002   PAD
+    0x08003b88   0x00000036   Code   RO          226    .text.__NVIC_EnableIRQ  ate_rtc_430.o
+    0x08003bbe   0x00000002   PAD
+    0x08003bc0   0x00000036   Code   RO          385    .text.__NVIC_EnableIRQ  ate_power_430.o
+    0x08003bf6   0x00000002   PAD
+    0x08003bf8   0x0000004c   Code   RO          387    .text.__NVIC_GetEnableIRQ  ate_power_430.o
+    0x08003c44   0x0000004c   Code   RO          389    .text.__NVIC_GetPendingIRQ  ate_power_430.o
+    0x08003c90   0x0000004a   Code   RO           42    .text.__NVIC_SetPriority  ate_board_430.o
+    0x08003cda   0x00000002   PAD
+    0x08003cdc   0x0000004a   Code   RO          224    .text.__NVIC_SetPriority  ate_rtc_430.o
+    0x08003d26   0x00000002   PAD
+    0x08003d28   0x0000004a   Code   RO          383    .text.__NVIC_SetPriority  ate_power_430.o
+    0x08003d72   0x00000002   PAD
+    0x08003d74   0x0000016e   Code   RO          369    .text.apply_peripheral_clocks  ate_power_430.o
+    0x08003ee2   0x00000002   PAD
+    0x08003ee4   0x000000b8   Code   RO          246    .text.arm_reset     ate_iwdg_430.o
+    0x08003f9c   0x0000009c   Code   RO          248    .text.backup_access  ate_iwdg_430.o
+    0x08004038   0x00000034   Code   RO          351    .text.backup_access  ate_power_430.o
+    0x0800406c   0x000000c2   Code   RO          262    .text.backup_clock  ate_iwdg_430.o
+    0x0800412e   0x00000002   PAD
+    0x08004130   0x00000044   Code   RO          264    .text.clear_reset_flags  ate_iwdg_430.o
+    0x08004174   0x0000007e   Code   RO          268    .text.clock_on      ate_iwdg_430.o
+    0x080041f2   0x00000002   PAD
+    0x080041f4   0x00000074   Code   RO          176    .text.compare_words  ate_bkp_430.o
+    0x08004268   0x00000066   Code   RO          204    .text.control       ate_rtc_430.o
+    0x080042ce   0x00000002   PAD
+    0x080042d0   0x00000080   Code   RO           50    .text.delay_100us   ate_board_430.o
+    0x08004350   0x0000021c   Code   RO           60    .text.diagnostic_test  ate_board_430.o
+    0x0800456c   0x00000026   Code   RO          214    .text.disable_events  ate_rtc_430.o
+    0x08004592   0x00000002   PAD
+    0x08004594   0x000001fa   Code   RO          174    .text.establish_rtc_access  ate_bkp_430.o
+    0x0800478e   0x00000002   PAD
+    0x08004790   0x00000068   Code   RO          220    .text.expired       ate_rtc_430.o
+    0x080047f8   0x00000014   Code   RO          260    .text.feed          ate_iwdg_430.o
+    0x0800480c   0x000000b8   Code   RO          327    .text.finish_operation  ate_flash_430.o
+    0x080048c4   0x0000000a   Code   RO          377    .text.gpio_wake_time_edge  ate_power_430.o
+    0x080048ce   0x00000002   PAD
+    0x080048d0   0x00000006   Code   RO          379    .text.gpio_wake_time_hold  ate_power_430.o
+    0x080048d6   0x00000002   PAD
+    0x080048d8   0x0000006e   Code   RO          365    .text.gpio_wake_time_prepare  ate_power_430.o
+    0x08004946   0x00000002   PAD
+    0x08004948   0x00000108   Code   RO          381    .text.lptim_enable_settle  ate_power_430.o
+    0x08004a50   0x000001ea   Code   RO          367    .text.lptim_wake_prepare  ate_power_430.o
+    0x08004c3a   0x00000002   PAD
+    0x08004c3c   0x000000e0   Code   RO          375    .text.lptim_wake_sleep  ate_power_430.o
+    0x08004d1c   0x00000062   Code   RO          355    .text.lptim_wake_stop  ate_power_430.o
+    0x08004d7e   0x00000002   PAD
+    0x08004d80   0x0000004c   Code   RO           11    .text.main          main.o
+    0x08004dcc   0x0000005e   Code   RO           54    .text.mark_receive_wait  ate_board_430.o
+    0x08004e2a   0x00000002   PAD
+    0x08004e2c   0x0000004e   Code   RO          250    .text.marker_write  ate_iwdg_430.o
+    0x08004e7a   0x00000002   PAD
+    0x08004e7c   0x00000084   Code   RO          170    .text.open_backup_access  ate_bkp_430.o
+    0x08004f00   0x00000224   Code   RO          308    .text.pll_clock     ate_cp1_clock_430.o
+    0x08005124   0x0000045e   Code   RO          210    .text.prepare_source  ate_rtc_430.o
+    0x08005582   0x00000002   PAD
+    0x08005584   0x0000026a   Code   RO          252    .text.program_mode  ate_iwdg_430.o
+    0x080057ee   0x00000002   PAD
+    0x080057f0   0x000000dc   Code   RO          153    .text.publish       ate_result_430.o
+    0x080058cc   0x0000015a   Code   RO          363    .text.quiet_peripherals  ate_power_430.o
+    0x08005a26   0x00000002   PAD
+    0x08005a28   0x00000038   Code   RO          180    .text.read_register  ate_bkp_430.o
+    0x08005a60   0x00000038   Code   RO          202    .text.read_register  ate_rtc_430.o
+    0x08005a98   0x00000010   Code   RO          244    .text.read_register  ate_iwdg_430.o
+    0x08005aa8   0x0000003c   Code   RO          359    .text.receive_number  ate_power_430.o
+    0x08005ae4   0x00000014   Code   RO          256    .text.recovery_window  ate_iwdg_430.o
+    0x08005af8   0x0000007e   Code   RO          172    .text.reset_backup_domain  ate_bkp_430.o
+    0x08005b76   0x00000002   PAD
+    0x08005b78   0x00000042   Code   RO          349    .text.rtc_counter   ate_power_430.o
+    0x08005bba   0x00000002   PAD
+    0x08005bbc   0x000001f4   Code   RO          361    .text.rtc_prepare   ate_power_430.o
+    0x08005db0   0x000002c2   Code   RO          212    .text.run_event     ate_rtc_430.o
+    0x08006072   0x00000002   PAD
+    0x08006074   0x00000068   Code   RO          218    .text.synchronize   ate_rtc_430.o
+    0x080060dc   0x00000042   Code   RO           32    .text.timer_clock_hz  ate_board_430.o
+    0x0800611e   0x00000002   PAD
+    0x08006120   0x0000001e   Code   RO           48    .text.trigger_level  ate_board_430.o
+    0x0800613e   0x00000002   PAD
+    0x08006140   0x00000084   Code   RO          182    .text.wait_bits     ate_bkp_430.o
+    0x080061c4   0x000000b0   Code   RO          216    .text.wait_bits     ate_rtc_430.o
+    0x08006274   0x0000009a   Code   RO          272    .text.wait_bits     ate_iwdg_430.o
+    0x0800630e   0x00000002   PAD
+    0x08006310   0x00000076   Code   RO          347    .text.wait_bits     ate_power_430.o
+    0x08006386   0x00000002   PAD
+    0x08006388   0x00000120   Code   RO          345    .text.watchdog      ate_power_430.o
+    0x080064a8   0x00000140   Code   RO          270    .text.watchdog_config  ate_iwdg_430.o
+    0x080065e8   0x0000001c   Code   RO          178    .text.write_register  ate_bkp_430.o
+    0x08006604   0x0000001c   Code   RO          208    .text.write_register  ate_rtc_430.o
+    0x08006620   0x0000001c   Code   RO          258    .text.write_register  ate_iwdg_430.o
+    0x0800663c   0x0000000e   Code   RO          476    i.__scatterload_copy  mc_w.l(handlers.o)
+    0x0800664a   0x00000002   Code   RO          477    i.__scatterload_null  mc_w.l(handlers.o)
+    0x0800664c   0x0000000e   Code   RO          478    i.__scatterload_zeroinit  mc_w.l(handlers.o)
+    0x0800665a   0x00000002   PAD
+    0x0800665c   0x00000010   Data   RO           71    .rodata.ATE_PlatformSetClock.trim_address  ate_board_430.o
+    0x0800666c   0x00000010   Data   RO           70    .rodata.SystemCoreClockUpdate.ahb_shift  ate_board_430.o
+    0x0800667c   0x00000010   Data   RO           69    .rodata.SystemCoreClockUpdate.hsi_frequency  ate_board_430.o
+    0x0800668c   0x00000038   Data   RO          393    .rodata.apply_peripheral_clocks.gates  ate_power_430.o
+    0x080066c4   0x00000014   Data   RO          186    .rodata.backup_words  ate_bkp_430.o
+    0x080066d8   0x00000200   Data   RO          329    .rodata.flash_data  ate_flash_430.o
+    0x080068d8   0x0000007c   Data   RO           92    .rodata.profile     ate_config_430.o
+    0x08006954   0x00000020   Data   RO          474    Region$$Table       anon$$obj.o
+
+
+    Execution Region RW_ATE_DIAG (Base: 0x20000000, Size: 0x00000004, Max: 0x00000004, ABSOLUTE, UNINIT)
+
+    Base Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x20000000   0x00000004   Zero   RW          118    .bss.ate_diag_430   ate_diag_430.o
+
+
+    Execution Region RW_IRAM1_HEAD (Base: 0x20000004, Size: 0x00000004, Max: 0x00000004, ABSOLUTE)
+
+    Base Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x20000004   0x00000004   Data   RW           68    .data.ate_clock_430  ate_board_430.o
+
+
+    Execution Region RW_IRAM1 (Base: 0x20000008, Size: 0x000009e0, Max: 0x0000bff8, ABSOLUTE)
+
+    Base Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x20000008   0x00000001   Zero   RW          228    .bss.event_armed    ate_rtc_430.o
+    0x20000009   0x00000003   PAD
+    0x2000000c   0x00000004   Zero   RW          229    .bss.expected_event  ate_rtc_430.o
+    0x20000010   0x000003bc   Zero   RW          444    .bss.g_ate_diag     ate_core.o
+    0x200003cc   0x00000003   Zero   RW          422    .bss.g_ate_receiver  ate_receiver.o
+    0x200003cf   0x00000001   Zero   RW          391    .bss.lptim_wake_armed  ate_power_430.o
+    0x200003d0   0x00000001   Zero   RW          392    .bss.lptim_wake_seen  ate_power_430.o
+    0x200003d1   0x00000003   PAD
+    0x200003d4   0x00000200   Zero   RW          330    .bss.rww_expected   ate_flash_430.o
+    0x200005d4   0x00000004   Zero   RW          331    .bss.rww_index      ate_flash_430.o
+    0x200005d8   0x00000004   Zero   RW          230    .bss.seen_event     ate_rtc_430.o
+    0x200005dc   0x00000004   Zero   RW           72    .bss.trigger_gpio   ate_board_430.o
+    0x200005e0   0x00000001   Zero   RW           73    .bss.trigger_pin    ate_board_430.o
+    0x200005e1   0x00000007   PAD
+    0x200005e8   0x00000400   Zero   RW            1    STACK               startup_py32f430xx.o
+
+
+==============================================================================
+
+Image component sizes
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
+
+      1512          0         20          0          0       6867   ate_bkp_430.o
+      3022        482         48          4          5      12234   ate_board_430.o
+        94          0        124          0          0       2224   ate_config_430.o
+      1534         10          0          0        956       7692   ate_core.o
+       886          0          0          0          0       6448   ate_cp1_clock_430.o
+       388          4          0          0          4       4831   ate_diag_430.o
+       248         16          0          0          0       1733   ate_dispatch_430.o
+       832          0        512          0        516       6270   ate_flash_430.o
+      3456          0          0          0          0       9865   ate_iwdg_430.o
+      1320          0          0          0          0       9376   ate_lsi_430.o
+      7710          0         56          0          2      16248   ate_power_430.o
+       606          0          0          0          0       6860   ate_pvd_cp1_430.o
+       106          6          0          0          3       1539   ate_receiver.o
+       306          0          0          0          0       3764   ate_result_430.o
+      3434          0          0          0          9      10689   ate_rtc_430.o
+        76          0          0          0          0       1216   main.o
+        40         10        416          0       1024        936   startup_py32f430xx.o
+
+    ----------------------------------------------------------------------
+     25700        528       1208          4       2532     108792   Object Totals
+         0          0         32          0          0          0   (incl. Generated)
+       130          0          0          0         13          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Member Name
+
+         0          0          0          0          0          0   entry.o
+         0          0          0          0          0          0   entry10a.o
+         0          0          0          0          0          0   entry11a.o
+         8          4          0          0          0          0   entry2.o
+         4          0          0          0          0          0   entry5.o
+         0          0          0          0          0          0   entry7b.o
+         0          0          0          0          0          0   entry8b.o
+         8          4          0          0          0          0   entry9a.o
+        30          0          0          0          0          0   handlers.o
+        36          8          0          0          0         68   init.o
+
+    ----------------------------------------------------------------------
+        88         16          0          0          0         68   Library Totals
+         2          0          0          0          0          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Name
+
+        86         16          0          0          0         68   mc_w.l
+
+    ----------------------------------------------------------------------
+        88         16          0          0          0         68   Library Totals
+
+    ----------------------------------------------------------------------
+
+==============================================================================
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
+
+     25788        544       1208          4       2532     108764   Grand Totals
+     25788        544       1208          4       2532     108764   ELF Image Totals
+     25788        544       1208          4          0          0   ROM Totals
+
+==============================================================================
+
+    Total RO  Size (Code + RO Data)                26996 (  26.36kB)
+    Total RW  Size (RW Data + ZI Data)              2536 (   2.48kB)
+    Total ROM Size (Code + RO Data + RW Data)      27000 (  26.37kB)
+
+==============================================================================
+

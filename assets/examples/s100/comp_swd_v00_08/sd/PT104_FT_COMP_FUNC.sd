@@ -1,0 +1,313 @@
+HEAD[PIN_NAME]:
+    PC2, PC1, PC0, PA0, PA1, PA5, PA4, PD5, PC4, PB0, PD1;
+END_HEAD;
+
+@@PATTERN_DEFINE
+
+// PIN 1                  PPPPPPPPPPP
+// PIN 2                  CCCAAAADCBD
+// PIN 3                  21001545401
+                    START:XXXXXXXXXXX;
+
+// CASE01  COMP1: PC2(+) / PC3(-)   STIM=PC2   OUT=PD1
+// PIN 1                  PPPPPPPPPPP
+// PIN 2                  CCCAAAADCBD
+// PIN 3                  21001545401
+                CASE01_ST:0XXXXXXXXXX;
+        CASE01_LOW_SETTLE:0XXXXXXXXXX; RPT 100;
+            CASE01_LOW_ST:0XXXXXXXXXL;
+                          0XXXXXXXXXL;
+            CASE01_LOW_SP:0XXXXXXXXXL;
+       CASE01_HIGH_SETTLE:1XXXXXXXXXX; RPT 100;
+           CASE01_HIGH_ST:1XXXXXXXXXH;
+                          1XXXXXXXXXH;
+           CASE01_HIGH_SP:1XXXXXXXXXH;
+                CASE01_SP:0XXXXXXXXXX;
+
+// CASE02  COMP1: PC1(+) / DAC1(-)   STIM=PC1   OUT=PD1
+// PIN 1                  PPPPPPPPPPP
+// PIN 2                  CCCAAAADCBD
+// PIN 3                  21001545401
+                CASE02_ST:X0XXXXXXXXX;
+        CASE02_LOW_SETTLE:X0XXXXXXXXX; RPT 100;
+            CASE02_LOW_ST:X0XXXXXXXXL;
+                          X0XXXXXXXXL;
+            CASE02_LOW_SP:X0XXXXXXXXL;
+       CASE02_HIGH_SETTLE:X1XXXXXXXXX; RPT 100;
+           CASE02_HIGH_ST:X1XXXXXXXXH;
+                          X1XXXXXXXXH;
+           CASE02_HIGH_SP:X1XXXXXXXXH;
+                CASE02_SP:X0XXXXXXXXX;
+
+// CASE03  COMP1: PC0(+) / DAC2(-)   STIM=PC0   OUT=PD1
+// PIN 1                  PPPPPPPPPPP
+// PIN 2                  CCCAAAADCBD
+// PIN 3                  21001545401
+                CASE03_ST:XX0XXXXXXXX;
+        CASE03_LOW_SETTLE:XX0XXXXXXXX; RPT 100;
+            CASE03_LOW_ST:XX0XXXXXXXL;
+                          XX0XXXXXXXL;
+            CASE03_LOW_SP:XX0XXXXXXXL;
+       CASE03_HIGH_SETTLE:XX1XXXXXXXX; RPT 100;
+           CASE03_HIGH_ST:XX1XXXXXXXH;
+                          XX1XXXXXXXH;
+           CASE03_HIGH_SP:XX1XXXXXXXH;
+                CASE03_SP:XX0XXXXXXXX;
+
+// CASE04  COMP1: OPA1(+) / PA0(-)   STIM=PC2   OUT=PD1
+// PIN 1                  PPPPPPPPPPP
+// PIN 2                  CCCAAAADCBD
+// PIN 3                  21001545401
+                CASE04_ST:0XXXXXXXXXX;
+        CASE04_LOW_SETTLE:0XXXXXXXXXX; RPT 100;
+            CASE04_LOW_ST:0XXXXXXXXXL;
+                          0XXXXXXXXXL;
+            CASE04_LOW_SP:0XXXXXXXXXL;
+       CASE04_HIGH_SETTLE:1XXXXXXXXXX; RPT 100;
+           CASE04_HIGH_ST:1XXXXXXXXXH;
+                          1XXXXXXXXXH;
+           CASE04_HIGH_SP:1XXXXXXXXXH;
+                CASE04_SP:0XXXXXXXXXX;
+
+// CASE05  COMP1: TS(+) / PA0(-)   STIM=PA0   OUT=PD1
+// PIN 1                  PPPPPPPPPPP
+// PIN 2                  CCCAAAADCBD
+// PIN 3                  21001545401
+                CASE05_ST:XXX0XXXXXXX;
+        CASE05_LOW_SETTLE:XXX0XXXXXXX; RPT 100;
+            CASE05_LOW_ST:XXX0XXXXXXH;
+                          XXX0XXXXXXH;
+            CASE05_LOW_SP:XXX0XXXXXXH;
+       CASE05_HIGH_SETTLE:XXX1XXXXXXX; RPT 100;
+           CASE05_HIGH_ST:XXX1XXXXXXL;
+                          XXX1XXXXXXL;
+           CASE05_HIGH_SP:XXX1XXXXXXL;
+                CASE05_SP:XXX0XXXXXXX;
+
+// CASE06  COMP2: PA1(+) / PA2(-)   STIM=PA1   OUT=PD1
+// PIN 1                  PPPPPPPPPPP
+// PIN 2                  CCCAAAADCBD
+// PIN 3                  21001545401
+                CASE06_ST:XXXX0XXXXXX;
+        CASE06_LOW_SETTLE:XXXX0XXXXXX; RPT 100;
+            CASE06_LOW_ST:XXXX0XXXXXL;
+                          XXXX0XXXXXL;
+            CASE06_LOW_SP:XXXX0XXXXXL;
+       CASE06_HIGH_SETTLE:XXXX1XXXXXX; RPT 100;
+           CASE06_HIGH_ST:XXXX1XXXXXH;
+                          XXXX1XXXXXH;
+           CASE06_HIGH_SP:XXXX1XXXXXH;
+                CASE06_SP:XXXX0XXXXXX;
+
+// CASE07  COMP2: OPA1(+) / DAC1(-)   STIM=PC2   OUT=PD1
+// PIN 1                  PPPPPPPPPPP
+// PIN 2                  CCCAAAADCBD
+// PIN 3                  21001545401
+                CASE07_ST:0XXXXXXXXXX;
+        CASE07_LOW_SETTLE:0XXXXXXXXXX; RPT 100;
+            CASE07_LOW_ST:0XXXXXXXXXL;
+                          0XXXXXXXXXL;
+            CASE07_LOW_SP:0XXXXXXXXXL;
+       CASE07_HIGH_SETTLE:1XXXXXXXXXX; RPT 100;
+           CASE07_HIGH_ST:1XXXXXXXXXH;
+                          1XXXXXXXXXH;
+           CASE07_HIGH_SP:1XXXXXXXXXH;
+                CASE07_SP:0XXXXXXXXXX;
+
+// CASE08  COMP2: OPA2(+) / DAC2(-)   STIM=PA1   OUT=PD1
+// PIN 1                  PPPPPPPPPPP
+// PIN 2                  CCCAAAADCBD
+// PIN 3                  21001545401
+                CASE08_ST:XXXX0XXXXXX;
+        CASE08_LOW_SETTLE:XXXX0XXXXXX; RPT 100;
+            CASE08_LOW_ST:XXXX0XXXXXL;
+                          XXXX0XXXXXL;
+            CASE08_LOW_SP:XXXX0XXXXXL;
+       CASE08_HIGH_SETTLE:XXXX1XXXXXX; RPT 100;
+           CASE08_HIGH_ST:XXXX1XXXXXH;
+                          XXXX1XXXXXH;
+           CASE08_HIGH_SP:XXXX1XXXXXH;
+                CASE08_SP:XXXX0XXXXXX;
+
+// CASE09  COMP2: COMP1_INP2(+) / PA0(-)   STIM=PC0   OUT=PD1
+// PIN 1                  PPPPPPPPPPP
+// PIN 2                  CCCAAAADCBD
+// PIN 3                  21001545401
+                CASE09_ST:XX0XXXXXXXX;
+        CASE09_LOW_SETTLE:XX0XXXXXXXX; RPT 100;
+            CASE09_LOW_ST:XX0XXXXXXXL;
+                          XX0XXXXXXXL;
+            CASE09_LOW_SP:XX0XXXXXXXL;
+       CASE09_HIGH_SETTLE:XX1XXXXXXXX; RPT 100;
+           CASE09_HIGH_ST:XX1XXXXXXXH;
+                          XX1XXXXXXXH;
+           CASE09_HIGH_SP:XX1XXXXXXXH;
+                CASE09_SP:XX0XXXXXXXX;
+
+// CASE10  COMP2: TS(+) / PA0(-)   STIM=PA0   OUT=PD1
+// PIN 1                  PPPPPPPPPPP
+// PIN 2                  CCCAAAADCBD
+// PIN 3                  21001545401
+                CASE10_ST:XXX0XXXXXXX;
+        CASE10_LOW_SETTLE:XXX0XXXXXXX; RPT 100;
+            CASE10_LOW_ST:XXX0XXXXXXH;
+                          XXX0XXXXXXH;
+            CASE10_LOW_SP:XXX0XXXXXXH;
+       CASE10_HIGH_SETTLE:XXX1XXXXXXX; RPT 100;
+           CASE10_HIGH_ST:XXX1XXXXXXL;
+                          XXX1XXXXXXL;
+           CASE10_HIGH_SP:XXX1XXXXXXL;
+                CASE10_SP:XXX0XXXXXXX;
+
+// CASE11  COMP3: PA5(+) / PA6(-)   STIM=PA5   OUT=PD1
+// PIN 1                  PPPPPPPPPPP
+// PIN 2                  CCCAAAADCBD
+// PIN 3                  21001545401
+                CASE11_ST:XXXXX0XXXXX;
+        CASE11_LOW_SETTLE:XXXXX0XXXXX; RPT 100;
+            CASE11_LOW_ST:XXXXX0XXXXL;
+                          XXXXX0XXXXL;
+            CASE11_LOW_SP:XXXXX0XXXXL;
+       CASE11_HIGH_SETTLE:XXXXX1XXXXX; RPT 100;
+           CASE11_HIGH_ST:XXXXX1XXXXH;
+                          XXXXX1XXXXH;
+           CASE11_HIGH_SP:XXXXX1XXXXH;
+                CASE11_SP:XXXXX0XXXXX;
+
+// CASE12  COMP3: PA4(+) / DAC1(-)   STIM=PA4   OUT=PD1
+// PIN 1                  PPPPPPPPPPP
+// PIN 2                  CCCAAAADCBD
+// PIN 3                  21001545401
+                CASE12_ST:XXXXXX0XXXX;
+        CASE12_LOW_SETTLE:XXXXXX0XXXX; RPT 100;
+            CASE12_LOW_ST:XXXXXX0XXXL;
+                          XXXXXX0XXXL;
+            CASE12_LOW_SP:XXXXXX0XXXL;
+       CASE12_HIGH_SETTLE:XXXXXX1XXXX; RPT 100;
+           CASE12_HIGH_ST:XXXXXX1XXXH;
+                          XXXXXX1XXXH;
+           CASE12_HIGH_SP:XXXXXX1XXXH;
+                CASE12_SP:XXXXXX0XXXX;
+
+// CASE13  COMP3: PD5(+) / DAC2(-)   STIM=PD5   OUT=PD1
+// PIN 1                  PPPPPPPPPPP
+// PIN 2                  CCCAAAADCBD
+// PIN 3                  21001545401
+                CASE13_ST:XXXXXXX0XXX;
+        CASE13_LOW_SETTLE:XXXXXXX0XXX; RPT 100;
+            CASE13_LOW_ST:XXXXXXX0XXL;
+                          XXXXXXX0XXL;
+            CASE13_LOW_SP:XXXXXXX0XXL;
+       CASE13_HIGH_SETTLE:XXXXXXX1XXX; RPT 100;
+           CASE13_HIGH_ST:XXXXXXX1XXH;
+                          XXXXXXX1XXH;
+           CASE13_HIGH_SP:XXXXXXX1XXH;
+                CASE13_SP:XXXXXXX0XXX;
+
+// CASE14  COMP3: OPA3(+) / PA0(-)   STIM=PA5   OUT=PD1
+// PIN 1                  PPPPPPPPPPP
+// PIN 2                  CCCAAAADCBD
+// PIN 3                  21001545401
+                CASE14_ST:XXXXX0XXXXX;
+        CASE14_LOW_SETTLE:XXXXX0XXXXX; RPT 100;
+            CASE14_LOW_ST:XXXXX0XXXXL;
+                          XXXXX0XXXXL;
+            CASE14_LOW_SP:XXXXX0XXXXL;
+       CASE14_HIGH_SETTLE:XXXXX1XXXXX; RPT 100;
+           CASE14_HIGH_ST:XXXXX1XXXXH;
+                          XXXXX1XXXXH;
+           CASE14_HIGH_SP:XXXXX1XXXXH;
+                CASE14_SP:XXXXX0XXXXX;
+
+// CASE15  COMP3: TS(+) / PA0(-)   STIM=PA0   OUT=PD1
+// PIN 1                  PPPPPPPPPPP
+// PIN 2                  CCCAAAADCBD
+// PIN 3                  21001545401
+                CASE15_ST:XXX0XXXXXXX;
+        CASE15_LOW_SETTLE:XXX0XXXXXXX; RPT 100;
+            CASE15_LOW_ST:XXX0XXXXXXH;
+                          XXX0XXXXXXH;
+            CASE15_LOW_SP:XXX0XXXXXXH;
+       CASE15_HIGH_SETTLE:XXX1XXXXXXX; RPT 100;
+           CASE15_HIGH_ST:XXX1XXXXXXL;
+                          XXX1XXXXXXL;
+           CASE15_HIGH_SP:XXX1XXXXXXL;
+                CASE15_SP:XXX0XXXXXXX;
+
+// CASE16  COMP4: PC4(+) / PC5(-)   STIM=PC4   OUT=PD1
+// PIN 1                  PPPPPPPPPPP
+// PIN 2                  CCCAAAADCBD
+// PIN 3                  21001545401
+                CASE16_ST:XXXXXXXX0XX;
+        CASE16_LOW_SETTLE:XXXXXXXX0XX; RPT 100;
+            CASE16_LOW_ST:XXXXXXXX0XL;
+                          XXXXXXXX0XL;
+            CASE16_LOW_SP:XXXXXXXX0XL;
+       CASE16_HIGH_SETTLE:XXXXXXXX1XX; RPT 100;
+           CASE16_HIGH_ST:XXXXXXXX1XH;
+                          XXXXXXXX1XH;
+           CASE16_HIGH_SP:XXXXXXXX1XH;
+                CASE16_SP:XXXXXXXX0XX;
+
+// CASE17  COMP4: OPA3(+) / DAC1(-)   STIM=PA5   OUT=PD1
+// PIN 1                  PPPPPPPPPPP
+// PIN 2                  CCCAAAADCBD
+// PIN 3                  21001545401
+                CASE17_ST:XXXXX0XXXXX;
+        CASE17_LOW_SETTLE:XXXXX0XXXXX; RPT 100;
+            CASE17_LOW_ST:XXXXX0XXXXL;
+                          XXXXX0XXXXL;
+            CASE17_LOW_SP:XXXXX0XXXXL;
+       CASE17_HIGH_SETTLE:XXXXX1XXXXX; RPT 100;
+           CASE17_HIGH_ST:XXXXX1XXXXH;
+                          XXXXX1XXXXH;
+           CASE17_HIGH_SP:XXXXX1XXXXH;
+                CASE17_SP:XXXXX0XXXXX;
+
+// CASE18  COMP4: OPA4(+) / DAC2(-)   STIM=PB0   OUT=PD1
+// PIN 1                  PPPPPPPPPPP
+// PIN 2                  CCCAAAADCBD
+// PIN 3                  21001545401
+                CASE18_ST:XXXXXXXXX0X;
+        CASE18_LOW_SETTLE:XXXXXXXXX0X; RPT 100;
+            CASE18_LOW_ST:XXXXXXXXX0L;
+                          XXXXXXXXX0L;
+            CASE18_LOW_SP:XXXXXXXXX0L;
+       CASE18_HIGH_SETTLE:XXXXXXXXX1X; RPT 100;
+           CASE18_HIGH_ST:XXXXXXXXX1H;
+                          XXXXXXXXX1H;
+           CASE18_HIGH_SP:XXXXXXXXX1H;
+                CASE18_SP:XXXXXXXXX0X;
+
+// CASE19  COMP4: COMP3_INP2(+) / PA0(-)   STIM=PD5   OUT=PD1
+// PIN 1                  PPPPPPPPPPP
+// PIN 2                  CCCAAAADCBD
+// PIN 3                  21001545401
+                CASE19_ST:XXXXXXX0XXX;
+        CASE19_LOW_SETTLE:XXXXXXX0XXX; RPT 100;
+            CASE19_LOW_ST:XXXXXXX0XXL;
+                          XXXXXXX0XXL;
+            CASE19_LOW_SP:XXXXXXX0XXL;
+       CASE19_HIGH_SETTLE:XXXXXXX1XXX; RPT 100;
+           CASE19_HIGH_ST:XXXXXXX1XXH;
+                          XXXXXXX1XXH;
+           CASE19_HIGH_SP:XXXXXXX1XXH;
+                CASE19_SP:XXXXXXX0XXX;
+
+// CASE20  COMP4: TS(+) / PA0(-)   STIM=PA0   OUT=PD1
+// PIN 1                  PPPPPPPPPPP
+// PIN 2                  CCCAAAADCBD
+// PIN 3                  21001545401
+                CASE20_ST:XXX0XXXXXXX;
+        CASE20_LOW_SETTLE:XXX0XXXXXXX; RPT 100;
+            CASE20_LOW_ST:XXX0XXXXXXH;
+                          XXX0XXXXXXH;
+            CASE20_LOW_SP:XXX0XXXXXXH;
+       CASE20_HIGH_SETTLE:XXX1XXXXXXX; RPT 100;
+           CASE20_HIGH_ST:XXX1XXXXXXL;
+                          XXX1XXXXXXL;
+           CASE20_HIGH_SP:XXX1XXXXXXL;
+                CASE20_SP:XXX0XXXXXXX;
+                      END:XXXXXXXXXXX;
+
+@@END_PATTERN_DEFINE

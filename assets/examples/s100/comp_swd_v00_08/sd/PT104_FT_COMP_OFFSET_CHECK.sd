@@ -1,0 +1,40 @@
+HEAD[PIN_NAME]:
+    PD1;
+END_HEAD;
+
+@@PATTERN_DEFINE
+                    START:X;
+                C1_LOW_ST:L;
+                          L;
+                          L;
+                C1_LOW_SP:X;
+               C1_HIGH_ST:H;
+                          H;
+                          H;
+               C1_HIGH_SP:X;
+                C2_LOW_ST:L;
+                          L;
+                          L;
+                C2_LOW_SP:X;
+               C2_HIGH_ST:H;
+                          H;
+                          H;
+               C2_HIGH_SP:X;
+                C3_LOW_ST:L;
+                          L;
+                          L;
+                C3_LOW_SP:X;
+               C3_HIGH_ST:H;
+                          H;
+                          H;
+               C3_HIGH_SP:X;
+                C4_LOW_ST:L;
+                          L;
+                          L;
+                C4_LOW_SP:X;
+               C4_HIGH_ST:H;
+                          H;
+                          H;
+               C4_HIGH_SP:X;
+                      END:X;
+@@END_PATTERN_DEFINE

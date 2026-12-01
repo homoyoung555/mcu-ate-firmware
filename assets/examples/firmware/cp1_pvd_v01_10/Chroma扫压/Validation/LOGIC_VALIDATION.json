@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "output": "72SITES7LEVELS_CAPTURE_PASS elapsed_wait_budget_s=32.0138\nHOST_CP1_SWEEP_PASS 11 scenarios\n",
+  "target": "Original72Site CP1 F0/F1, seven levels, integer10mV steps",
+  "checks": [
+    "All72 Sites7levels with independent thresholds and 10mV brackets",
+    "StuckHH/LL/mixed; truncated high start; no down/rise edge; negative direction difference",
+    "Prior/command/DPS force failures retained; inactive/subselected Sites excluded",
+    "VREFP never exceeds VDD, correct rail order and comparator thresholds",
+    "PD10 IO_OFF during interbyte gaps and after selection; no scans while driving",
+    "All Site results latched before JUDGE_VARIABLE can overwrite statement results"
+  ],
+  "native_CRAFT_compiled": false,
+  "ATE_measured": false,
+  "limits": "Actual delivered loop/helper compiled after Chroma-to-C++ statement substitution; synthetic rails/PVDO do not prove ATE execution, settling or silicon thresholds."
+}

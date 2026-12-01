@@ -1,0 +1,52 @@
+{
+  "status": "STATIC_CHECKS_PASS",
+  "SWD_modified": [
+    "PT104_FT_COMP1_PC2_PC3",
+    "PT104_FT_COMP1_PC1_DAC1",
+    "PT104_FT_COMP1_PC0_DAC2",
+    "PT104_FT_COMP1_OPA1_PA0",
+    "PT104_FT_COMP1_TS_PA0",
+    "PT104_FT_COMP2_PA1_PA2",
+    "PT104_FT_COMP2_OPA1_DAC1",
+    "PT104_FT_COMP2_OPA2_DAC2",
+    "PT104_FT_COMP2_COMP1_INP2_PA0",
+    "PT104_FT_COMP2_TS_PA0",
+    "PT104_FT_COMP3_PA5_PA6",
+    "PT104_FT_COMP3_PA4_DAC1",
+    "PT104_FT_COMP3_PD5_DAC2",
+    "PT104_FT_COMP3_OPA3_PA0",
+    "PT104_FT_COMP3_TS_PA0",
+    "PT104_FT_COMP4_PC4_PC5",
+    "PT104_FT_COMP4_OPA3_DAC1",
+    "PT104_FT_COMP4_OPA4_DAC2",
+    "PT104_FT_COMP4_COMP3_INP2_PA0",
+    "PT104_FT_COMP4_TS_PA0",
+    "PT104_FT_COMP_INIT",
+    "PT104_FT_COMP_OFF",
+    "PT104_FT_COMP1_WIN_PA1_PA0",
+    "PT104_FT_COMP4_OPA4_PA0_REF",
+    "PT104_FT_COMP_WIN12_CFG",
+    "PT104_FT_COMP_WIN34_CFG"
+  ],
+  "test_waveforms_byte_identical": [
+    "PT104_FT_COMP_DELAY2",
+    "PT104_FT_COMP_DELAY3",
+    "PT104_FT_COMP_FUNC",
+    "PT104_FT_COMP_DELAY1",
+    "PT104_FT_COMP_DELAY4",
+    "PT104_FT_COMP_WIN12_CHECK",
+    "PT104_FT_COMP_WIN34_CHECK",
+    "PT104_FT_COMP_OFFSET_CHECK"
+  ],
+  "checks": [
+    "independent AP-write decoding and write parity",
+    "all read/ACK/status comparisons unchanged",
+    "only recorded idle/reset RPT changes",
+    "names, pins and instruction-offset layout preserved",
+    "34 timing rows and 32 wait rows match saved XLSX",
+    "register-record XLSX matches original register operations"
+  ],
+  "compiler_run": false,
+  "hardware_verified_new_batch": false,
+  "hardware_evidence": "User reported single COMP1_PC2_PC3 D03 at 10MHz, 6us tail PASS; batch with 12us tail and INIT changes not yet reported."
+}

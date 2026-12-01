@@ -1,0 +1,56 @@
+{
+  "version": "VREF_DISCHARGE_V01_09_20261125",
+  "prg": "D:\\Codex\\ATE程序优化\\S100\\TEMP\\PCD009_VREF_DISCHARGE_V01_09_20261125\\Z_PY32F420A_C8_25C_V00_50_1SS_FT.prg",
+  "frozen_prg": "D:\\Codex\\KEIL\\PT104_PY32F420\\06_FT_SWD补充\\PCD009_VREF_DISCHARGE_V01_09_20261125\\Z_PY32F420A_C8_25C_V00_50_1SS_FT.prg",
+  "bytes": 277949,
+  "sha256": "283fa76fa248dd8c85ba5213409ec597f8549d0827236487dc76e9c89630545b",
+  "files": {
+    "Z_PY32F420A_C8_25C_V00_50_1SS_FT.prg": "283fa76fa248dd8c85ba5213409ec597f8549d0827236487dc76e9c89630545b"
+  },
+  "compiler": {
+    "exit": 0,
+    "timing_ok": true,
+    "patterns_ok": true,
+    "scan": [
+      0,
+      36,
+      []
+    ],
+    "gsw": [
+      "C:\\Users\\39628\\AppData\\Local\\Temp\\Codex-PCD009-V01_09-build\\L_PY32F420AC1CT7_25C_V00_50_8SS100_FT\\program\\L_PY32F420AC1CT7_25C_V00_50_8SS100_FT.gsw"
+    ],
+    "prj": "C:\\Users\\39628\\AppData\\Local\\Temp\\Codex-PCD009-V01_09-build\\L_PY32F420AC1CT7_25C_V00_50_8SS100_FT\\L_PY32F420AC1CT7_25C_V00_50_8SS100_FT.prj",
+    "elapsed_seconds": 141.07069087028503,
+    "source_hashes": {
+      "PT104_ADC_TEST_INIT.sd": "76e3935f5a80511658b97bb54a7d9b6d09235388cbcb6b845bb99dcbf8c5cf07",
+      "PT104_ADC2_TEST_INIT.sd": "ca24251e9588b062eebbd1721b2096f20ada4ca62d9aa59fcb0573b6295473c5",
+      "PT104_ADC_CH_CAP.sd": "7508c5bc50d281efd47c040f3c23b3e500ee057de6581dc6756af40c82d28fb1",
+      "PT104_ADC2_CH_CAP.sd": "c7700efcd5abbbcffc0df313db5d6b023b1ae2d8a7b712cead88a4feebde21b8",
+      "PT104_FT_DUAL_CAP.sd": "8f846a4d818e812b87474d88d2c27dda04caf11c12e61ef272c4ba535bcd6ab2",
+      "PT104_FT_DIFF_CAP.sd": "20618e14e34a5c9665a0b10bf1ce76943e585e207a7676c8d83a0cedde8d43f0",
+      "Z_PY32F420A_C8_25C_V00_50_1SS_FT.prg": "283fa76fa248dd8c85ba5213409ec597f8549d0827236487dc76e9c89630545b",
+      "PT104_FT_ADC_INIT.sd": "087a68270221fe779a19f8c1270d9018dd26cf934e95db305338c7091c4aba20",
+      "PT104_ADC1_PA6_AWG_CAP.sl": "ec53dc896ceca6a16c09ab096e59fcc24e0799461710dfbc6f1b0b0ddda4ee0c",
+      "PT104_ADC1_PB0_AWG_CAP.sl": "020217791700ff117c477ea61ceac11eb9a2ef574197ad461e041183052e59f8",
+      "PT104_ADC1_PB1_AWG_CAP.sl": "c58be9b023dc1e3cbc1b04f9327474043d0c94811266c56217608f44854a995c",
+      "PT104_HSE_GM.sd": "892693b065100d38971adb9b1151e1e218f63344bd9f22c6784c100027de6b19",
+      "PT104_LSE_PA4_MCO.sd": "1ac2931dd70b541c765b18a05cd8041da69f4e955c8fc641bf50cef367a98618",
+      "L_PY32F420AC1CT7_25C_V00_50_8SS100_FT.prj": "68e35d2d1a151eeae56ee6aed4d01cdd5e954dad34d3b03c4677b1e7d6b48dda"
+    },
+    "gsw_sha256": "3ac9286af501b6504fc1486e572bffaf6746d63489cf7a0f2e7ca1c6fc9c0d42",
+    "delivered_sources_equal_compiler_inputs": true
+  },
+  "hardware_verified": false,
+  "scope": "PRG only, only POWER_VREFBUF_OFF changed; reuses existing10ms wait",
+  "includes": [
+    "ADC48 channel configuration calls",
+    "ADC user limits32/64",
+    "UR_VREF capacitor switching",
+    "AWG original16MHz entry",
+    "LSE_fback_res_check",
+    "HSE_gm_check",
+    "21 OSC START_UP log aliases",
+    "VREFBUF shutdown capacitor discharge candidate"
+  ],
+  "uncertainty": "Combined-run numeric issue reported without raw values; residual capacitor charge is not yet measured or proven as the root cause."
+}

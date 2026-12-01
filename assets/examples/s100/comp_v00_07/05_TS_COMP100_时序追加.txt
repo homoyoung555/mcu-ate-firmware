@@ -1,0 +1,20 @@
+﻿在原TIM的GROUP_1中选一个未占用的AC_SET编号，将下面内容放入其内部。
+原TIM未提供，本文件是时序内容片段，不是可直接替换整个TIM的文件。
+RUN_PATTERN第三参数为1，故加入GROUP_1；名称为TS_COMP100。
+SWD仍使用原TS_500K，不改SWCLK时序。
+
+      [NAME=TS_COMP100]
+      [TS ReserveEdges=14]
+         PERIOD=100;
+         ALLPINS: {DRV_RS=50}
+                  {DRV_FL=50}
+                  {STB_RS=50}
+      [END_TS]
+      [FMT]
+         ALLPINS: {DRV_FMT=NF}
+      [END_FMT]
+
+语法参照用户提供的PY32F090工程PY32T092.TIM。
+上升、下降驱动marker均为50ns，输出用单点50ns采样。
+DELAY pattern在翻转后的下一拍比较，名义时间100+50-50=100ns。
+若现场工程启用窗口比较/其他输出格式，需改为单点比较并校正skew。

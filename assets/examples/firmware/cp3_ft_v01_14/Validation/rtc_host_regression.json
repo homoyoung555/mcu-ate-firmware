@@ -1,0 +1,65 @@
+{
+  "result": "PASS",
+  "test_kind": "host real-C regression, hardware timing/NVIC modeled",
+  "AXF_sha256": "a30175a5b6d0cac1c4bf795fd98a1e760a5b845809123f5154c650eb8fc858f4",
+  "cases": [
+    {
+      "baseline": true,
+      "result": "PASS",
+      "RTC_source_sha256": "c8fb6434d378387c9071acd419db229729eb8a4ff0d37c60f3ce596698cb46c1",
+      "stdout": "PASS: V01_08 reproduced LSE 62500us ready versus 50000us software timeout: 11021102",
+      "command": [
+        "D:/visual/mingw64/bin/gcc.exe",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DATE_BOARD_430_H",
+        "-DATE430_HOST_TEST",
+        "-DATE430_RTC_POLL_LIMIT=128",
+        "-DBASELINE_BUG_PROOF",
+        "-I",
+        "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\CP3_FT共用\\V01_14_DAC_RM_20261123\\Firmware\\ATE_430_CP3_FT\\Inc",
+        "-I",
+        "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\CP3_FT共用\\V01_14_DAC_RM_20261123\\Firmware\\ATE_Common\\Inc",
+        "-I",
+        "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\CP3_FT共用\\V01_14_DAC_RM_20261123\\Validation\\rtc_host",
+        "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\CP3_FT共用\\V01_14_DAC_RM_20261123\\Validation\\rtc_host\\test_rtc_430.c",
+        "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\CP3_FT共用\\V01_14_DAC_RM_20261123\\Validation\\rtc_host\\v08_ate_rtc_430.c",
+        "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\CP3_FT共用\\V01_14_DAC_RM_20261123\\Firmware\\ATE_430_CP3_FT\\Src\\ate_diag_430.c",
+        "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\CP3_FT共用\\V01_14_DAC_RM_20261123\\Firmware\\ATE_430_CP3_FT\\Src\\ate_dispatch_430.c",
+        "-o",
+        "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\CP3_FT共用\\V01_14_DAC_RM_20261123\\Build\\rtc_v08_reproduction.exe"
+      ]
+    },
+    {
+      "baseline": false,
+      "result": "PASS",
+      "RTC_source_sha256": "aa37ad7aed557dc37790f96cd26b939d3db1aefccd7936ec14e7a3412d415270",
+      "stdout": "PASS: LSE delayed-ready model, missing-clock with RDY high rejected, RDYSEL stuck rejected; RTC modes 00..03, real ISR, early/stale flags, both alarm patterns, IRQ loss/wrong source, timer wrap/freeze, source/sync faults and actual dispatch",
+      "command": [
+        "D:/visual/mingw64/bin/gcc.exe",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DATE_BOARD_430_H",
+        "-DATE430_HOST_TEST",
+        "-DATE430_RTC_POLL_LIMIT=128",
+        "-I",
+        "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\CP3_FT共用\\V01_14_DAC_RM_20261123\\Firmware\\ATE_430_CP3_FT\\Inc",
+        "-I",
+        "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\CP3_FT共用\\V01_14_DAC_RM_20261123\\Firmware\\ATE_Common\\Inc",
+        "-I",
+        "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\CP3_FT共用\\V01_14_DAC_RM_20261123\\Validation\\rtc_host",
+        "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\CP3_FT共用\\V01_14_DAC_RM_20261123\\Validation\\rtc_host\\test_rtc_430.c",
+        "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\CP3_FT共用\\V01_14_DAC_RM_20261123\\Firmware\\ATE_430_CP3_FT\\Src\\ate_rtc_430.c",
+        "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\CP3_FT共用\\V01_14_DAC_RM_20261123\\Firmware\\ATE_430_CP3_FT\\Src\\ate_diag_430.c",
+        "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\CP3_FT共用\\V01_14_DAC_RM_20261123\\Firmware\\ATE_430_CP3_FT\\Src\\ate_dispatch_430.c",
+        "-o",
+        "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\CP3_FT共用\\V01_14_DAC_RM_20261123\\Build\\rtc_v09_regression.exe"
+      ]
+    }
+  ],
+  "hardware_status": "NOT_TESTED"
+}

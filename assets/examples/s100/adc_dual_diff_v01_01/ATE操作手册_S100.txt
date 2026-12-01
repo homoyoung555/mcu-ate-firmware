@@ -1,0 +1,122 @@
+﻿PCD009 S100 FT V01_01 更新（2026-11-04）
+
+本次用户反馈双ADC已好，问题是ATE程序采集区间写法，按CAP_00到CAP_13_END一次连续设置即可。
+双ADC：LOGIC_SET_AC_DATALOG(PT104_FT_DUAL_CAP:CAP_00,PT104_FT_DUAL_CAP:CAP_13_END,LOG_ENABLE_ALL,AC_IGNORE_FAIL);
+仍按PTN_TRIG过滤，读448bit，拆28个16bit结果，ADC2反序还原CH号不变。
+差分同类代码也改为CAP_00到CAP_01_END一次设置，读32bit；该项没有获得新的机台通过反馈。
+连续窗口内含中间协议/状态比较拍，AC_IGNORE_FAIL沿现场DAQ做法；撤回旧版“只忽略数据拍、窗口内其他比较均保留独立判定”的描述。
+本版同时带入此前INIT SWS bit[5:4]修正及V01_01 Excel，避免重新使用错误的旧INIT。
+保留原始PRG/PRJ和V01_00快照，交付以本目录副本为准。未编译、未上机操作。
+用户反馈仅登记本轮实际双ADC测试，不扩大到差分ADC、其他封装/site/温压矩阵。
+
+本包已按用户提供的PRG/PRJ生成增补副本，入口及原资源依赖见README_接入说明.txt。
+
+PCD009 / PT104 FT：S100 SWD双ADC、差分ADC 操作手册 V01_00
+日期：2026-11-04
+交付格式：.sd。按用户要求未运行S100编译器；本批新SD尚未机台验证。
+
+1. 文件与接线
+sd目录包含5个独立文件，全部有START/END入口。
+PA14=SWCLK；PA13=SWDIO和DAQ采集脚；NRST=CPU复位。三列顺序PA14,PA13,NRST，沿现有PT104单端SD格式。
+PTN_TRIG是采样指令，不新增第四根TRIGPIN。
+使用当前FT封装/site的实际通道表。PA14/PA13先释放PPMU并恢复数字PDCL。
+沿现场TS_500K时序，周期2us；SWCLK采用RZ，25%上升、75%下降。PA13使用现有SWD换向及采样设置。
+本包SD由RUN_PATTERN的TS_500K参数选时序，文件中没有硬编码其他TIMING_SET。
+
+2. 共用初始化
+每种模式从重新上电开始，沿当前FT供电方案配置VCC和VREF+，本次FT表标称VCC=3.3V。
+RUN_PATTERN(PT104_FT_ADC_INIT:START,PT104_FT_ADC_INIT:END,1,TS_500K);
+INIT包含PT104原M4连接/复位入口，会拉NRST并halt CPU；无需下载、运行集合固件。
+先用上电HSI8/PCLK8完成两ADC校准，再配置HSI8×PLL16=SYS128、PCLK2/2=ADC64MHz。
+保留出厂HSI Trim；不写OTP/UID/SRAM，不进行Flash擦写；Flash ACR只配置读取等待周期。
+INIT/CFG的ACK、ready、校准比较失败时，该site停止本项，不用后续CAP旧数据判PASS。
+
+3. 双ADC调用
+新上电 → ADC_INIT → DUAL_CFG → 外部引脚施压并稳定 → DUAL_CAP → 读448bit → 还原28个16bit字并判限。
+RUN_PATTERN(PT104_FT_DUAL_CFG:START,PT104_FT_DUAL_CFG:END,1,TS_500K);
+两路12bit、右对齐、单rank、软件单次、DUAL=6；仅ADC1写ADSTART，同时触发ADC2。
+按附表给外部引脚施压；共享脚PD10/PC13/PC14/PC15只施加一次同电压。稳定时间沿现有单端条件，本次沿原FT代码施压后等待5ms。
+每对转换后SWD读取一次公共CDR：低16位ADC1，高16位ADC2。
+第i对为ADC1 CHi与ADC2 CH(13-i)，i=0～13。反序配对保留旧参考，避免共享通道同时采样。
+
+4. 差分ADC调用（候选配置）
+新上电 → ADC_INIT → DIFF_CFG → 四脚施压并稳定 → DIFF_CAP → 读32bit → 两个16bit字判限。
+RUN_PATTERN(PT104_FT_DIFF_CFG:START,PT104_FT_DIFF_CFG:END,1,TS_500K);
+ADC1：PC3=1.65V、PA1=1.65V；旧参考SQ1=CH7、DIFSEL=0x100；目标2048，范围1878～2218。
+ADC2：PD4=2.3V、PD5=1.0V；旧参考SQ1=CH9、DIFSEL=0x400；目标2855，范围2685～3025。
+DUAL=0，分别触发两路真实差分转换、从各自DR取数，不是两个单端码相减。
+这组SQR/DIFSEL来自用户说明未验证的旧代码，RM文字存在对应差异，必须保留原始码做首次实测确认。
+
+5. S100 DAQ设置和取数
+使用本包S100_DAQ调用片段.txt内对应模式的配置片段。
+LOGIC_DAQ_TRANSFER_SETTING(PA13,"1",TRIG=PTN_TRIG,ACLOG_FILTER_BY_PTN_TRIG_MODE);
+RUN_PATTERN(PT104_FT_DUAL_CAP:START,PT104_FT_DUAL_CAP:END,1,TS_500K);
+LOGIC_DAQ_DATA_READ(DATA_COUNT=448);
+差分时把文件名改成PT104_FT_DIFF_CAP，DATA_COUNT=32。
+实际采集数组沿现场接口Sys_SW_BUFFER_DATA[T_SOCKET][bit_index]。
+
+采集区间修正：双ADC一次设置CAP_00到CAP_13_END，差分一次设置CAP_00到CAP_01_END，不逐段重复设置。
+DAQ继续用PTN_TRIG过滤采集数据，分别读取448bit和32bit。此修正来自本轮双ADC机台反馈。
+AC_IGNORE_FAIL作用于该连续区间，区间内含中间协议/状态比较拍；不再声称只有数据拍被忽略。
+本次差分仅同步修正同类写法，差分选路仍待实测。
+
+6. 数据重组
+每16bit均LSB先采，先检查数据是0或1，原始字应在0～4095内，不能先掩成12bit来隐藏异常。
+for(int K=0;K<28;K++) {
+  unsigned value=0;
+  for(int J=0;J<16;J++) value|=(unsigned)Sys_SW_BUFFER_DATA[T_SOCKET][K*16+J]<<J;
+  // K=2*i：ADC1 CHi；K=2*i+1：ADC2 CH(13-i)。
+}
+差分共两个字，K=0是ADC1，K=1是ADC2。
+只对Sys_ActiveSite[T_SOCKET]有效且数字流程通过的site进行统计/判限；low/high为包含边界。
+可以同模式重复CAP取更多样本；不必每次重复INIT/CFG。
+双ADC切换差分时重新上电并INIT，避免在已使能状态下改DUAL/DIFSEL。
+本版每轮每路取一个样本；重复次数与ATE统计沿现有FT项目，不自动搬入集合10次去极值算法。
+
+7. 双ADC施压/判限/CAP表（全部宽16bit，起点是PTN_TRIG过滤后的bit索引）
+pair ADC CH pin V target low high start_bit
+ 0   1    0 PD10 0.3   372  202  542   0
+ 0   2   13 PC5  2.8  3475 3305 3645  16
+ 1   1    1 PC13 0.5   621  451  791  32
+ 1   2   12 PC4  2.3  2855 2685 3025  48
+ 2   1    2 PC14 1    1241 1071 1411  64
+ 2   2   11 PA4  1.6  1986 1816 2156  80
+ 3   1    3 PC15 1.5  1862 1692 2032  96
+ 3   2   10 PD5  1.8  2234 2064 2404 112
+ 4   1    4 PA0  2    2482 2312 2652 128
+ 4   2    9 PD4  1.4  1738 1568 1908 144
+ 5   1    5 PA7  2.5  3103 2933 3273 160
+ 5   2    8 PA3  1.2  1489 1319 1659 176
+ 6   1    6 PC2  3    3724 3554 3894 192
+ 6   2    7 PC1  0.7   869  699 1039 208
+ 7   1    7 PC3  0.7   869  699 1039 224
+ 7   2    6 PC0  3    3724 3554 3894 240
+ 8   1    8 PA1  1.2  1489 1319 1659 256
+ 8   2    5 PB10 2.5  3103 2933 3273 272
+ 9   1    9 PA2  1.4  1738 1568 1908 288
+ 9   2    4 PB2  2    2482 2312 2652 304
+10   1   10 PA5  1.8  2234 2064 2404 320
+10   2    3 PC15 1.5  1862 1692 2032 336
+11   1   11 PA6  1.6  1986 1816 2156 352
+11   2    2 PC14 1    1241 1071 1411 368
+12   1   12 PB0  2.3  2855 2685 3025 384
+12   2    1 PC13 0.5   621  451  791 400
+13   1   13 PB1  2.8  3475 3305 3645 416
+13   2    0 PD10 0.3   372  202  542 432
+
+8. 名义运行时间（2us/向量，不含ATE施压、稳定和DAQ读取开销）
+PT104_FT_ADC_INIT.sd            8311 vectors  16.622ms  PTN_TRIG=0
+PT104_FT_DIFF_CAP.sd            2033 vectors  4.066ms  PTN_TRIG=32
+PT104_FT_DIFF_CFG.sd            1606 vectors  3.212ms  PTN_TRIG=0
+PT104_FT_DUAL_CAP.sd           26261 vectors  52.522ms  PTN_TRIG=448
+PT104_FT_DUAL_CFG.sd            1606 vectors  3.212ms  PTN_TRIG=0
+
+9. 条件及交付状态
+保持FT表64MHz、2.5T要求；datasheet对64MHz的VCCA要求为4V以上，且慢通道2.5T不是公开采样表保证组合，结合本产品既定FT条件核对，不据此擅改FT数值。
+本包是逐对同步转换/静态施压取数，不宣称连续4MSPS吞吐或动态AWG测试。
+返回数据Parity不采集/比较，沿数据16/32bit接口；不能宣称已做返回数据Parity校验。
+差分候选映射、模拟精度及真实FT治具均待机台验证。
+SD_GENERATION.json记录文本转换和逐向量对应检查；compiler_run=false。未运行S100编译器。
+配套Excel包含Sheet1实际SWD配置、TEST_MATRIX施压/目标/偏移；原单端表及通用程序生成器未修改。
+不要把新双ADC文件映射成旧单端资源：原接口会按错误槽位拆数据。
+手册的调用片段用于现有FT工程局部接入，不是完整FT .prg成品。

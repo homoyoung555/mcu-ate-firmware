@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "stages": [
+    {
+      "stage": "dec",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "stage": "pat",
+      "ok": true,
+      "errors": [],
+      "n_pat": 7
+    }
+  ],
+  "PLN_compiled": false,
+  "hardware_tested": false,
+  "pin_dec": "Existing local CP_5S declaration, compile fixture only; use actual station pin.dec"
+}

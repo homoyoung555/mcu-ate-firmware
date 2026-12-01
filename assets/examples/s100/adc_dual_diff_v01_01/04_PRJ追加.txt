@@ -1,0 +1,7 @@
+﻿                    PT104_FT_ADC_INIT.sd,
+                    PT104_FT_DIFF_CAP.sd,
+                    PT104_FT_DIFF_CFG.sd,
+                    PT104_FT_DUAL_CAP.sd,
+                    PT104_FT_DUAL_CFG.sd,
+
+    ADC_DUAL_SWDP_GROUP, [PD10,PC13,PC14,PC15,PA0,PA7,PC2,PC3,PA1,PA2,PA5,PA6,PB0,PB1,PB2,PB10,PC0,PC1,PA3,PD4,PD5,PA4,PC4,PC5];

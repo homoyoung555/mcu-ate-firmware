@@ -1,0 +1,3 @@
+Levels 01..07, initial PVDO 0/1, readback, unrelated-bit preservation, filter disabled, no PVDL write PASS
+Actual ARM loop maps changing PVDO to PE3/PE5 LL/HH; initial output follows PVDO, no COMPLETE/PASS diagnostic PASS
+Invalid level, preexisting irreversible PVDL, blocked CR2 write, HSI fault, stopped settle timer: fail before SWD GPIO takeover PASS

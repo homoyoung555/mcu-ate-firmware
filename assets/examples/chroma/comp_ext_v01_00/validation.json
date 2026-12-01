@@ -1,0 +1,408 @@
+{
+  "result": "PASS",
+  "patterns": [
+    {
+      "name": "PCD102_COMP_EXT_INIT",
+      "vectors": 4084,
+      "nominal_ms": 8.168000000000001
+    },
+    {
+      "name": "PCD102_COMP1_CASE1",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP1_CASE2",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP1_CASE3",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP1_CASE4",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP1_CASE5",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP1_CASE6",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP1_CASE7",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP1_CASE8",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP1_CASE9",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP1_CASE10",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP1_CASE11",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP1_CASE12",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP1_CASE13",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP1_CASE14",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP1_CASE15",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP2_CASE1",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP2_CASE2",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP2_CASE3",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP2_CASE4",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP2_CASE5",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP2_CASE6",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP2_CASE7",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP2_CASE8",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP2_CASE9",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP2_CASE10",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP2_CASE11",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP2_CASE12",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP2_CASE13",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP2_CASE14",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP2_CASE15",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP3_CASE1",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP3_CASE2",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP3_CASE3",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP3_CASE4",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP3_CASE5",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP3_CASE6",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP3_CASE7",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP3_CASE8",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP3_CASE9",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP3_CASE10",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP3_CASE11",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP3_CASE12",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP4_CASE1",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP4_CASE2",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP4_CASE3",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP4_CASE4",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP4_CASE5",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP4_CASE6",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP4_CASE7",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP4_CASE8",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP4_CASE9",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP4_CASE10",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP4_CASE11",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP4_CASE12",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP5_CASE1",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP5_CASE2",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP5_CASE3",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP5_CASE4",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP5_CASE5",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP5_CASE6",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP5_CASE7",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP5_CASE8",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP5_CASE9",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP5_CASE10",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP5_CASE11",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP5_CASE12",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP6_CASE1",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP6_CASE2",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP6_CASE3",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP6_CASE4",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP6_CASE5",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP6_CASE6",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP6_CASE7",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP6_CASE8",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP6_CASE9",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP6_CASE10",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP6_CASE11",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    },
+    {
+      "name": "PCD102_COMP6_CASE12",
+      "vectors": 1634,
+      "nominal_ms": 3.2680000000000002
+    }
+  ],
+  "fixed_cases": 78,
+  "legal_OUT_routes": 26,
+  "case_switches": 6084,
+  "wrong_CSR_bits_rejected": 546,
+  "OUT_status_not_mistaken_for_configuration": true,
+  "boundary": "Digital routing/configuration checks only; analog behavior not simulated",
+  "ATE_compilation": "NOT RUN",
+  "hardware_test": "NOT RUN"
+}

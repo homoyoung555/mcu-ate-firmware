@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-04",
+  "case_id": "DBG-0001",
+  "files": [
+    {
+      "path": "00_知识库导航.txt",
+      "bytes": 2138,
+      "sha256": "edb4037324e0bd5acbac831bd1f79133586da162d1cb62ac86f252108654ef7d"
+    },
+    {
+      "path": "01_通用方法\\001_用最小实验区分问题.txt",
+      "bytes": 3192,
+      "sha256": "7e0abb7bd51f164789d30674f7dd103dddd112767bab838d667dab10e694ddf7"
+    },
+    {
+      "path": "01_通用方法\\002_用已知标识验证数据链路.txt",
+      "bytes": 2551,
+      "sha256": "ffb05db6cb9320d5dae8d67c9d073fff595a185eed26cc650c624d1af8089f2e"
+    },
+    {
+      "path": "01_通用方法\\003_调试固件的触发与交接.txt",
+      "bytes": 3008,
+      "sha256": "c25ffe47c870e41c36ed5736ec25a6bce639507ab79eea0f1c5d34fd4e8ec62b"
+    },
+    {
+      "path": "02_实战案例\\DBG-0001_PCD102_HSI_TRIM取数顺序互换\\ATE_取数修正.txt",
+      "bytes": 2025,
+      "sha256": "765902ea6a118937397e8bedcb5b6cef9d061484ca018e8cbefe4296eddfab29"
+    },
+    {
+      "path": "02_实战案例\\DBG-0001_PCD102_HSI_TRIM取数顺序互换\\工程与证据索引.json",
+      "bytes": 3850,
+      "sha256": "f690b615fdb17df5603c5fd271500522e6c3247145a9eb4094f96949bf96b723"
+    },
+    {
+      "path": "02_实战案例\\DBG-0001_PCD102_HSI_TRIM取数顺序互换\\案例复盘.txt",
+      "bytes": 5219,
+      "sha256": "ab8d568bfb683db8955b645be9512a01218b65703c3d7f5b7493891315055276"
+    },
+    {
+      "path": "02_实战案例\\DBG-0001_PCD102_HSI_TRIM取数顺序互换\\证据\\01_Trim后MCO偏差.png",
+      "bytes": 26918,
+      "sha256": "757c8d066e3ffb3de6b4278fa5d3411c4aa7a0bd7eed6f7d0b47f3d0aea27687"
+    },
+    {
+      "path": "02_实战案例\\DBG-0001_PCD102_HSI_TRIM取数顺序互换\\证据\\02_原ATE取数代码.png",
+      "bytes": 111201,
+      "sha256": "bea9f89d712fc92eec1916c9b1d9b884402dcdc991107cc28ba93ec8f6bc6190"
+    },
+    {
+      "path": "02_实战案例\\DBG-0001_PCD102_HSI_TRIM取数顺序互换\\证据\\03_OTP写入值.png",
+      "bytes": 8883,
+      "sha256": "270d26a4f6e090e92787e69c0d733b9606be5cd015a87a4acabcc802f909c7f0"
+    },
+    {
+      "path": "02_实战案例\\DBG-0001_PCD102_HSI_TRIM取数顺序互换\\证据\\04_ABCD实测BADC.png",
+      "bytes": 16627,
+      "sha256": "c7091b9cc0a30da5114b1253db3557a269a58709f22af8a1ab91bb52e815666c"
+    },
+    {
+      "path": "02_实战案例\\DBG-0001_PCD102_HSI_TRIM取数顺序互换\\证据\\诊断记录快照.json",
+      "bytes": 7537,
+      "sha256": "3f916eec029b634c72bf3f75d3954ac9dcb2b263e1ff3a02c734c98e1f8d75ee"
+    },
+    {
+      "path": "03_案例模板\\新案例模板.txt",
+      "bytes": 1528,
+      "sha256": "21cff50df5c4661e0d9b4fa707440be22974cb8c964f5ffd345dd0d52bac5cc9"
+    },
+    {
+      "path": "知识索引.json",
+      "bytes": 1741,
+      "sha256": "e6c487087ec306797bbf06c4f96a68c24b100d1931ba5fa144ad1cb6523e1d91"
+    }
+  ],
+  "verification": {
+    "json_parse": "PASS",
+    "index_targets_exist": "PASS",
+    "evidence_copy_hashes": "PASS",
+    "text_encoding": "UTF-8",
+    "formal_trim_HEX_unchanged": "PASS",
+    "hardware_frequency_after_fix": "PENDING"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "result": "PASS",
+  "AXF_sha256": "a30175a5b6d0cac1c4bf795fd98a1e760a5b845809123f5154c650eb8fc858f4",
+  "positive": [
+    "PLL 5/4x10: real idle receive keeps monitoring and MCO",
+    "PLL 5/8x3: real idle receive keeps monitoring and MCO",
+    "PLL 5/16x12: real idle receive keeps monitoring and MCO",
+    "PLL 6/15x2: real idle receive keeps monitoring and MCO",
+    "PLL 6/12x16: real idle receive keeps monitoring and MCO",
+    "Actual TIM2_IRQHandler receives 00 while monitoring PLL",
+    "Actual TIM2_IRQHandler receives A5 while monitoring PLL",
+    "Actual TIM2_IRQHandler receives FF while monitoring PLL",
+    "Clean complete next frame source5 disarms before deliberate PLL reconfiguration",
+    "Clean complete next frame source6 disarms before deliberate PLL reconfiguration",
+    "Clean complete next frame source1 disarms before deliberate PLL reconfiguration"
+  ],
+  "faults_rejected": [
+    "idle,source5,pin08: sticky failure; relock cannot recover",
+    "idle,source6,pin10: sticky failure; relock cannot recover",
+    "sampling,source5,pin08: sticky failure; relock cannot recover",
+    "sampling,source6,pin10: sticky failure; relock cannot recover",
+    "tail,source5,pin08: sticky failure; relock cannot recover",
+    "tail,source6,pin10: sticky failure; relock cannot recover",
+    "wait_low,source5,pin08: sticky failure; relock cannot recover",
+    "wait_low,source6,pin10: sticky failure; relock cannot recover",
+    "rejected,source5,pin08: sticky failure; relock cannot recover",
+    "rejected,source6,pin10: sticky failure; relock cannot recover",
+    "pll_off,source5,pin08: sticky failure; relock cannot recover",
+    "pll_off,source6,pin10: sticky failure; relock cannot recover"
+  ],
+  "wire_format": "unchanged G18 + eight fields",
+  "actual_blocking_receiver_and_TIM2_ISR": true,
+  "boundary": "Synthetic register levels, GPIO and interrupt timing. No claim about minimum lost-lock pulse width or silicon timing.",
+  "monitor_window": "After PLL output configured, through waiting/receiving full next frame; disarm before deliberate reconfiguration"
+}

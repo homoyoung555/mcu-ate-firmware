@@ -1,0 +1,57 @@
+{
+  "result": "PASS",
+  "HEX_sha256": "903605bee4bd3f4356c73669426aa7e5ca793134c59b2067eb3bb8cb22e8c44c",
+  "AXF_sha256": "a30175a5b6d0cac1c4bf795fd98a1e760a5b845809123f5154c650eb8fc858f4",
+  "Flash_bytes_identical": 43808,
+  "load_bounds": [
+    "0x8000000",
+    "0x800ab20"
+  ],
+  "initial_SP": "0x20000a80",
+  "RAM_within_physical_SRAM1": [
+    [
+      "0x20000000",
+      "0x20000004"
+    ],
+    [
+      "0x20000004",
+      "0x20000008"
+    ],
+    [
+      "0x20006000",
+      "0x20006060"
+    ],
+    [
+      "0x20000008",
+      "0x20000010"
+    ],
+    [
+      "0x20000010",
+      "0x20000a80"
+    ]
+  ],
+  "diagnostic_UNINIT": [
+    "0x20000000",
+    4
+  ],
+  "IRQ_vectors_checked": {
+    "3": "RTC_IRQHandler",
+    "7": "EXTI0_IRQHandler",
+    "8": "EXTI1_IRQHandler",
+    "9": "EXTI2_IRQHandler",
+    "10": "EXTI3_IRQHandler",
+    "11": "EXTI4_IRQHandler",
+    "12": "EXTI9_5_IRQHandler",
+    "13": "EXTI15_10_IRQHandler",
+    "50": "LPTIM_IRQHandler"
+  },
+  "compiled_inputs_checked": 76,
+  "project_references_checked": 43,
+  "Build_result": "Keil ARM Compiler6.7 direct: 0 errors, 0 warnings",
+  "ATE_hardware_status": "NOT_VERIFIED",
+  "ADC_buffer_UNINIT": [
+    "0x20006000",
+    96
+  ],
+  "IWDG_status": "CP1_V01_06_FIX_ADAPTED_WAITING_CP3_ATE"
+}

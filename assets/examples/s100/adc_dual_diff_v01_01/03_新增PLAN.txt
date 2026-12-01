@@ -1,0 +1,148 @@
+﻿// PCD009_ADC_ADD_V01_00_PLANS_BEGIN
+@@PLAN ADC_DUAL_VCC_Test
+    SITE_SEQUENCE = OFF;
+    DISABLE_BY_MARK_NO = NULL;
+    S_SETUP_FILE = c:\set.dat;
+    REMARK = ADC_DUAL_VCC_Test;
+    CALL_MACRO POWER_ON(_C_VCC_TYP);
+    // 沿用原FT供电：VCC、VCCA均为_C_VCC_TYP；不改变原POWER_ON宏。
+    // INIT复位并停核，8MHz完成校准后切换ADC64MHz，不下载集合固件。
+    RUN_PATTERN(PT104_FT_ADC_INIT:START,PT104_FT_ADC_INIT:END,1,TS_500K);
+    RUN_PATTERN(PT104_FT_DUAL_CFG:START,PT104_FT_DUAL_CFG:END,1,TS_500K);
+    LOGIC_SET_DRV_LEVEL(PD10,0.300V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PC13,0.500V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PC14,1.000V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PC15,1.500V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PA0,2.000V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PA7,2.500V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PC2,3.000V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PC3,0.700V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PA1,1.200V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PA2,1.400V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PA5,1.800V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PA6,1.600V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PB0,2.300V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PB1,2.800V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PB2,2.000V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PB10,2.500V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PC0,3.000V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PC1,0.700V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PA3,1.200V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PD4,1.400V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PD5,1.800V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PA4,1.600V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PC4,2.300V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PC5,2.800V,0.0V,0.0V,VR1);
+    LOGIC_DRIVE_PIN(ADC_DUAL_SWDP_GROUP,DRIVE_ENABLE,HIGH);
+    WAIT(5MS);
+    // 连续采集窗口只设置一次，再由PTN_TRIG过滤数据拍。
+    LOGIC_SET_AC_DATALOG(PT104_FT_DUAL_CAP:CAP_00,PT104_FT_DUAL_CAP:CAP_13_END,LOG_ENABLE_ALL,AC_IGNORE_FAIL);
+    LOGIC_DAQ_TRANSFER_SETTING(PA13,"1",TRIG=PTN_TRIG,ACLOG_FILTER_BY_PTN_TRIG_MODE);
+    RUN_PATTERN(PT104_FT_DUAL_CAP:START,PT104_FT_DUAL_CAP:END,1,TS_500K);
+    LOGIC_DAQ_DATA_READ(DATA_COUNT=448);
+    int adc_dual_data[MAX_SITE][2][14]={0};
+    // 第i对先ADC1 CHi、后ADC2 CH(13-i)，每字16bit且低位先采。
+    for(int pair=0;pair<14;pair++)
+    {
+        for(T_SOCKET=0;T_SOCKET<Sys_TEST_DIE;T_SOCKET++)
+        {
+            if(Sys_ActiveSite[T_SOCKET]==0)continue;
+            int raw1=0,raw2=0,valid1=1,valid2=1;
+            for(int bit=0;bit<16;bit++)
+            {
+                int b1=(int)Sys_SW_BUFFER_DATA[T_SOCKET][pair*32+bit];
+                int b2=(int)Sys_SW_BUFFER_DATA[T_SOCKET][pair*32+16+bit];
+                if(b1!=0 && b1!=1)valid1=0;
+                if(b2!=0 && b2!=1)valid2=0;
+                raw1 |= (b1&1)<<bit;
+                raw2 |= (b2&1)<<bit;
+            }
+            // 无效数据或高位异常送-1判FAIL，不先截成12bit掩盖异常。
+            adc_dual_data[T_SOCKET][0][pair]=(valid1 && raw1<=4095)?raw1:-1;
+            adc_dual_data[T_SOCKET][1][13-pair]=(valid2 && raw2<=4095)?raw2:-1;
+        }
+    }
+    for(int ch=0;ch<14;ch++)
+    {
+        if(checkPortBit(1,_C_ADC_DUAL_A1_pin_num[ch])==1)
+        {
+            sprintf(_C_LOG_MSG_ADC_DUAL_ADD,"ADC_DUAL_A1_CH%d_%s_Verify",ch,_C_ADC_DUAL_A1_pin[ch]);
+            for(T_SOCKET=0;T_SOCKET<Sys_TEST_DIE;T_SOCKET++)
+            {
+                if(Sys_ActiveSite[T_SOCKET]==0)continue;
+                GBX[1+1024*T_SOCKET]=adc_dual_data[T_SOCKET][0][ch];
+            }
+            C_COMPARE(GBX2,DOWN_LIMIT=_C_ADC_DUAL_A1_low[ch],UP_LIMIT=_C_ADC_DUAL_A1_high[ch],LOG_ALIAS=_C_LOG_MSG_ADC_DUAL_ADD);
+        }
+        if(checkPortBit(1,_C_ADC_DUAL_A2_pin_num[ch])==1)
+        {
+            sprintf(_C_LOG_MSG_ADC_DUAL_ADD,"ADC_DUAL_A2_CH%d_%s_Verify",ch,_C_ADC_DUAL_A2_pin[ch]);
+            for(T_SOCKET=0;T_SOCKET<Sys_TEST_DIE;T_SOCKET++)
+            {
+                if(Sys_ActiveSite[T_SOCKET]==0)continue;
+                GBX[1+1024*T_SOCKET]=adc_dual_data[T_SOCKET][1][ch];
+            }
+            C_COMPARE(GBX2,DOWN_LIMIT=_C_ADC_DUAL_A2_low[ch],UP_LIMIT=_C_ADC_DUAL_A2_high[ch],LOG_ALIAS=_C_LOG_MSG_ADC_DUAL_ADD);
+        }
+    }
+    LOGIC_DRIVE_PIN(ADC_DUAL_SWDP_GROUP,DRIVE_DISABLE);
+    CALL_MACRO POWER_OFF();
+    CONDITION
+        IF_FAIL
+            REJECT_BIN =26;
+@@END_PLAN
+
+@@PLAN ADC_DIFF_VCC_Test
+    SITE_SEQUENCE = OFF;
+    DISABLE_BY_MARK_NO = NULL;
+    S_SETUP_FILE = c:\set.dat;
+    REMARK = ADC_DIFF_VCC_Test;
+    CALL_MACRO POWER_ON(_C_VCC_TYP);
+    // 差分选路采用未验证旧参考的SQR/DIFSEL，首次须保留原始码验证。
+    RUN_PATTERN(PT104_FT_ADC_INIT:START,PT104_FT_ADC_INIT:END,1,TS_500K);
+    RUN_PATTERN(PT104_FT_DIFF_CFG:START,PT104_FT_DIFF_CFG:END,1,TS_500K);
+    LOGIC_SET_DRV_LEVEL(PC3,1.650V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PA1,1.650V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PD4,2.300V,0.0V,0.0V,VR1);
+    LOGIC_SET_DRV_LEVEL(PD5,1.000V,0.0V,0.0V,VR1);
+    LOGIC_DRIVE_PIN(DIFF_ADC_PPMU_GROUP,DRIVE_ENABLE,HIGH);
+    WAIT(5MS);
+    // 连续采集窗口只设置一次，再由PTN_TRIG过滤数据拍。
+    LOGIC_SET_AC_DATALOG(PT104_FT_DIFF_CAP:CAP_00,PT104_FT_DIFF_CAP:CAP_01_END,LOG_ENABLE_ALL,AC_IGNORE_FAIL);
+    LOGIC_DAQ_TRANSFER_SETTING(PA13,"1",TRIG=PTN_TRIG,ACLOG_FILTER_BY_PTN_TRIG_MODE);
+    RUN_PATTERN(PT104_FT_DIFF_CAP:START,PT104_FT_DIFF_CAP:END,1,TS_500K);
+    LOGIC_DAQ_DATA_READ(DATA_COUNT=32);
+    int adc_diff_data[MAX_SITE][2]={0};
+    int adc_diff_present[2]={checkPortBit(2,0x33,0x11),checkPortBit(2,0x44,0x45)};
+    for(int adc=0;adc<2;adc++)
+    {
+        if(adc_diff_present[adc]==0)
+        {
+            WRITELN("ADC_DIFF pair not bonded: skipped, no result judged");
+            continue;
+        }
+        if(adc==0)sprintf(_C_LOG_MSG_ADC_DIFF_ADD,"ADC_DIFF_A1_PC3_PA1_Verify");
+        else sprintf(_C_LOG_MSG_ADC_DIFF_ADD,"ADC_DIFF_A2_PD4_PD5_Verify");
+        for(T_SOCKET=0;T_SOCKET<Sys_TEST_DIE;T_SOCKET++)
+        {
+            if(Sys_ActiveSite[T_SOCKET]==0)continue;
+            int raw=0,valid=1;
+            for(int bit=0;bit<16;bit++)
+            {
+                int value=(int)Sys_SW_BUFFER_DATA[T_SOCKET][adc*16+bit];
+                if(value!=0 && value!=1)valid=0;
+                raw |= (value&1)<<bit;
+            }
+            adc_diff_data[T_SOCKET][adc]=(valid && raw<=4095)?raw:-1;
+            GBX[1+1024*T_SOCKET]=adc_diff_data[T_SOCKET][adc];
+        }
+        C_COMPARE(GBX2,DOWN_LIMIT=_C_ADC_DIFF_low[adc],UP_LIMIT=_C_ADC_DIFF_high[adc],LOG_ALIAS=_C_LOG_MSG_ADC_DIFF_ADD);
+    }
+    LOGIC_DRIVE_PIN(DIFF_ADC_PPMU_GROUP,DRIVE_DISABLE);
+    CALL_MACRO POWER_OFF();
+    CONDITION
+        IF_FAIL
+            REJECT_BIN =26;
+@@END_PLAN
+// PCD009_ADC_ADD_V01_00_PLANS_END
+

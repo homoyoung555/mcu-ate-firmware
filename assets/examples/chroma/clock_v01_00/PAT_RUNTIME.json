@@ -1,0 +1,146 @@
+{
+  "basis": "actual PAT vectors, RPT expanded; TS2=2000ns",
+  "ATE_elapsed_measurement": "NOT RUN",
+  "patterns": [
+    {
+      "package": "SWD_CLOCK_PROD_V01_00_20261029",
+      "pattern": "PCD102_HSI8M_PA8_AUTO",
+      "file": "PCD102_HSI8M_PA8_AUTO.pat",
+      "expanded_vectors": 1873,
+      "timeset": "TS2",
+      "period_ns": 2000,
+      "nominal_ms": 3.746,
+      "sha256": "82e87ec8d469213e405374a0b9af344e85e14df592eb3b835c5aab04cfdcba88"
+    },
+    {
+      "package": "SWD_CLOCK_PROD_V01_00_20261029",
+      "pattern": "PCD102_HSI16M_PA8_AUTO",
+      "file": "PCD102_HSI16M_PA8_AUTO.pat",
+      "expanded_vectors": 4443,
+      "timeset": "TS2",
+      "period_ns": 2000,
+      "nominal_ms": 8.886,
+      "sha256": "07f53fd1ae08ebfabf85b1bd9870be05b93e3132ff02a05b8128e423d403ab94"
+    },
+    {
+      "package": "SWD_CLOCK_PROD_V01_00_20261029",
+      "pattern": "PCD102_HSI24M_PA8_AUTO",
+      "file": "PCD102_HSI24M_PA8_AUTO.pat",
+      "expanded_vectors": 4443,
+      "timeset": "TS2",
+      "period_ns": 2000,
+      "nominal_ms": 8.886,
+      "sha256": "c46cde8295a23afa2a715d3e0537ce2cde96b4db682f7a20e1a54e9fdf2f4000"
+    },
+    {
+      "package": "SWD_CLOCK_PROD_V01_00_20261029",
+      "pattern": "PCD102_HSI48M_PA8_AUTO",
+      "file": "PCD102_HSI48M_PA8_AUTO.pat",
+      "expanded_vectors": 4443,
+      "timeset": "TS2",
+      "period_ns": 2000,
+      "nominal_ms": 8.886,
+      "sha256": "86746322c9dc2e633d60976a909b5c849c34db8b69247d304fe30c2cb5b994db"
+    },
+    {
+      "package": "SWD_CLOCK_PROD_V01_00_20261029",
+      "pattern": "PCD102_HSE_BYPASS_PA8",
+      "file": "PCD102_HSE_BYPASS_PA8.pat",
+      "expanded_vectors": 2299,
+      "timeset": "TS2",
+      "period_ns": 2000,
+      "nominal_ms": 4.598,
+      "sha256": "4ce2b1a76179e038b65aa81915bf5d38d452f9af450c5bb9cc66eecde0430fa8"
+    },
+    {
+      "package": "SWD_CLOCK_PROD_V01_00_20261029",
+      "pattern": "PCD102_HSE_XTAL_PA8",
+      "file": "PCD102_HSE_XTAL_PA8.pat",
+      "expanded_vectors": 2299,
+      "timeset": "TS2",
+      "period_ns": 2000,
+      "nominal_ms": 4.598,
+      "sha256": "147ec2ed10ab10366e21318398ecf40a9039da582160e9a52546a24ecd59f928"
+    },
+    {
+      "package": "SWD_CLOCK_PROD_V01_00_20261029",
+      "pattern": "PCD102_LSI_PA8",
+      "file": "PCD102_LSI_PA8.pat",
+      "expanded_vectors": 4486,
+      "timeset": "TS2",
+      "period_ns": 2000,
+      "nominal_ms": 8.972,
+      "sha256": "c4651616648f835e3ef0f77571ceb7a47d36bec9998e926f65812d3e7c584af7"
+    },
+    {
+      "package": "SWD_CLOCK_PROD_V01_00_20261029",
+      "pattern": "PCD102_LSE_BYPASS_PA8",
+      "file": "PCD102_LSE_BYPASS_PA8.pat",
+      "expanded_vectors": 5978,
+      "timeset": "TS2",
+      "period_ns": 2000,
+      "nominal_ms": 11.956,
+      "sha256": "1d42cea0859977d19c48a7052e4f1e429354f38a8b219c0b8c17adcde791ceb5"
+    },
+    {
+      "package": "SWD_CLOCK_PROD_V01_00_20261029",
+      "pattern": "PCD102_LSE_XTAL_PA8",
+      "file": "PCD102_LSE_XTAL_PA8.pat",
+      "expanded_vectors": 5978,
+      "timeset": "TS2",
+      "period_ns": 2000,
+      "nominal_ms": 11.956,
+      "sha256": "bb5104098322d160130982c058b44fbdfcac995fa087882347352e11156c40b1"
+    },
+    {
+      "package": "SWD_CLOCK_PROD_V01_00_20261029",
+      "pattern": "PCD102_PLL_HSI4_X10_PA8",
+      "file": "PCD102_PLL_HSI4_X10_PA8.pat",
+      "expanded_vectors": 2550,
+      "timeset": "TS2",
+      "period_ns": 2000,
+      "nominal_ms": 5.1,
+      "sha256": "c556124a2d4eebb7cffb3f51e58aa0821faa2e2a1c784500945de81fa92c2340"
+    },
+    {
+      "package": "SWD_CLOCK_PROD_V01_00_20261029",
+      "pattern": "PCD102_PLL_HSI8_X3_PA8",
+      "file": "PCD102_PLL_HSI8_X3_PA8.pat",
+      "expanded_vectors": 2550,
+      "timeset": "TS2",
+      "period_ns": 2000,
+      "nominal_ms": 5.1,
+      "sha256": "a33fc37c1657343c587d7fce5482eb765037af2addc0e460230e3bbd5975ee2b"
+    },
+    {
+      "package": "SWD_CLOCK_PROD_V01_00_20261029",
+      "pattern": "PCD102_PLL_HSI16_X12_PA8",
+      "file": "PCD102_PLL_HSI16_X12_PA8.pat",
+      "expanded_vectors": 5469,
+      "timeset": "TS2",
+      "period_ns": 2000,
+      "nominal_ms": 10.938,
+      "sha256": "a8078609557b68e74a489d3edb26593cc55c483ca7826d92b1eb3510b1e9057a"
+    },
+    {
+      "package": "SWD_CLOCK_PROD_V01_00_20261029",
+      "pattern": "PCD102_PLL_HSE15_X2_PA8",
+      "file": "PCD102_PLL_HSE15_X2_PA8.pat",
+      "expanded_vectors": 2550,
+      "timeset": "TS2",
+      "period_ns": 2000,
+      "nominal_ms": 5.1,
+      "sha256": "e35aad5e8c19644e0e479e8dce8dc42cecfef6dccedd7e34f189e1746bd28937"
+    },
+    {
+      "package": "SWD_CLOCK_PROD_V01_00_20261029",
+      "pattern": "PCD102_PLL_HSE12_X16_PA8",
+      "file": "PCD102_PLL_HSE12_X16_PA8.pat",
+      "expanded_vectors": 2899,
+      "timeset": "TS2",
+      "period_ns": 2000,
+      "nominal_ms": 5.798,
+      "sha256": "ca1ae4006cea8f558c85f0a9feac5ae10856ca6889412e68226efb7139500e8c"
+    }
+  ]
+}

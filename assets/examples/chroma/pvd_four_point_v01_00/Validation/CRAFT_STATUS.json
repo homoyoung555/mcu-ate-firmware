@@ -1,0 +1,11 @@
+{
+  "status": "NOT_RUN_COMPILER_UNAVAILABLE",
+  "tools": {
+    "deccmp": null,
+    "patcmp": null,
+    "plncmp": null
+  },
+  "PLN_compiled": false,
+  "PAT_compiled": false,
+  "hardware_verified": false
+}

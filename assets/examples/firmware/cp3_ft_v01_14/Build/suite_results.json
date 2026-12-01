@@ -1,0 +1,72 @@
+[
+  {
+    "test": "test_arm_phase1.py",
+    "exit_code": 0,
+    "tail": "til ATE handshake; HCLK/PCLK1/PCLK2 H5ms/L restore then next frame; short pulse rejected PASS\r\n"
+  },
+  {
+    "test": "test_arm_pvd.py",
+    "exit_code": 0,
+    "tail": " PVDL, blocked CR2 write, HSI fault, stopped settle timer: fail before SWD GPIO takeover PASS\r\n"
+  },
+  {
+    "test": "test_arm_compat.py",
+    "exit_code": 0,
+    "tail": " PA8 collision and short restore rejected; conflicting legacy PLL 0A remains unsupported PASS\r\n"
+  },
+  {
+    "test": "test_arm_hsi_startup.py",
+    "exit_code": 0,
+    "tail": "uous boundary, invalid FT roles/tolerance/options; no stimulus remains asleep with no HH PASS\r\n"
+  },
+  {
+    "test": "test_hsi_async_dma.py",
+    "exit_code": 0,
+    "tail": "fect100kHz DMA events, optimistic/sensitivity instruction costs. No silicon timing claim.\"\r\n}\r\n"
+  },
+  {
+    "test": "test_arm_adc_dma.py",
+    "exit_code": 0,
+    "tail": " \"Synthetic ADC/DMA MMIO, actual linked ARM code; no analog, silicon timing, or ATE proof\"\r\n}\r\n"
+  },
+  {
+    "test": "test_arm_adc_internal.py",
+    "exit_code": 0,
+    "tail": "guration and DMA handoff, synthetic peripheral/stimulus model; no analog or silicon proof\"\r\n}\r\n"
+  },
+  {
+    "test": "test_arm_power_run.py",
+    "exit_code": 0,
+    "tail": "me: HSI1MHz sleep, stimulus high, MR/HSI8 restored, final SWD-route HH; no new POWER PLL call\r\n"
+  },
+  {
+    "test": "test_arm_power_periph.py",
+    "exit_code": 0,
+    "tail": "tic transport/MMIO. No silicon current or hardware clock-establishment timing validation.\"\r\n}\r\n"
+  },
+  {
+    "test": "test_arm_iwdg_full.py",
+    "exit_code": 0,
+    "tail": " are test conditions, not proven field root cause; no physical short-period timing proof.\"\r\n}\r\n"
+  },
+  {
+    "test": "test_rtc_host.py",
+    "exit_code": 0,
+    "tail": "rm patterns, IRQ loss/wrong source, timer wrap/freeze, source/sync faults and actual dispatch\r\n"
+  },
+  {
+    "test": "test_arm_pll_monitor.py",
+    "exit_code": 0,
+    "tail": "ured, through waiting/receiving full next frame; disarm before deliberate reconfiguration\"\r\n}\r\n"
+  },
+  {
+    "test": "test_arm_comp.py",
+    "exit_code": 0,
+    "tail": "OMP/receiver; register fault model only, no analog/100ns or silicon startup qualification\"\r\n}\r\n"
+  },
+  {
+    "test": "test_arm_dac.py",
+    "exit_code": 0,
+    "tail": " receiver, synthetic register/timer model; no analog, PAD mapping or minimum timing proof\"\r\n}\r\n"
+  }
+]

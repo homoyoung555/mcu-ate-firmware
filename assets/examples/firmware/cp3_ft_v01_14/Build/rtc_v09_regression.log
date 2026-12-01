@@ -1,0 +1,1 @@
+PASS: LSE delayed-ready model, missing-clock with RDY high rejected, RDYSEL stuck rejected; RTC modes 00..03, real ISR, early/stale flags, both alarm patterns, IRQ loss/wrong source, timer wrap/freeze, source/sync faults and actual dispatch

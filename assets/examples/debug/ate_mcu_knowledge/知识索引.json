@@ -1,0 +1,58 @@
+{
+  "title": "ATE–MCU 芯片调试思路知识库",
+  "schema_version": 1,
+  "created": "2026-11-04",
+  "updated": "2026-11-04",
+  "entry": "00_知识库导航.txt",
+  "methods": [
+    {
+      "id": "METHOD-001",
+      "title": "用最小实验区分问题",
+      "path": "01_通用方法/001_用最小实验区分问题.txt"
+    },
+    {
+      "id": "METHOD-002",
+      "title": "用已知标识验证数据链路",
+      "path": "01_通用方法/002_用已知标识验证数据链路.txt"
+    },
+    {
+      "id": "METHOD-003",
+      "title": "调试固件的触发与交接",
+      "path": "01_通用方法/003_调试固件的触发与交接.txt"
+    }
+  ],
+  "cases": [
+    {
+      "id": "DBG-0001",
+      "product": "PCD102",
+      "date": "2026-11-04",
+      "title": "HSI Trim取数顺序互换",
+      "path": "02_实战案例/DBG-0001_PCD102_HSI_TRIM取数顺序互换/案例复盘.txt",
+      "tags": [
+        "ATE",
+        "MCU",
+        "HSI Trim",
+        "FBIST",
+        "capture",
+        "Flash",
+        "已知标识",
+        "槽位互换",
+        "SWD交接",
+        "计数溢出排查"
+      ],
+      "symptom": "8/16MHz正常，24MHz偏低、48MHz偏高；8/16 Trim相同掩盖互换",
+      "confirmed": "CPU按地址写ABCD，当前ATE四结果打印BADC；端到端槽位映射两两互换",
+      "status": "局部原因已实测确认，修正待验证",
+      "pending": [
+        "纠正后debug输出ABCD",
+        "恢复正式Trim并完成OTP/加载后的四档MCO复测"
+      ],
+      "method_ids": [
+        "METHOD-001",
+        "METHOD-002",
+        "METHOD-003"
+      ]
+    }
+  ],
+  "template": "03_案例模板/新案例模板.txt"
+}

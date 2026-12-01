@@ -1,0 +1,37 @@
+{
+  "result": "PASS",
+  "AXF_sha256": "29ad949e2369ab7d9c230a6972d5fcf5f02facebd0e6a6417ca10827c9d459d4",
+  "frame_hex": "01 0D 02 01 06",
+  "roles": "PC1 rising wake input; PD10 L before sleep, first post-WFE STR raises H",
+  "naked_helper_hex": "bff34f8f20bf01607047",
+  "first_instruction_after_WFE": "STR r1,[r0]",
+  "post_wake_clock_at_marker": 1000000,
+  "faults_rejected": [
+    "initial_high",
+    "early_gpio",
+    "early_pulse",
+    "option_resets_stop",
+    "wrong_event",
+    "level_without_edge",
+    "no_restore_ready",
+    "missing_PC1_edge_no_marker_for_ATE_timeout",
+    "invalid_frame_010D010106",
+    "invalid_frame_010D020206",
+    "invalid_frame_010D020107",
+    "missing_last_byte_no_marker"
+  ],
+  "final_marker_held_H": true,
+  "PC1_remains_input": true,
+  "positive_cases": [
+    "held_high",
+    "pulse_ended_before_CPU_readback"
+  ],
+  "IMR_hardware_PR_latch_checked": true,
+  "post_wake_PC1_level_reads": 0,
+  "ATE_deadline_us": 15,
+  "fixed_1ms_high_requirement": false,
+  "no_generic_HH_publish": true,
+  "RTC_BKP_independent": true,
+  "fault_poll_counter_shortened_to": 8,
+  "limits": "Synthetic byte/MMIO/WFE/PR-latch events execute real linked ARM; no proof of physical15us timing, pad slew or Stop dwell. User specified15us; original420 PAT search stopped at user request."
+}

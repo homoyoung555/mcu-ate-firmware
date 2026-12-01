@@ -1,0 +1,19 @@
+LR_IROM1 0x08000000 0x00020000 {
+  ER_IROM1 0x08000000 0x00020000 {
+    *.o (RESET, +First)
+    *(InRoot$$Sections)
+    .ANY (+RO)
+  }
+  ; 固定4字节，不进入C运行库初始化表。
+  RW_ATE_DIAG 0x20000000 UNINIT 0x00000004 {
+    ate_diag_430.o (.bss.ate_diag_430)
+  }
+  ; 普通RAM仍从+4使用，此处放4字节SystemCoreClock。
+  RW_IRAM1_HEAD 0x20000004 0x00000004 {
+    ate_board_430.o (.data.ate_clock_430)
+  }
+  ; 含栈/堆的区域须8字节对齐，沿现工程48KB末端不变。
+  RW_IRAM1 0x20000008 0x0000BFF8 {
+    .ANY (+RW +ZI)
+  }
+}

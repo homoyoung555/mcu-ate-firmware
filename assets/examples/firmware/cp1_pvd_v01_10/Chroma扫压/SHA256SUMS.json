@@ -1,0 +1,13 @@
+{
+  "MANIFEST.json": "93994d6e367ead32cfddc7cf03c31802fcc8180b76386b6eeaaa95d055029e3d",
+  "pat/PD10_PC1_Compare.pat": "34985070acb27df1d5f20fe23465cb7338ed35cd27675a47e0f6fd2f652e5528",
+  "pat/PD10_Trigger_LHL_5mS.pat": "45e1bbb889eb4f2377c2ca8a1647cef1cb222af365bcba0bfa6948f7db627bab",
+  "pat/TrigPin_send_num.pat": "2d42a30ada022d5cb8d9681f0020d79e0232da5dcfda30e07a7cdba58802f37e",
+  "Pvd_Shmoo_CP1_直接加入PLN.txt": "c661ff8a84ef19a48324c19fb6ee82a65bb3a94577c0daf46463b88f93aa72d6",
+  "README_怎么加入CP1和看数据.txt": "8770b244474527e889a7f43bfab8a996e40f95dba01b6b1581e5897f0ac31e16",
+  "TEST_PRO_添加这一行.txt": "bf45a529d70f1814c12f5cdd3d64d6c16b29f492ca6c0dc672d01d3ce45587fa",
+  "Validation/CRAFT_STATUS.json": "c914896a6d30dec342e03b4d0b6c67defff2a8dd1f1d48a0fb3a571bf5060553",
+  "Validation/HOST_BUILD.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "Validation/LOGIC_VALIDATION.json": "7611c1c9bcb1ce2730cf3910d9846ccd6db63be2a2f8914132b507c240837eb3",
+  "Validation/SOURCES.json": "b7d6bb66ef210547050b1bf55959331719e3f0780588488bf4517048d9997e90"
+}

@@ -1,0 +1,5 @@
+﻿// 电压为评审示例；按你的FT条件修改，并在现场加入TS_COMP100后，将两个标志置1。
+int _C_COMP_VOLTAGES_EDITED=0;
+int _C_COMP_TIMING_READY=0;
+double _C_COMP_VOH=1.815;
+double _C_COMP_VOL=1.485;

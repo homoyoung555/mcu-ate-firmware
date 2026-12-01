@@ -1,0 +1,27 @@
+{
+  "baseline_PLN": {
+    "path": "D:\\Codex\\MCU\\TEMP\\CP3_V08_FBIST_PD_SWD_PE_20261124\\CP3\\V_PCD2604V1_PY32F430A_25C_V00_50_5SC_CP3.pln",
+    "sha256": "c39afa66fd9c23bdeef79ef1f8eedd27ec83970590958404aa75b27bf2a29e05"
+  },
+  "generator_sources": [
+    {
+      "path": "D:\\Codex\\MCU\\MCU_Workbench\\analog_sweep.py",
+      "sha256": "aa9612757c69afacd6ca0514068f9e31d2d6dedbc55a4e3f83a8ec6bcc89b00b"
+    },
+    {
+      "path": "D:\\Codex\\MCU\\MCU_Workbench\\program_gen\\core\\pvd_test.py",
+      "sha256": "42cbee8adbc86cfc39e4b60e2da50bad82365b796d6f8a1e5c8ef650e0882148"
+    },
+    {
+      "path": "D:\\Codex\\MCU\\MCU_Workbench\\program_gen\\platforms\\chroma\\pvd_test_renderer.py",
+      "sha256": "285604c97c43b7dab7bc42f0ca61d6bddcd7f02db2f0a00dd0a80b2fb3d8b7f7"
+    }
+  ],
+  "firmware": {
+    "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\CP3_FT共用\\V01_14_DAC_RM_20261123\\PCD102_CP3_FT_V01_14_DAC_RM.hex",
+    "sha256": "903605bee4bd3f4356c73669426aa7e5ca793134c59b2067eb3bb8cb22e8c44c"
+  },
+  "original_sources_edited": false,
+  "generator_code_edited": false,
+  "workbook_edited": false
+}

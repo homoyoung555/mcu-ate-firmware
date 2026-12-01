@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "AXF_sha256": "a30175a5b6d0cac1c4bf795fd98a1e760a5b845809123f5154c650eb8fc858f4",
+  "reports": [
+    "RUN: requestedD/R, marker, reset resume, consume marker/flags, wordIWDG, HH PASS",
+    "Stop1-short: requestedD/R, marker, reset resume, consume marker/flags, wordIWDG, HH PASS",
+    "Stop1-long: requestedD/R, marker, reset resume, consume marker/flags, wordIWDG, HH PASS"
+  ],
+  "access_width": 32,
+  "PR_PVU_before_RLR": true,
+  "BKP_gate_modeled": true,
+  "faults": "mixed reset, missing marker, sync timeout",
+  "hardware": "NOT_TESTED",
+  "limits": "Actual ARM with byte/MMIO/reset fixture; gated BKP and start-required sync are test conditions, not proven field root cause; no physical short-period timing proof."
+}

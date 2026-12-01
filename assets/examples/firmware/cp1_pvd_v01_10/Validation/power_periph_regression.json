@@ -1,0 +1,28 @@
+{
+  "result": "PASS",
+  "AXF_sha256": "29ad949e2369ab7d9c230a6972d5fcf5f02facebd0e6a6417ca10827c9d459d4",
+  "pure_power_frames": 40,
+  "modes": "MR/LPR, Normal/Boost, Sleep/Stop/Standby0/1/Run, clockOFF/ON",
+  "gate_masks": {
+    "0x40021070": "0x100f3",
+    "0x40021074": "0x3f",
+    "0x40021078": "0x3",
+    "0x40021080": "0x1001fe",
+    "0x40021084": "0x80010100",
+    "0x40021088": "0x10c31043",
+    "0x4002108c": "0x1133b01"
+  },
+  "faults_rejected": [
+    "invalid_option_2",
+    "invalid_option_255",
+    "old_frame_without_mandatory_option_waits_no_current_hold",
+    "gate_on_blocked",
+    "gate_off_blocked",
+    "WWDGEN_already_RS_locked_rejects_false_OFF"
+  ],
+  "gate_readback_checked": true,
+  "reserved_and_UART3_conflict_bit_preserved": true,
+  "WWDGEN_RS_modeled": true,
+  "functional_WWDG_ADC_DAC_start_writes": 0,
+  "scope": "Actual linked ARM and synthetic transport/MMIO. No silicon current or hardware clock-establishment timing validation."
+}

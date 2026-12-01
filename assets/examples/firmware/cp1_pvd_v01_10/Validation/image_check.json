@@ -1,0 +1,84 @@
+{
+  "result": "PASS",
+  "HEX_sha256": "35a482572847c584ac2fdfc87dbde3c2a0827d6e2dd99a7ab12ccf24bee980fd",
+  "AXF_sha256": "29ad949e2369ab7d9c230a6972d5fcf5f02facebd0e6a6417ca10827c9d459d4",
+  "HEX_AXF_equal": true,
+  "flash_bytes": 27000,
+  "changed_existing_sources": [
+    "ate_dispatch_430.c",
+    "ate_iwdg_430.c",
+    "ate_power_430.c"
+  ],
+  "new_source": "ate_pvd_cp1_430.c",
+  "original_V01_09_unchanged": true,
+  "compiled_inputs": [
+    {
+      "path": "Firmware/ATE_430_CP1_PVD_V01_10_20261127/MDK-ARM/startup_py32f430xx.s",
+      "sha256": "c8827d34b823de53becb3116c7d23295c17bb653e6441a77d500e0eefaaa0f45"
+    },
+    {
+      "path": "Firmware/ATE_430_CP1_PVD_V01_10_20261127/Src/main.c",
+      "sha256": "eea80f3292dc2ff0bfd4fa22ac8a801f179d31f5c563baaf8adff0318e2dc27a"
+    },
+    {
+      "path": "Firmware/ATE_430_CP1_PVD_V01_10_20261127/Src/ate_board_430.c",
+      "sha256": "fc32d69cac4b16b195a2d6f25279e2b22725e3b8aa948075aa29a29e4e8c2fd0"
+    },
+    {
+      "path": "Firmware/ATE_430_CP1_PVD_V01_10_20261127/Src/ate_config_430.c",
+      "sha256": "6eb86f16886396ad8655286eaaf571ea820720aabf8ea27a3cfaa4d0c6c2417a"
+    },
+    {
+      "path": "Firmware/ATE_430_CP1_PVD_V01_10_20261127/Src/ate_diag_430.c",
+      "sha256": "2f5c6ad78e2e5779936199bb84d892e10d8841252c3c9cb0a137331d31cc13cf"
+    },
+    {
+      "path": "Firmware/ATE_430_CP1_PVD_V01_10_20261127/Src/ate_dispatch_430.c",
+      "sha256": "a0440cfd770a00e064b17071ced7bcb23dea488bc14975df8c44410ed0540094"
+    },
+    {
+      "path": "Firmware/ATE_430_CP1_PVD_V01_10_20261127/Src/ate_result_430.c",
+      "sha256": "4aa89fa3701832373eef8976371ec9341f9dd02444ac88becbfc0abe42bd6b4f"
+    },
+    {
+      "path": "Firmware/ATE_430_CP1_PVD_V01_10_20261127/Src/ate_bkp_430.c",
+      "sha256": "a8e9d536b0ace64b2fc1720ec8dad23863389b8dd217d4cf64ac1f4f04855186"
+    },
+    {
+      "path": "Firmware/ATE_430_CP1_PVD_V01_10_20261127/Src/ate_rtc_430.c",
+      "sha256": "c8fb6434d378387c9071acd419db229729eb8a4ff0d37c60f3ce596698cb46c1"
+    },
+    {
+      "path": "Firmware/ATE_430_CP1_PVD_V01_10_20261127/Src/ate_iwdg_430.c",
+      "sha256": "6ab71e3de20b08d1f7ad664cd735d9fab117addde1258f548a73e29aac61421f"
+    },
+    {
+      "path": "Firmware/ATE_430_CP1_PVD_V01_10_20261127/Src/ate_lsi_430.c",
+      "sha256": "1536792401e2000112022f8a6dfdc2e2e8e8c1e6331b7d287d4bd88c8cb3cafb"
+    },
+    {
+      "path": "Firmware/ATE_430_CP1_PVD_V01_10_20261127/Src/ate_cp1_clock_430.c",
+      "sha256": "36de7998b477094e5cdfeef11d9e2dea23d9dfa461071872ca3fd885baa8a666"
+    },
+    {
+      "path": "Firmware/ATE_430_CP1_PVD_V01_10_20261127/Src/ate_flash_430.c",
+      "sha256": "8dcdd4410804426556645d0db582d4112a4cad4918897ea8653eb1b201de738c"
+    },
+    {
+      "path": "Firmware/ATE_430_CP1_PVD_V01_10_20261127/Src/ate_power_430.c",
+      "sha256": "9a3b5a4f9a9b3cc21dba63ca75fced197a19dac744cac8d1db26b9778f29723d"
+    },
+    {
+      "path": "Firmware/ATE_430_CP1_PVD_V01_10_20261127/Src/ate_pvd_cp1_430.c",
+      "sha256": "eb37a47ad664e0de06507b8ac7cc401ef9315463840e570b84ab25844be02cb6"
+    },
+    {
+      "path": "Firmware/ATE_Common/Src/ate_receiver.c",
+      "sha256": "314d98e69e8830eacd38627b44bac239b7f1b7279b25efd96ae310f746c1f2a3"
+    },
+    {
+      "path": "Firmware/ATE_Common/Src/ate_core.c",
+      "sha256": "48a00ad4e6f87990d9b2d20b398650d987f6b058a10d16ef6c3afffa7aa69c95"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+// CP1 PVD data collection, firmware CP1_PVD_SWEEP_V01_10.hex.
+// Existing CP1 rails: VCC6=MLDPS, VREFP=PPMU. No CP3 extra-rail assumptions.
+// Add all three functions to the current PLN; call Pvd_Shmoo() in TEST_PRO.
+
+int PVD_CP1_LVL=5; // Slot5 is unused in the supplied72Site CP1 baseline; other level slots stay intact.
+
+PVD_CP1_POWER_STEP(double vccVolt,int rising)
+{
+  double refVolt=(vccVolt<3.3V)?vccVolt:3.3V;
+  // On falling VDD lower VREFP first; on rising VDD raise VCC6 first.
+  // Keep the original POWER_ON/OFF relay connection throughout the entire sweep.
+  if(rising==0)
+  {
+    FORCE_V_PPMU(VREFP,refVolt, ,@32mA, ,2mS);
+  }
+  FORCE_V_MLDPS(VCC6,vccVolt,@6V,@500mA,200mA,NORM,ON,2mS);
+  if(rising!=0)
+  {
+    FORCE_V_PPMU(VREFP,refVolt, ,@32mA, ,2mS);
+  }
+  SET_LEVELN(PVD_CP1_LVL,IO_ALLPINS,0V,vccVolt,vccVolt*0.45,vccVolt*0.55,0uA,0uA,vccVolt*0.5,,);
+  LEVELS(PVD_CP1_LVL,3mS);
+  WAIT(10mS); // Initial collection settle budget, not a qualified production minimum.
+}
+
+Pvd_Shmoo_CP1_Cases()
+{
+  // All voltages below are capture ranges, not product acceptance limits.
+  int down_start_mv[7]={3200,3350,3600,4050,4300,4550,4800};
+  int down_end_mv[7]  ={2600,2750,3000,3450,3700,3950,4200};
+  int rise_end_mv[7]  ={3300,3450,3700,4150,4400,4650,4900};
+  int step_mv=10; // Integer mV steps: no floating-point loop boundary drift.
+  int down_start_ok[MAX_SITE],rise_start_ok[MAX_SITE];
+  int down_found[MAX_SITE],rise_found[MAX_SITE],sample[MAX_SITE];
+  int compare_plan[MAX_SITE];
+  double down_result[MAX_SITE],rise_result[MAX_SITE];
+  char snd_st[64],snd_sp[64],log_msg[64];
+
+  for(int item=0;item<7;item++)
+  {
+    for(int index=0;index<MAX_SITE;index++)
+    {
+      down_start_ok[index]=0;rise_start_ok[index]=0;
+      down_found[index]=0;rise_found[index]=0;sample[index]=0;
+      compare_plan[index]=FAIL;down_result[index]=0;rise_result[index]=0;
+    }
+    POWER_ON(VCC_MAX);
+    // CP1 POWER_ON already connects VREFP PPMU at3.3V and all required relays.
+    PIN_MODE(PD10,NRZ,EDGE,ENABLE,IO_NRZ,OFF);
+    PIN_MODE(PC1,NRZ,EDGE,ENABLE,IO_OFF,OFF);
+
+    TEST_NUM++;
+    TEST_NO(TEST_NUM);DATALOG_MSG="PVD_CP1_HANDSHAKE";
+    JUDGE_PAT(PD10_Trigger_LHL_5mS,__PD10_Trigger_LHL_5mS);
+    TEST_NUM++;
+    TEST_NO(TEST_NUM);DATALOG_MSG="PVD_CP1_SEND_01";
+    JUDGE_PAT(TrigPin_send_num:s01_ST,TrigPin_send_num:s01_SP);
+    PIN_MODE(PD10,NRZ,EDGE,ENABLE,IO_OFF,OFF);
+    WAIT(500uS);
+    PIN_MODE(PD10,NRZ,EDGE,ENABLE,IO_NRZ,OFF);
+    TEST_NUM++;
+    TEST_NO(TEST_NUM);DATALOG_MSG="PVD_CP1_SEND_0E";
+    JUDGE_PAT(TrigPin_send_num:s0E_ST,TrigPin_send_num:s0E_SP);
+    PIN_MODE(PD10,NRZ,EDGE,ENABLE,IO_OFF,OFF);
+    WAIT(200uS);
+    PIN_MODE(PD10,NRZ,EDGE,ENABLE,IO_NRZ,OFF);
+    sprintf(snd_st,"TrigPin_send_num:s%02X_ST",item+1);
+    sprintf(snd_sp,"TrigPin_send_num:s%02X_SP",item+1);
+    TEST_NUM++;
+    TEST_NO(TEST_NUM);DATALOG_MSG=snd_st;
+    JUDGE_PAT(SX:snd_st,SX:snd_sp);
+    // Do not hold the last transmitted bit while the firmware takes over PD10.
+    PIN_MODE(PD10,NRZ,EDGE,ENABLE,IO_OFF,OFF);
+    PIN_MODE(PC1,NRZ,EDGE,ENABLE,IO_OFF,OFF);
+    WAIT(1mS);
+    PVD_CP1_POWER_STEP(down_start_mv[item]/1000.0,0);
+    TEST_NUM++;
+    TEST_NO(TEST_NUM);DATALOG_MSG="PVD_CP1_DOWN_START_LL";
+    SOCKET_INC(FRZ_OFF) {compare_plan[SOCKET]=PLAN_RESULT_MS[SOCKET];}
+    JUDGE_PAT(PD10_PC1_Compare:LL_ST,PD10_PC1_Compare:LL_SP);
+    SOCKET_INC(FRZ_OFF)
+    {
+      down_start_ok[SOCKET]=(JUDGE_RESULT_MS[SOCKET]==PASS);
+      PLAN_RESULT_MS[SOCKET]=compare_plan[SOCKET];
+    }
+
+    TEST_NUM++;
+    TEST_NO(TEST_NUM);DATALOG_MSG="PVD_CP1_DOWN_SCAN_HH";
+    for(int mv=down_start_mv[item]-step_mv;mv>=down_end_mv[item];mv-=step_mv)
+    {
+      PVD_CP1_POWER_STEP(mv/1000.0,0);
+      SOCKET_INC(FRZ_OFF) {compare_plan[SOCKET]=PLAN_RESULT_MS[SOCKET];}
+      JUDGE_PAT(PD10_PC1_Compare:HH_ST,PD10_PC1_Compare:HH_SP);
+      SOCKET_INC(FRZ_OFF)
+      {
+        sample[SOCKET]=(JUDGE_RESULT_MS[SOCKET]==PASS);
+        PLAN_RESULT_MS[SOCKET]=compare_plan[SOCKET];
+      }
+      SOCKET_INC(FRZ_OFF)
+      {
+        if(down_start_ok[SOCKET] && !down_found[SOCKET] && sample[SOCKET])
+        {
+          down_result[SOCKET]=mv/1000.0;
+          down_found[SOCKET]=1;
+        }
+      }
+    }
+    TEST_NUM++;
+    TEST_NO(TEST_NUM);DATALOG_MSG="PVD_CP1_RISE_START_HH";
+    SOCKET_INC(FRZ_OFF) {compare_plan[SOCKET]=PLAN_RESULT_MS[SOCKET];}
+    JUDGE_PAT(PD10_PC1_Compare:HH_ST,PD10_PC1_Compare:HH_SP);
+    SOCKET_INC(FRZ_OFF)
+    {
+      rise_start_ok[SOCKET]=(JUDGE_RESULT_MS[SOCKET]==PASS);
+      PLAN_RESULT_MS[SOCKET]=compare_plan[SOCKET];
+    }
+
+    TEST_NUM++;
+    TEST_NO(TEST_NUM);DATALOG_MSG="PVD_CP1_RISE_SCAN_LL";
+    for(int mv=down_end_mv[item]+step_mv;mv<=rise_end_mv[item];mv+=step_mv)
+    {
+      PVD_CP1_POWER_STEP(mv/1000.0,1);
+      SOCKET_INC(FRZ_OFF) {compare_plan[SOCKET]=PLAN_RESULT_MS[SOCKET];}
+      JUDGE_PAT(PD10_PC1_Compare:LL_ST,PD10_PC1_Compare:LL_SP);
+      SOCKET_INC(FRZ_OFF)
+      {
+        sample[SOCKET]=(JUDGE_RESULT_MS[SOCKET]==PASS);
+        PLAN_RESULT_MS[SOCKET]=compare_plan[SOCKET];
+      }
+      SOCKET_INC(FRZ_OFF)
+      {
+        if(rise_start_ok[SOCKET] && !rise_found[SOCKET] && sample[SOCKET])
+        {
+          rise_result[SOCKET]=mv/1000.0;
+          rise_found[SOCKET]=1;
+        }
+      }
+    }
+
+    // Only each comparison's expected search mismatch is isolated immediately above.
+    // POWER/PPMU/level errors, earlier failures and command failures stay in PLAN_RESULT_MS.
+    // No JUDGE_VARIABLE while acquiring edges; log only after all Sites have latched results.
+    TEST_NUM++;
+    SOCKET_INC(FRZ_OFF)
+    {
+      sprintf(log_msg,"PVD_L%02d_DOWN_START_OK",item+1);
+      TEST_NO(TEST_NUM);DATALOG_MSG=log_msg;
+      JUDGE_VARIABLE(SOCKET,down_start_ok[SOCKET],1,1,log_msg);
+    }
+    TEST_NUM++;
+    SOCKET_INC(FRZ_OFF)
+    {
+      sprintf(log_msg,"PVD_L%02d_DOWN_FOUND",item+1);
+      TEST_NO(TEST_NUM);DATALOG_MSG=log_msg;
+      JUDGE_VARIABLE(SOCKET,down_found[SOCKET],1,1,log_msg);
+    }
+    TEST_NUM++;
+    SOCKET_INC(FRZ_OFF)
+    {
+      sprintf(log_msg,"PVD_L%02d_RISE_START_OK",item+1);
+      TEST_NO(TEST_NUM);DATALOG_MSG=log_msg;
+      JUDGE_VARIABLE(SOCKET,rise_start_ok[SOCKET],1,1,log_msg);
+    }
+    TEST_NUM++;
+    SOCKET_INC(FRZ_OFF)
+    {
+      sprintf(log_msg,"PVD_L%02d_RISE_FOUND",item+1);
+      TEST_NO(TEST_NUM);DATALOG_MSG=log_msg;
+      JUDGE_VARIABLE(SOCKET,rise_found[SOCKET],1,1,log_msg);
+    }
+    TEST_NUM++;
+    SOCKET_INC(FRZ_OFF)
+    {
+      if(down_found[SOCKET])
+      {
+        sprintf(log_msg,"PVD_L%02d_DOWN_V",item+1);
+        TEST_NO(TEST_NUM);DATALOG_MSG=log_msg;
+        JUDGE_VARIABLE(SOCKET,down_result[SOCKET], , ,log_msg);
+      }
+    }
+    TEST_NUM++;
+    SOCKET_INC(FRZ_OFF)
+    {
+      if(rise_found[SOCKET])
+      {
+        sprintf(log_msg,"PVD_L%02d_RISE_V",item+1);
+        TEST_NO(TEST_NUM);DATALOG_MSG=log_msg;
+        JUDGE_VARIABLE(SOCKET,rise_result[SOCKET], , ,log_msg);
+      }
+    }
+    TEST_NUM++;
+    SOCKET_INC(FRZ_OFF)
+    {
+      if(down_found[SOCKET] && rise_found[SOCKET])
+      {
+        sprintf(log_msg,"PVD_L%02d_HYST_V",item+1);
+        TEST_NO(TEST_NUM);DATALOG_MSG=log_msg;
+        JUDGE_VARIABLE(SOCKET,rise_result[SOCKET]-down_result[SOCKET],0V, ,log_msg);
+      }
+    }
+    POWER_OFF();
+  }
+}
+
+Pvd_Shmoo()
+{
+  TEST_NUM=20700;
+  TEST_NO(TEST_NUM);DATALOG_MSG="PVD_CP1_SHMOO_V01_00";
+  // Same F0/F1 socket order as the original72Site CP1 Pwr_Cp1_Test().
+  SOCKET_SET(S0|S2|S4|S6|S8|S10|S12|S14|S16|S18|S20|S22|S24|S26|S28|S30|
+             S32|S34|S36|S38|S40|S42|S44|S46|S48|S50|S52|S54|S56|S58|S60|S62|
+             S64|S66|S68|S70,FRZ_OFF)
+  {
+    Pvd_Shmoo_CP1_Cases();
+  }
+  SOCKET_SET(S1|S3|S5|S7|S9|S11|S13|S15|S17|S19|S21|S23|S25|S27|S29|S31|
+             S33|S35|S37|S39|S41|S43|S45|S47|S49|S51|S53|S55|S57|S59|S61|S63|
+             S65|S67|S69|S71,FRZ_OFF)
+  {
+    Pvd_Shmoo_CP1_Cases();
+  }
+}

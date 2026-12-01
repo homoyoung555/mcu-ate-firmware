@@ -1,0 +1,182 @@
+{
+  "date": "2026-11-30",
+  "purpose": "Bundled example source identity. original_path is provenance only; use relative path from the skill root.",
+  "sources": [
+    {
+      "example": "S100-COMP",
+      "path": "assets/examples/s100/comp_v00_07/01_COMP_Test_三封装共用.txt",
+      "sha256": "234cad28972b6ca16f5bf5867642aa8e558292abbbe06c31d33853f5e01034d9",
+      "original_path": "D:/Codex/KEIL/PT104_PY32F420/07_ATE代码/01_S100/01_FT/COMP_三封装共用_V00_07_20261105/01_COMP_Test_三封装共用.txt"
+    },
+    {
+      "example": "S100-COMP",
+      "path": "assets/examples/s100/comp_v00_07/04_PRJ追加.txt",
+      "sha256": "6fa2010b8dd1386c6542938a935aff4c34c268bd9f86f192dd79967f6b316cad",
+      "original_path": "D:/Codex/KEIL/PT104_PY32F420/07_ATE代码/01_S100/01_FT/COMP_三封装共用_V00_07_20261105/04_PRJ追加.txt"
+    },
+    {
+      "example": "S100-COMP",
+      "path": "assets/examples/s100/comp_v00_07/05_TS_COMP100_时序追加.txt",
+      "sha256": "15a1a8f25acbcc6b437a6e9f6328b2c2eca2437addc2512608de0d25fdc0f0ca",
+      "original_path": "D:/Codex/KEIL/PT104_PY32F420/07_ATE代码/01_S100/01_FT/COMP_三封装共用_V00_07_20261105/05_TS_COMP100_时序追加.txt"
+    },
+    {
+      "example": "S100-COMP",
+      "path": "assets/examples/s100/comp_v00_07/ATE操作说明.txt",
+      "sha256": "d5fd3a85f32aa36dd4ee7bbdd9d77d57daa92304b210125ea0ca11412601dff4",
+      "original_path": "D:/Codex/KEIL/PT104_PY32F420/07_ATE代码/01_S100/01_FT/COMP_三封装共用_V00_07_20261105/ATE操作说明.txt"
+    },
+    {
+      "example": "S100-COMP-SWD-update",
+      "path": "assets/examples/s100/comp_swd_v00_08/ATE操作说明.txt",
+      "sha256": "41e822e89f5d7fecee51dcf987cbe7e74e427ec7d88b99018b123870bb4f8696",
+      "original_path": "D:/Codex/KEIL/PT104_PY32F420/07_ATE代码/01_S100/01_FT/COMP_SWD_10M_V00_08_20261105/ATE操作说明.txt"
+    },
+    {
+      "example": "S100-COMP-SWD-update",
+      "path": "assets/examples/s100/comp_swd_v00_08/核对记录.json",
+      "sha256": "7f3b843d8c1f58693a58d67cb492bbd9d2edc04680f7a0347dc65eb265485163",
+      "original_path": "D:/Codex/KEIL/PT104_PY32F420/07_ATE代码/01_S100/01_FT/COMP_SWD_10M_V00_08_20261105/核对记录.json"
+    },
+    {
+      "example": "S100-ADC",
+      "path": "assets/examples/s100/adc_dual_diff_v01_01/03_新增PLAN.txt",
+      "sha256": "9b7e9b98426298f0578713c5cda523ed5e208234640b7c43efcf98e695fa02c3",
+      "original_path": "D:/Codex/KEIL/PT104_PY32F420/07_ATE代码/01_S100/01_FT/补充_V01_01_20261104/03_新增PLAN.txt"
+    },
+    {
+      "example": "S100-ADC",
+      "path": "assets/examples/s100/adc_dual_diff_v01_01/README_接入说明.txt",
+      "sha256": "e8b3fff661e331a918a4e9340211187150c4b12a635476662e54dfd5b7aa8309",
+      "original_path": "D:/Codex/KEIL/PT104_PY32F420/07_ATE代码/01_S100/01_FT/补充_V01_01_20261104/README_接入说明.txt"
+    },
+    {
+      "example": "S100-ADC",
+      "path": "assets/examples/s100/adc_dual_diff_v01_01/机台反馈_20261104.json",
+      "sha256": "4c9b622e3e4a68ba01a21480bd5cac664cf13cbf6cca1359a4251a574f8d9e89",
+      "original_path": "D:/Codex/KEIL/PT104_PY32F420/07_ATE代码/01_S100/01_FT/补充_V01_01_20261104/机台反馈_20261104.json"
+    },
+    {
+      "example": "CLOCK-Chroma-historical",
+      "path": "assets/examples/chroma/pll_legacy/original_source.pln",
+      "sha256": "82cc6e8b2ccbaf3ebf6b5cf3f6b12f258656b1c96edd66a7ed53d38ef09c87f8",
+      "original_path": "D:/Codex/KEIL/PT104_PY32F420/07_ATE代码/02_Chroma/01_CP/V_PCD2509V1B_PY32F420B_CH_125C_V01_00_24SC_CP3/V_PCD2509V1B_PY32F420B_CH_125C_V01_00_24SC_CP3.pln"
+    },
+    {
+      "example": "CLOCK-S100-historical",
+      "path": "assets/examples/s100/comp_v00_07/Z_PY32F420A_C8_25C_V00_50_1SS_FT.prg",
+      "sha256": "aae0c20de90abe11ce3e11783c87772282843c15c5bb56f2787c0c1ddb26510d",
+      "original_path": "D:/Codex/KEIL/PT104_PY32F420/07_ATE代码/01_S100/01_FT/COMP_三封装共用_V00_07_20261105/Z_PY32F420A_C8_25C_V00_50_1SS_FT.prg"
+    },
+    {
+      "example": "CLOCK-PCD102",
+      "path": "assets/examples/chroma/clock_v01_00/ATE_SETUP.txt",
+      "sha256": "2c6c99cdefc9fec2fb3a77dbe4b14e66f349674c8b41c032be63c357bba16509",
+      "original_path": "D:/Codex/KEIL/PCD102/05_SWD调试/SWD_CLOCK_PROD_V01_00_20261029/ATE_SETUP.txt"
+    },
+    {
+      "example": "CLOCK-PCD102",
+      "path": "assets/examples/chroma/clock_v01_00/LIMITS_PLL.txt",
+      "sha256": "43af72b50a541f22e65e2e70d8015fdfb38e0feecb8f17d9fd3ad8778f1d81d3",
+      "original_path": "D:/Codex/KEIL/PCD102/05_SWD调试/SWD_CLOCK_PROD_V01_00_20261029/LIMITS_PLL.txt"
+    },
+    {
+      "example": "RCC",
+      "path": "assets/examples/chroma/rcc_cont_v01_04/README.txt",
+      "sha256": "afe2a29b7072c62051b9eaa261b67c1eeb81b01f215173152a261a8826dd26ef",
+      "original_path": "D:/Codex/KEIL/PCD102/05_SWD调试/SWD_RCC_CONT_V01_04_TS2_RPT_20261124/README.txt"
+    },
+    {
+      "example": "RCC",
+      "path": "assets/examples/chroma/rcc_cont_v01_04/ATE_RESULT_20261124.json",
+      "sha256": "46e3efd025189c92a54c86eba3c9650ff94b0e578f3b3fd225887acfa24be1e6",
+      "original_path": "D:/Codex/KEIL/PCD102/05_SWD调试/SWD_RCC_CONT_V01_04_TS2_RPT_20261124/ATE_RESULT_20261124.json"
+    },
+    {
+      "example": "RCC",
+      "path": "assets/examples/chroma/rcc_cont_v01_04/CRAFT_VALIDATION.json",
+      "sha256": "8f1a00ffcbcbf9a32cc0f0be2cf5ed24b7f164da7eb5abd9e076f9c4872b774b",
+      "original_path": "D:/Codex/KEIL/PCD102/05_SWD调试/SWD_RCC_CONT_V01_04_TS2_RPT_20261124/CRAFT_VALIDATION.json"
+    },
+    {
+      "example": "CHROMA-ADC",
+      "path": "assets/examples/chroma/adc_all50_v01_01/ADC_GENERATED_FUNCTION.txt",
+      "sha256": "e6c7c6584cfc810038221e8e1b591407600afdc583502a5480ce65d9abf5fc7b",
+      "original_path": "D:/Codex/KEIL/PCD102/05_SWD调试/SWD_ADC_SINGLE_GEN_V01_01_ALL50_20261103/ADC_GENERATED_FUNCTION.txt"
+    },
+    {
+      "example": "CHROMA-ADC",
+      "path": "assets/examples/chroma/adc_all50_v01_01/CAP_MAP.csv",
+      "sha256": "e71a3a2f8c3e22e68d57cfa8625273ad17f9207c3f2dab4a2d1bd489005239e1",
+      "original_path": "D:/Codex/KEIL/PCD102/05_SWD调试/SWD_ADC_SINGLE_GEN_V01_01_ALL50_20261103/CAP_MAP.csv"
+    },
+    {
+      "example": "CHROMA-ADC",
+      "path": "assets/examples/chroma/adc_all50_v01_01/CRAFT_VALIDATION.json",
+      "sha256": "7e9ec15d6c5f7e28ab501783b0ef45ace7e84e23c785b7bba95ae0edb3b26da2",
+      "original_path": "D:/Codex/KEIL/PCD102/05_SWD调试/SWD_ADC_SINGLE_GEN_V01_01_ALL50_20261103/CRAFT_VALIDATION.json"
+    },
+    {
+      "example": "CHROMA-ADC",
+      "path": "assets/examples/chroma/adc_all50_v01_01/README.txt",
+      "sha256": "6d6ff966dc8bbde813db22cd4b10fdcbc0b875795c947723a0d9af3269a5a6a8",
+      "original_path": "D:/Codex/KEIL/PCD102/05_SWD调试/SWD_ADC_SINGLE_GEN_V01_01_ALL50_20261103/README.txt"
+    },
+    {
+      "example": "CHROMA-COMP",
+      "path": "assets/examples/chroma/comp_ext_v01_00/ATE_SETUP.txt",
+      "sha256": "56f1eb7db3cdefc6be340f47aa379a76bb9367102263c1eefa40a2a1d1d0dbe6",
+      "original_path": "D:/Codex/KEIL/PCD102/05_SWD调试/SWD_COMP_EXT_V01_00_20261102/ATE_SETUP.txt"
+    },
+    {
+      "example": "CHROMA-COMP",
+      "path": "assets/examples/chroma/comp_ext_v01_00/PIN_PATTERN_MAP.txt",
+      "sha256": "198c693bf07da4a125e063e7d0f23e81398ae83c1a51a2790bd3b93cc73737d0",
+      "original_path": "D:/Codex/KEIL/PCD102/05_SWD调试/SWD_COMP_EXT_V01_00_20261102/PIN_PATTERN_MAP.txt"
+    },
+    {
+      "example": "CHROMA-COMP",
+      "path": "assets/examples/chroma/comp_ext_v01_00/CASE_IDS.json",
+      "sha256": "930a720eeba6386681a265e63d77aec8b900ba684a46711e3f558c0fba1fd0cd",
+      "original_path": "D:/Codex/KEIL/PCD102/05_SWD调试/SWD_COMP_EXT_V01_00_20261102/CASE_IDS.json"
+    },
+    {
+      "example": "CHROMA-PVD-CP1",
+      "path": "assets/examples/firmware/cp1_pvd_v01_10/Chroma扫压/Pvd_Shmoo_CP1_直接加入PLN.txt",
+      "sha256": "c661ff8a84ef19a48324c19fb6ee82a65bb3a94577c0daf46463b88f93aa72d6",
+      "original_path": "D:/Codex/KEIL/PCD102/02_开发工程/集合固件/CP1_PVD_SWEEP_V01_10_20261127/Chroma扫压/Pvd_Shmoo_CP1_直接加入PLN.txt"
+    },
+    {
+      "example": "CHROMA-PVD-CP1",
+      "path": "assets/examples/firmware/cp1_pvd_v01_10/Chroma扫压/README_怎么加入CP1和看数据.txt",
+      "sha256": "8770b244474527e889a7f43bfab8a996e40f95dba01b6b1581e5897f0ac31e16",
+      "original_path": "D:/Codex/KEIL/PCD102/02_开发工程/集合固件/CP1_PVD_SWEEP_V01_10_20261127/Chroma扫压/README_怎么加入CP1和看数据.txt"
+    },
+    {
+      "example": "CHROMA-PVD-CP1",
+      "path": "assets/examples/firmware/cp1_pvd_v01_10/Chroma扫压/Validation/LOGIC_VALIDATION.json",
+      "sha256": "7611c1c9bcb1ce2730cf3910d9846ccd6db63be2a2f8914132b507c240837eb3",
+      "original_path": "D:/Codex/KEIL/PCD102/02_开发工程/集合固件/CP1_PVD_SWEEP_V01_10_20261127/Chroma扫压/Validation/LOGIC_VALIDATION.json"
+    },
+    {
+      "example": "CHROMA-PVD-CP1",
+      "path": "assets/examples/firmware/cp1_pvd_v01_10/Chroma扫压/Validation/CRAFT_STATUS.json",
+      "sha256": "c914896a6d30dec342e03b4d0b6c67defff2a8dd1f1d48a0fb3a571bf5060553",
+      "original_path": "D:/Codex/KEIL/PCD102/02_开发工程/集合固件/CP1_PVD_SWEEP_V01_10_20261127/Chroma扫压/Validation/CRAFT_STATUS.json"
+    },
+    {
+      "example": "CHROMA-PVD-CP3",
+      "path": "assets/examples/chroma/pvd_four_point_v01_00/Pvd_Test_直接替换.txt",
+      "sha256": "1cec0f456333160bc16e857ba6e42ddbbdd3c4957bb183a457a22a238fa638c1",
+      "original_path": "D:/Codex/KEIL/PCD102/02_开发工程/CP3_FT共用/ATE_PVD_V01_00_20261124/Pvd_Test_直接替换.txt"
+    },
+    {
+      "example": "CHROMA-PVD-CP3",
+      "path": "assets/examples/chroma/pvd_four_point_v01_00/README_怎么替换和运行.txt",
+      "sha256": "f7445f9db54272df8910cef6331208864ed4c10f114f9130bbd93795669ae435",
+      "original_path": "D:/Codex/KEIL/PCD102/02_开发工程/CP3_FT共用/ATE_PVD_V01_00_20261124/README_怎么替换和运行.txt"
+    }
+  ],
+  "path_base": "skill_root",
+  "bundled_date": "2026-12-01"
+}

@@ -1,0 +1,100 @@
+[
+  {
+    "name": "PCD102_HSI8M_PA8_AUTO",
+    "previous_ms": 27.782,
+    "production_ms": 3.746,
+    "saved_ms": 24.036,
+    "reduction_percent": 86.51644949967606
+  },
+  {
+    "name": "PCD102_HSI16M_PA8_AUTO",
+    "previous_ms": 48.482,
+    "production_ms": 8.886000000000001,
+    "saved_ms": 39.596,
+    "reduction_percent": 81.67154820345695
+  },
+  {
+    "name": "PCD102_HSI24M_PA8_AUTO",
+    "previous_ms": 48.482,
+    "production_ms": 8.886000000000001,
+    "saved_ms": 39.596,
+    "reduction_percent": 81.67154820345695
+  },
+  {
+    "name": "PCD102_HSI48M_PA8_AUTO",
+    "previous_ms": 48.482,
+    "production_ms": 8.886000000000001,
+    "saved_ms": 39.596,
+    "reduction_percent": 81.67154820345695
+  },
+  {
+    "name": "PCD102_HSE_BYPASS_PA8",
+    "previous_ms": 33.53,
+    "production_ms": 4.598,
+    "saved_ms": 28.932000000000002,
+    "reduction_percent": 86.28690724724127
+  },
+  {
+    "name": "PCD102_HSE_XTAL_PA8",
+    "previous_ms": 33.53,
+    "production_ms": 4.598,
+    "saved_ms": 28.932000000000002,
+    "reduction_percent": 86.28690724724127
+  },
+  {
+    "name": "PCD102_LSI_PA8",
+    "previous_ms": 60.684,
+    "production_ms": 8.972,
+    "saved_ms": 51.711999999999996,
+    "reduction_percent": 85.21521323577879
+  },
+  {
+    "name": "PCD102_LSE_BYPASS_PA8",
+    "previous_ms": 79.76,
+    "production_ms": 11.956,
+    "saved_ms": 67.804,
+    "reduction_percent": 85.01003009027082
+  },
+  {
+    "name": "PCD102_LSE_XTAL_PA8",
+    "previous_ms": 79.76,
+    "production_ms": 11.956,
+    "saved_ms": 67.804,
+    "reduction_percent": 85.01003009027082
+  },
+  {
+    "name": "PCD102_PLL_HSI4_X10_PA8",
+    "previous_ms": 54.334,
+    "production_ms": 5.1000000000000005,
+    "saved_ms": 49.234,
+    "reduction_percent": 90.61361210291898
+  },
+  {
+    "name": "PCD102_PLL_HSI8_X3_PA8",
+    "previous_ms": 54.334,
+    "production_ms": 5.1000000000000005,
+    "saved_ms": 49.234,
+    "reduction_percent": 90.61361210291898
+  },
+  {
+    "name": "PCD102_PLL_HSI16_X12_PA8",
+    "previous_ms": 75.034,
+    "production_ms": 10.938,
+    "saved_ms": 64.096,
+    "reduction_percent": 85.42260841751738
+  },
+  {
+    "name": "PCD102_PLL_HSE15_X2_PA8",
+    "previous_ms": 56.556,
+    "production_ms": 5.1000000000000005,
+    "saved_ms": 51.455999999999996,
+    "reduction_percent": 90.98238913643115
+  },
+  {
+    "name": "PCD102_PLL_HSE12_X16_PA8",
+    "previous_ms": 56.556,
+    "production_ms": 5.798,
+    "saved_ms": 50.757999999999996,
+    "reduction_percent": 89.74821415941722
+  }
+]

@@ -1,0 +1,743 @@
+{
+  "baseline": [
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\build.ps1",
+      "relative": "build.ps1",
+      "sha256": "5e76f35b160b5b2426986b241e393b4a66809049e70e4bb8962223ed1c0f5559"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\CHANGELOG.txt",
+      "relative": "CHANGELOG.txt",
+      "sha256": "d72d42a49d290521c75c93acc66e0054ec46574d81ec96d069bfc2e70dbecb20"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\CP1_IO_WAKE_15US_V01_09.hex",
+      "relative": "CP1_IO_WAKE_15US_V01_09.hex",
+      "sha256": "61d4432cdbbe3b69ec3c073ea3ea2f804e74d391edcf6b096d00e3d85c2dceff"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\MANIFEST.json",
+      "relative": "MANIFEST.json",
+      "sha256": "8186940475fe2effc9db747b9d41ac3ec873dd891c07adaf45e9863784563431"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\README_ATE.txt",
+      "relative": "README_ATE.txt",
+      "sha256": "f653b4195b8b1501753c0693ff5626db237a3a965dbec9657588d7745977ae22"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\SHA256SUMS.json",
+      "relative": "SHA256SUMS.json",
+      "sha256": "643e8f40e63f27dad1e3ebbf721192e7e5223fd4229a2abcfabf5f80277f4014"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\VERIFICATION.json",
+      "relative": "VERIFICATION.json",
+      "sha256": "639ac768557541cb661fa71f54472bba30c597c5a1e666da1967c7aedfabd7d0"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\ATE参考\\IO_WAKE_TIME_ATE流程.txt",
+      "relative": "ATE参考/IO_WAKE_TIME_ATE流程.txt",
+      "sha256": "67ad12d625a3f77dba00db4fe73e3dc244a2f3a0e2c79653e0396fc87b6a38a7"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\ATE参考\\PD10_IO_Wake_Time_Send.pat",
+      "relative": "ATE参考/PD10_IO_Wake_Time_Send.pat",
+      "sha256": "5bb4b48fe7eeed22003d3fa38ec8ded077468f0d9bc1aa42bf461f0d305917ea"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\ATE参考\\PD10_Trigger_LHL_5mS.pat",
+      "relative": "ATE参考/PD10_Trigger_LHL_5mS.pat",
+      "sha256": "45e1bbb889eb4f2377c2ca8a1647cef1cb222af365bcba0bfa6948f7db627bab"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\ATE参考\\PD10_Wakeup_LPTIM_Send.pat",
+      "relative": "ATE参考/PD10_Wakeup_LPTIM_Send.pat",
+      "sha256": "c4d18a55ff75affe5b1135828570f80b5119f7cf6cc656594cd67e2a825ece11"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Validation\\arm_fixture.py",
+      "relative": "Validation/arm_fixture.py",
+      "sha256": "8de0873d369ac208646673252ee14d1a317acaca8c4019886861615faa43de42"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Validation\\ate_power_430.c.diff",
+      "relative": "Validation/ate_power_430.c.diff",
+      "sha256": "56bc8c09ed4d9c6071a55f1f10f4d793b37312301a133f624bfb14d56ad1862b"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Validation\\flash_fixture.py",
+      "relative": "Validation/flash_fixture.py",
+      "sha256": "f958b26113ee3c0dd786b35de40eb6644dbd411ca18f6c8c73901d090e1b76f5"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Validation\\flash_rww_regression.json",
+      "relative": "Validation/flash_rww_regression.json",
+      "sha256": "5c4c0a199294b10e41a87151cb9e7c4df1a82cc131227b3e314451aca4257009"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Validation\\image_check.json",
+      "relative": "Validation/image_check.json",
+      "sha256": "cb10d20e2dac0c527cd805ff6b422097044f89f96941bede3370eada3a888b86"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Validation\\io_wake_time_regression.json",
+      "relative": "Validation/io_wake_time_regression.json",
+      "sha256": "47ca8707699cc7bfa32c6d1f2e39fd767535c2e4c2e6235cf3e19ce54b9a8969"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Validation\\io_wake_time_send_frame.json",
+      "relative": "Validation/io_wake_time_send_frame.json",
+      "sha256": "9c42103c37ede678cbb4f47786b2a9c5ea792c0ea41db4d58bb9cd84019746fe"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Validation\\iwdg_full_regression.json",
+      "relative": "Validation/iwdg_full_regression.json",
+      "sha256": "a6852594baf934abc553aa7eb73d646dfa1b797b714a2ae506a8b2a9ff96fa3b"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Validation\\lptim_send_frame.json",
+      "relative": "Validation/lptim_send_frame.json",
+      "sha256": "9163dcc7a5208699bbd794da4425c8a168bac0cb83e6e09289590e9ae0abe2d8"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Validation\\lptim_wake_regression.json",
+      "relative": "Validation/lptim_wake_regression.json",
+      "sha256": "c70472504d9c7292255cd1c343783e275bd5100d7f1220835f0f2982f3c669ef"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Validation\\power_periph_regression.json",
+      "relative": "Validation/power_periph_regression.json",
+      "sha256": "0bb8af095a0841460290abc24f3fee0a9dfe70024d3010c2621ca94c790842db"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Validation\\power_run_regression.json",
+      "relative": "Validation/power_run_regression.json",
+      "sha256": "6cccbc424739dd4d1db6868cd3283824084cbf3806287e2fc7fb104fbcd635d2"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Validation\\PY32F420_reference.json",
+      "relative": "Validation/PY32F420_reference.json",
+      "sha256": "93233a2855e2db99aae7959a8b7cb9c10e58e71f54509d60e1c7fc69a597aacc"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Validation\\test_arm_flash_rww.py",
+      "relative": "Validation/test_arm_flash_rww.py",
+      "sha256": "10bd80f0c063746f6418c1caefb13181a26c4a2c5ce16d1b0f9e97046b86a876"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Validation\\test_arm_io_wake_time.py",
+      "relative": "Validation/test_arm_io_wake_time.py",
+      "sha256": "645ac1bb9d8ac6050bf71f7d466d10e75166cbde9a5ebf29f8906ff5133f26fa"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Validation\\test_arm_iwdg_full.py",
+      "relative": "Validation/test_arm_iwdg_full.py",
+      "sha256": "eddbded156b95064cc94b968bf41c3347891e6daaf504f8c429bdbcd06093d46"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Validation\\test_arm_lptim_wake.py",
+      "relative": "Validation/test_arm_lptim_wake.py",
+      "sha256": "051928d31f3411bc47938453401828b91b7321a6877722fd7221de10ab04bffd"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Validation\\test_arm_power_periph.py",
+      "relative": "Validation/test_arm_power_periph.py",
+      "sha256": "9e8815eb8872283fd8fd6ac2bd5ff98b3b4f5ac235fa9c43bc6906cf4f60f782"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Validation\\test_arm_power_run.py",
+      "relative": "Validation/test_arm_power_run.py",
+      "sha256": "b9961b59cf0735b24538048bb8201a7284852ef5f3367ab9610b8b493acdcced"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\BKP_TEST.txt",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/BKP_TEST.txt",
+      "sha256": "1708b0c7fd283203116d62b87745e3bbcd4b768ad35799ca1b02e72f8e355b7e"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\build_keil.ps1",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/build_keil.ps1",
+      "sha256": "ce452d3fef6398f6a788a5aa50877d901e1d69672fd12e14a6648928f9ba6533"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\CP1_CONFIG_PD10.txt",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/CP1_CONFIG_PD10.txt",
+      "sha256": "1708b0c7fd283203116d62b87745e3bbcd4b768ad35799ca1b02e72f8e355b7e"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\CP1_DEBUG.txt",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/CP1_DEBUG.txt",
+      "sha256": "1708b0c7fd283203116d62b87745e3bbcd4b768ad35799ca1b02e72f8e355b7e"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\CP1_PD10_PC1_FIXED.txt",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/CP1_PD10_PC1_FIXED.txt",
+      "sha256": "1708b0c7fd283203116d62b87745e3bbcd4b768ad35799ca1b02e72f8e355b7e"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\CP1_其他测试流程_PD10_PC1.txt",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/CP1_其他测试流程_PD10_PC1.txt",
+      "sha256": "1708b0c7fd283203116d62b87745e3bbcd4b768ad35799ca1b02e72f8e355b7e"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\DIAGNOSTICS.txt",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/DIAGNOSTICS.txt",
+      "sha256": "1708b0c7fd283203116d62b87745e3bbcd4b768ad35799ca1b02e72f8e355b7e"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\DISCUSSION_REMAINING.txt",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/DISCUSSION_REMAINING.txt",
+      "sha256": "1708b0c7fd283203116d62b87745e3bbcd4b768ad35799ca1b02e72f8e355b7e"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\ENGINEERING_NOTES.txt",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/ENGINEERING_NOTES.txt",
+      "sha256": "1708b0c7fd283203116d62b87745e3bbcd4b768ad35799ca1b02e72f8e355b7e"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\FAST_TIMING_V01_03.txt",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/FAST_TIMING_V01_03.txt",
+      "sha256": "1708b0c7fd283203116d62b87745e3bbcd4b768ad35799ca1b02e72f8e355b7e"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\FT_CONFIG.txt",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/FT_CONFIG.txt",
+      "sha256": "1708b0c7fd283203116d62b87745e3bbcd4b768ad35799ca1b02e72f8e355b7e"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\IWDG_TEST.txt",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/IWDG_TEST.txt",
+      "sha256": "1708b0c7fd283203116d62b87745e3bbcd4b768ad35799ca1b02e72f8e355b7e"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\LSI_POLL_V01_02_README.txt",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/LSI_POLL_V01_02_README.txt",
+      "sha256": "1708b0c7fd283203116d62b87745e3bbcd4b768ad35799ca1b02e72f8e355b7e"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\readme.txt",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/readme.txt",
+      "sha256": "feea8689d1c0a69972ff0521cc47ca4793a8cbe1f899d2892ea8f6f0424ba493"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\RESULT_PORTS.txt",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/RESULT_PORTS.txt",
+      "sha256": "1708b0c7fd283203116d62b87745e3bbcd4b768ad35799ca1b02e72f8e355b7e"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\RTC_TEST.txt",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/RTC_TEST.txt",
+      "sha256": "1708b0c7fd283203116d62b87745e3bbcd4b768ad35799ca1b02e72f8e355b7e"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\TEST_PLAN_DISCUSSION.txt",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/TEST_PLAN_DISCUSSION.txt",
+      "sha256": "1708b0c7fd283203116d62b87745e3bbcd4b768ad35799ca1b02e72f8e355b7e"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\UID_CONFIG.txt",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/UID_CONFIG.txt",
+      "sha256": "1708b0c7fd283203116d62b87745e3bbcd4b768ad35799ca1b02e72f8e355b7e"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Inc\\ate_bkp_430.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Inc/ate_bkp_430.h",
+      "sha256": "cb2de67461ab18fbc3e9680dfcd05e88787e5cfb59e0ba27b7ca255e1de395d5"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Inc\\ate_board_430.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Inc/ate_board_430.h",
+      "sha256": "1143f8c2da5a72d138641cf01cb122c6de68097e16d1882b253b17120a5fbf99"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Inc\\ate_config_430.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Inc/ate_config_430.h",
+      "sha256": "9804023ba3a30a5123a0ca329cd974733598c3782c29e2defe67574c46c00646"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Inc\\ate_cp1_430.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Inc/ate_cp1_430.h",
+      "sha256": "24ffa17480c623a6f232538610ed3a0302cec15c801b415180aac53213fa507e"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Inc\\ate_diag_430.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Inc/ate_diag_430.h",
+      "sha256": "07b3377f78535fb689d41cba0139922af55ea08db0923640d2235f0cff755c00"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Inc\\ate_iwdg_430.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Inc/ate_iwdg_430.h",
+      "sha256": "26293d13a09243c3332c34d0559dffe34313df18e970db70843a9ea1ab17bf9f"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Inc\\ate_result_430.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Inc/ate_result_430.h",
+      "sha256": "e90a4c2b5f0e3883e47c5b7a78a280fcdd8c71e162fdf596064817c52e883125"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Inc\\ate_rtc_430.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Inc/ate_rtc_430.h",
+      "sha256": "3d521a21b408f0777c0c2c5659eafb0719d473a7aa000d386652157a327ef748"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Inc\\flash_data_430.inc",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Inc/flash_data_430.inc",
+      "sha256": "abadad0f5983e76396f8f77b27c5f7c5531ef29474082241e4018868d128cf2a"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\MDK-ARM\\PCD102_ATE_430.sct",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/MDK-ARM/PCD102_ATE_430.sct",
+      "sha256": "3f00e3923449ad101623ab51f784051e008876aac77aceece8e1b5b61261fcba"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\MDK-ARM\\PCD102_ATE_430.uvprojx",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/MDK-ARM/PCD102_ATE_430.uvprojx",
+      "sha256": "b691b5567d0eff141972b61c8f217f32385ed4f42df724e0a2d22c4249f6d3a4"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\MDK-ARM\\startup_py32f430xx.s",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/MDK-ARM/startup_py32f430xx.s",
+      "sha256": "c8827d34b823de53becb3116c7d23295c17bb653e6441a77d500e0eefaaa0f45"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_bkp_430.d",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_bkp_430.d",
+      "sha256": "98edee62fe2105174cb4bbc821133c4d8849aa98f31f36cb833be920ef07fa51"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_bkp_430.o",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_bkp_430.o",
+      "sha256": "7d806653ecd451cfb779493817eb68e5a23f28bc1c745c3c58d652534d29aa84"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_board_430.d",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_board_430.d",
+      "sha256": "2446adcaf222f77811f0dfb850c65fbe5e75597d0487be89b3d168ae117468a5"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_board_430.o",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_board_430.o",
+      "sha256": "562d1ba6b8ab26c0eb54ee993640255f64297b0a678dffa50009745a19005b66"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_config_430.d",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_config_430.d",
+      "sha256": "f6432d4b7186dfea0d76348d36bb4211f366b1b71bdcbc90516ac38009e1ce3f"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_config_430.o",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_config_430.o",
+      "sha256": "9be2e3a14a5f33e465892b7bb6545a0ad7084ffd42200f4b50ebe077280f979e"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_core.d",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_core.d",
+      "sha256": "0126c86cf07ed6ef254bbdf6a701ad6e2a8488ca15fa536106d89a304dc45be1"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_core.o",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_core.o",
+      "sha256": "8d1c9b5005260a01bdeffda73486a051ce38fc93f3d3d89d557c25557db7f1e1"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_cp1_clock_430.d",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_cp1_clock_430.d",
+      "sha256": "b904155cdc618ec445ac674af1b78d2a2ea5ed8421e12a550343753cc1b3dd26"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_cp1_clock_430.o",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_cp1_clock_430.o",
+      "sha256": "66733105796f6ea3f44975219f6c6fb47a07806737428f6df215ffc0eadc533c"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_diag_430.d",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_diag_430.d",
+      "sha256": "c52394b9c9ef5457298a23bba9e373cd6ae2927752f166ac103e968600f85a84"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_diag_430.o",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_diag_430.o",
+      "sha256": "a9104e8bbfc09bed86d55e61f73d0cec18a501c7d146c7e608e345954374b0b2"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_dispatch_430.d",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_dispatch_430.d",
+      "sha256": "345e89c4a2b5e6f8a0542e81e2fdb917593f7cc500e02ac4ad5fc8aee3377c34"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_dispatch_430.o",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_dispatch_430.o",
+      "sha256": "0abde6366c60667c2a76cd49ea8b4aeb84d8e6ce267a8e0f6b6573553a0616e4"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_flash_430.d",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_flash_430.d",
+      "sha256": "19a516763f98fcb2c536b110e04e4e1082bf53f5c343b56dbdd784b0f48d9323"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_flash_430.o",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_flash_430.o",
+      "sha256": "4bd11ebc681a09b83d191e20e823f7ae3105dbd45f9ee3b0398af811d16049aa"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_iwdg_430.d",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_iwdg_430.d",
+      "sha256": "30a39c6c18d5e722e4f91816ab1c2304793e41ae75245eb274eeaa111b5f6d1b"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_iwdg_430.o",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_iwdg_430.o",
+      "sha256": "123d8669d23f0bdfb83fe82a7cdecee74e56948d6332ff279c45a2f20fc9b51c"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_lsi_430.d",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_lsi_430.d",
+      "sha256": "64c4cd7ab21fcc8e4debf930cdb9e27149194bf0a76d1061c6bcc24995848cd4"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_lsi_430.o",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_lsi_430.o",
+      "sha256": "f9aed82c1d5e770d2ec3ffdb669a89b5d0e77248671e95434fa33bf54dbb4962"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_power_430.d",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_power_430.d",
+      "sha256": "b7f66916806831c3aee55b291def5452af8f6427e0bac5e0e92798cb9e54b6cd"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_power_430.o",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_power_430.o",
+      "sha256": "d8f59b6c998c42b8cc14bd8ecfce7a7975cfc86c41373f16c78c6ec163bcbee1"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_receiver.d",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_receiver.d",
+      "sha256": "253b14ebfc4f541dd7647e01390a0e5de3862c6462f87e1cda2718a0ffb15f5c"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_receiver.o",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_receiver.o",
+      "sha256": "f9fa897670b1e0431afb76d2e71c6408cf1b2ddbf280bc7a063c403d4fb376d8"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_result_430.d",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_result_430.d",
+      "sha256": "d5b2a7fce3b6de09939e2f65e51c072e4eb90773ee4c595f6d9df90042951573"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_result_430.o",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_result_430.o",
+      "sha256": "474414c8dba62dc7a0127a10d2c9ea833611ddacc8ce44eefa51d855f23d14bf"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_rtc_430.d",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_rtc_430.d",
+      "sha256": "236f4e186995f1e3153e9e320db39f584a80a75e0ecc87272515640979f4d368"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\ate_rtc_430.o",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/ate_rtc_430.o",
+      "sha256": "041c2ee61964c520487dd4ce365385667481483bcebe64dc897c6805f3e91c7a"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\CP1_IO_WAKE_15US_V01_09.axf",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/CP1_IO_WAKE_15US_V01_09.axf",
+      "sha256": "015b78c8a9a568096db642bbe2a69ed6b4d628a868be9a1793df6d53a2a55c5d"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\CP1_IO_WAKE_15US_V01_09.build_log.htm",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/CP1_IO_WAKE_15US_V01_09.build_log.htm",
+      "sha256": "87eeab99fd67e4008d8458211f439413eb0effbb7f83cf4197ca8b385c6cdfc5"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\CP1_IO_WAKE_15US_V01_09.hex",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/CP1_IO_WAKE_15US_V01_09.hex",
+      "sha256": "61d4432cdbbe3b69ec3c073ea3ea2f804e74d391edcf6b096d00e3d85c2dceff"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\CP1_IO_WAKE_15US_V01_09.htm",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/CP1_IO_WAKE_15US_V01_09.htm",
+      "sha256": "9af3d0dac828671ed010a3f050d4bb2d8f8ea1eeee2e1d5303f7c5fe93edd42d"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\CP1_IO_WAKE_15US_V01_09.lnp",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/CP1_IO_WAKE_15US_V01_09.lnp",
+      "sha256": "9a51da31e74fe2c7050549f74a0f819f5e908e64cbebcc65c24e4a0e537edf9f"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\CP1_IO_WAKE_15US_V01_09.map",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/CP1_IO_WAKE_15US_V01_09.map",
+      "sha256": "418f38ab521c633583f2505042319744bd857a0e70f4f74b8b7f842d715bdcd9"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\keil-build-PCD102_ATE_430_CP_PD10_PC1.log",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/keil-build-PCD102_ATE_430_CP_PD10_PC1.log",
+      "sha256": "d266f70856b5ddde01684e0472159639539f4099da75f998555b3a2cd0c481c7"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\main.d",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/main.d",
+      "sha256": "339253df67182b699018c9d0c68196bb0076661c4e700250c71ef50c522fe073"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\main.o",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/main.o",
+      "sha256": "390a8788ef8761f901e40f6ee556e5a4b2a652387e558e104c21586a65da5bb3"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\PCD102_ATE_430_PCD102_ATE_430_CP_PD10_PC1.dep",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/PCD102_ATE_430_PCD102_ATE_430_CP_PD10_PC1.dep",
+      "sha256": "c9fa136f8f4848c331d94b8a6c9827c9ec59e356b992941082c1396c8bf70846"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\startup_py32f430xx.d",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/startup_py32f430xx.d",
+      "sha256": "32a45d42a32b79136c2e7384f239d6f31ac21e28466c9357e84101a2395eb47d"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\startup_py32f430xx.lst",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/startup_py32f430xx.lst",
+      "sha256": "5920da9ed6c5c6ddeafb1040098cc6f7c41b7b923cbc7021fc69e08f1687cd94"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Output\\startup_py32f430xx.o",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Output/startup_py32f430xx.o",
+      "sha256": "1c6a97f71f3f178e224141a7b918a0b3f60461757d6817b33425436b3b0d1c8e"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Src\\ate_bkp_430.c",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Src/ate_bkp_430.c",
+      "sha256": "a8e9d536b0ace64b2fc1720ec8dad23863389b8dd217d4cf64ac1f4f04855186"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Src\\ate_board_430.c",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Src/ate_board_430.c",
+      "sha256": "fc32d69cac4b16b195a2d6f25279e2b22725e3b8aa948075aa29a29e4e8c2fd0"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Src\\ate_config_430.c",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Src/ate_config_430.c",
+      "sha256": "6eb86f16886396ad8655286eaaf571ea820720aabf8ea27a3cfaa4d0c6c2417a"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Src\\ate_cp1_clock_430.c",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Src/ate_cp1_clock_430.c",
+      "sha256": "36de7998b477094e5cdfeef11d9e2dea23d9dfa461071872ca3fd885baa8a666"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Src\\ate_diag_430.c",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Src/ate_diag_430.c",
+      "sha256": "2f5c6ad78e2e5779936199bb84d892e10d8841252c3c9cb0a137331d31cc13cf"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Src\\ate_dispatch_430.c",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Src/ate_dispatch_430.c",
+      "sha256": "5b840b3f8c78b03ebfb161cb70532a2952abcdd36d702dff59c05b4f98f9eb99"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Src\\ate_flash_430.c",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Src/ate_flash_430.c",
+      "sha256": "8dcdd4410804426556645d0db582d4112a4cad4918897ea8653eb1b201de738c"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Src\\ate_iwdg_430.c",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Src/ate_iwdg_430.c",
+      "sha256": "c48f24dbb8554841f178d70aaad0e8354a5796a5c0e8da0564f69f057e466871"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Src\\ate_lsi_430.c",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Src/ate_lsi_430.c",
+      "sha256": "1536792401e2000112022f8a6dfdc2e2e8e8c1e6331b7d287d4bd88c8cb3cafb"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Src\\ate_power_430.c",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Src/ate_power_430.c",
+      "sha256": "391cae8d16245b5f4794d0c61055a683d4393464261ced0e790df1418cc045dd"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Src\\ate_result_430.c",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Src/ate_result_430.c",
+      "sha256": "4aa89fa3701832373eef8976371ec9341f9dd02444ac88becbfc0abe42bd6b4f"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Src\\ate_rtc_430.c",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Src/ate_rtc_430.c",
+      "sha256": "c8fb6434d378387c9071acd419db229729eb8a4ff0d37c60f3ce596698cb46c1"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Src\\main.c",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Src/main.c",
+      "sha256": "eea80f3292dc2ff0bfd4fa22ac8a801f179d31f5c563baaf8adff0318e2dc27a"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\CMSIS\\LICENSE.txt",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/CMSIS/LICENSE.txt",
+      "sha256": "e03ba41d7fab20700769fe4118bab50d800cb74f990353a05d2f5fff1c228363"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\CMSIS\\Include\\cmsis_armcc.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/CMSIS/Include/cmsis_armcc.h",
+      "sha256": "9a484ae7f4511c71a30fe4a8d00b1f1bfdab38d4881c084bb69ac5bd53522bbb"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\CMSIS\\Include\\cmsis_armclang.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/CMSIS/Include/cmsis_armclang.h",
+      "sha256": "601f2289cd8a27f3c943b2c2d4071f10ed85c714526673c9f6fec7b55706ae19"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\CMSIS\\Include\\cmsis_armclang_ltm.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/CMSIS/Include/cmsis_armclang_ltm.h",
+      "sha256": "31622280a8296b67bdace0539710a3cfbf828b71f88bd0d5ccc5d7d291ab3a9f"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\CMSIS\\Include\\cmsis_compiler.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/CMSIS/Include/cmsis_compiler.h",
+      "sha256": "b51963d271c1571ca3463654c76aa7ea50c4eac5d0a2710df10414ac64d9e0f8"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\CMSIS\\Include\\cmsis_gcc.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/CMSIS/Include/cmsis_gcc.h",
+      "sha256": "78bceb13f9552f9e7d370bd480e48e3e6c24033d70d4a6b9b930832adf8de5ba"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\CMSIS\\Include\\cmsis_iccarm.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/CMSIS/Include/cmsis_iccarm.h",
+      "sha256": "749451213e334280dcc68241af30c32eb50a015ab90c30b8813110c20bbe4880"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\CMSIS\\Include\\cmsis_version.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/CMSIS/Include/cmsis_version.h",
+      "sha256": "0ad241efa3091a4a4dd9eb52a63611b4510e0a62d9b59ec439ff41c0d54bbb3a"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\CMSIS\\Include\\core_armv8mbl.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/CMSIS/Include/core_armv8mbl.h",
+      "sha256": "458b1e6788079ded52adc7d06383701c865ca97b67c5e7a0a44884194f91a842"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\CMSIS\\Include\\core_armv8mml.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/CMSIS/Include/core_armv8mml.h",
+      "sha256": "8a8583a1f1512d3ea62449d1100469c43e116297fcdc2aba8e7f79a3e2736fcb"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\CMSIS\\Include\\core_cm0.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/CMSIS/Include/core_cm0.h",
+      "sha256": "ac13cb645f108666a0e57c93467872660d6bc860a839f840dc870b7a5863b4bf"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\CMSIS\\Include\\core_cm0plus.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/CMSIS/Include/core_cm0plus.h",
+      "sha256": "a09fa9c6b8b21d1920bce15b98aa56182b027e9278cca0b154812bac2aea3cfa"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\CMSIS\\Include\\core_cm1.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/CMSIS/Include/core_cm1.h",
+      "sha256": "944bf0c4f940eef30a632cd99d5dcfe8270e8a8431eb98c0f081bcf4f61f728e"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\CMSIS\\Include\\core_cm23.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/CMSIS/Include/core_cm23.h",
+      "sha256": "77822e9738885394ec52fca6f617452b823a0b55e2664ee225e65576cf0e8f2d"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\CMSIS\\Include\\core_cm3.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/CMSIS/Include/core_cm3.h",
+      "sha256": "805765a94de40662b2b65ea72d0d8c48bca510860c66e8d42f143f6487c9ef21"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\CMSIS\\Include\\core_cm33.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/CMSIS/Include/core_cm33.h",
+      "sha256": "23348215729774c63fa5f44274a1ba7e58663b5936ef818dcdb556fe30414264"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\CMSIS\\Include\\core_cm4.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/CMSIS/Include/core_cm4.h",
+      "sha256": "c84881caf29dfc95104d24ad6961acc4df2a3182bffca2c888b83035ecc8e9c7"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\CMSIS\\Include\\core_cm7.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/CMSIS/Include/core_cm7.h",
+      "sha256": "d832cfe049275c7a08067bf617f6695f35836b0678f981271bb51a65fe206e98"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\CMSIS\\Include\\core_sc000.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/CMSIS/Include/core_sc000.h",
+      "sha256": "c81377a69a4ea8ecaead42194f2ce8ab59bd4ee7bd638e423f5b1f5ec283d154"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\CMSIS\\Include\\core_sc300.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/CMSIS/Include/core_sc300.h",
+      "sha256": "da432be966e4bbf22ae826f1bc4ae627c86e9ea497c2c32f9ef811a8506fac74"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\CMSIS\\Include\\mpu_armv7.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/CMSIS/Include/mpu_armv7.h",
+      "sha256": "cb6f074030e76742b4f4b8d6baf31b057f349868f561fca61e20054fa36af047"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\CMSIS\\Include\\mpu_armv8.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/CMSIS/Include/mpu_armv8.h",
+      "sha256": "42f95d04b21e25405ab2931763952c9ce727eead4cd087875982341d05ce86a1"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\CMSIS\\Include\\tz_context.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/CMSIS/Include/tz_context.h",
+      "sha256": "45565c8cb04c653aabaf3cceddfc848b6a0de28c20d4f7e3d475a992c7eee788"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\Device\\Include\\py32f430xc.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/Device/Include/py32f430xc.h",
+      "sha256": "6518ab4eea3ddf6f2b7a895f05783f582eee1483e1a9fb06ba930e35474cd5d3"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\Device\\Include\\py32f4xx.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/Device/Include/py32f4xx.h",
+      "sha256": "0954dbf51374133cf80446840d76dfaec2a9923c3a24848402aab63f0e57c3a9"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\Drivers\\Device\\Include\\system_py32f4xx.h",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/Drivers/Device/Include/system_py32f4xx.h",
+      "sha256": "0e5b4dc679b412609dedd911b1a0ef6b574397c21e1ab23970892892eea194de"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_430_CP1_IO_WAKE_15US_V01_09_20261118\\MDK-ARM\\DebugConfig\\PCD102_ATE_430_CP_PD10_PC1_PY32F430xC.dbgconf",
+      "relative": "Firmware/ATE_430_CP1_IO_WAKE_15US_V01_09_20261118/MDK-ARM/DebugConfig/PCD102_ATE_430_CP_PD10_PC1_PY32F430xC.dbgconf",
+      "sha256": "e06e2ccb603a3069999298a7c1075b2336fd86159b7033c5fb5cd493e2fe97c7"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_Common\\Inc\\ate_core.h",
+      "relative": "Firmware/ATE_Common/Inc/ate_core.h",
+      "sha256": "6ee33f95b4f9f1a114dbc108b1da265bfdeebdc60f6cb2edc602e69cccb6d977"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_Common\\Inc\\ate_platform.h",
+      "relative": "Firmware/ATE_Common/Inc/ate_platform.h",
+      "sha256": "3a1ee6bc47f7d9805782baf15888c35bb65e48ed394728e54802d52ccfde81b3"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_Common\\Inc\\ate_receiver.h",
+      "relative": "Firmware/ATE_Common/Inc/ate_receiver.h",
+      "sha256": "1c3dae421d72097bb94efc9a3517dd8c864a7f1488b5bf1df0fa4c9395c6bf48"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_Common\\Src\\ate_core.c",
+      "relative": "Firmware/ATE_Common/Src/ate_core.c",
+      "sha256": "48a00ad4e6f87990d9b2d20b398650d987f6b058a10d16ef6c3afffa7aa69c95"
+    },
+    {
+      "path": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118\\Firmware\\ATE_Common\\Src\\ate_receiver.c",
+      "relative": "Firmware/ATE_Common/Src/ate_receiver.c",
+      "sha256": "314d98e69e8830eacd38627b44bac239b7f1b7279b25efd96ae310f746c1f2a3"
+    }
+  ],
+  "base_version": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\集合固件\\CP1_IO_WAKE_15US_V01_09_20261118",
+  "source_cp3_pvd": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\CP3_FT共用\\V01_14_DAC_RM_20261123\\Firmware\\ATE_430_CP3_FT\\Src\\ate_pvd_430.c",
+  "allowed_changes": [
+    "New ate_pvd_cp1_430.c",
+    "ate_dispatch_430.c PVD routing",
+    "ate_cp1_430.h declaration",
+    "project/build metadata"
+  ],
+  "intent": "2026-11-27 user explicitly adds CP1 PVD data collection; production SPEC coverage not inferred"
+}

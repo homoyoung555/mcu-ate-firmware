@@ -1,0 +1,149 @@
+{
+  "date": "2026-11-04",
+  "HEX": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\HSI_TRIM\\PCD102_HSI_TRIM_V01_00_20261102\\PCD102_HSI_TRIM_V01_00.hex",
+  "HEX_sha256": "c2dbdf577391bef1787f4b439373d17bf3052310821e6a1f1d2b6982b1afbd38",
+  "user_reports": [
+    "PC15 changed toPC5: Trim HH obtained",
+    "48MHz initially FFFF: ATE byte index22/23, suggested14/15 assuming sequential read",
+    "Trim codes reported117,117,10A,111; user says new values written/applied before MCO",
+    "OTP values checked by user; capture correctness not established"
+  ],
+  "MCO_kHz": {
+    "8": "62.49893",
+    "16": "124.99878",
+    "24": "186.11549",
+    "48": "377.68139"
+  },
+  "MCO_divider": 128,
+  "measured_HSI_MHz": {
+    "8": "7.99986304",
+    "16": "15.99984384",
+    "24": "23.82278272",
+    "48": "48.34321792"
+  },
+  "ruled_out_in_source": [
+    "Normal1kHz interval needs8000/16000/24000/raw24000 ticks; all below65536",
+    "uint16(last-first) handles wrap, scale2 after32bit cast for48MHz",
+    "Reported lower10bit codes279/279/266/273 are interior, not search saturation"
+  ],
+  "potential_order_issue": "Confirmed by ABCD marker test: current ATE decoded outputs are B,A,D,C. Prior 24/48 reported codes therefore require exchange.",
+  "dump_image": "C:\\Users\\39628\\AppData\\Local\\Temp\\codex-clipboard-a89f34aa-b414-4f19-9ca7-e3830ebee3ed.png",
+  "dump_image_sha256": "372765ceb65c589ffd2538bcb59e5abb9935127443155e0155902f01bd268f28",
+  "dump_display_row_08010000": "00 00 17 81 00 00 17 81 00 00 0A 81 00 00 11 81",
+  "byte_order_caution": "This displayed order is not native little-endian uint32 order for the intended 00008117 words. Need confirm FBIST/tool representation and actual hsi_TrimData order before changing conversion.",
+  "full_trim_if_effective_halfword_is_little_endian": [
+    "8117",
+    "8117",
+    "810A",
+    "8111"
+  ],
+  "expected_ICSCR_mask_0003FFFF_under_that_interpretation": [
+    "00008117",
+    "00018117",
+    "0002810A",
+    "00038111"
+  ],
+  "pending": [
+    "Apply exactly one pair-swap correction to the actual ATE extraction path; actual source path not provided",
+    "Confirm corrected debug outputs A,B,C,D using unchanged capture/PAT",
+    "Restore real Trim V01_00, rerun Trim, use corrected values for OTP/load, then recheck four MCO frequencies"
+  ],
+  "hardware_root_cause": "CAPTURE_OUTPUT_MAPPING_CONFIRMED; 24/48 frequency recovery pending corrected ATE mapping and MCO retest",
+  "firmware_changes": "NONE; user requested keepingV01_00/oldFT for validation",
+  "user_update_full_trim": {
+    "TC_handling": "(value&0xFFF)|0x8000",
+    "complete_words": [
+      "8117",
+      "8117",
+      "810A",
+      "8111"
+    ],
+    "TC_loss": "excluded by user confirmation",
+    "OTP_addresses": [
+      "1FFF1A80",
+      "1FFF1A84",
+      "1FFF1A8C",
+      "1FFF1A90"
+    ],
+    "OTP_displayed_words": [
+      "00008117",
+      "00008117",
+      "0000810A",
+      "00008111"
+    ]
+  },
+  "main_flash_dump_reader": "FBIST/capture, confirmed by user",
+  "readonly_crosscheck_package": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\HSI_TRIM\\SWD_RESULT_VERIFY_V01_00_20261104",
+  "readonly_crosscheck_purpose": "SWD CPU Flash-address readback versus FBIST; actual ICSCR read while MCO active; no target writes",
+  "user_debug_plan": "User requested simpleA/B/C/D at four existing Flash result words; use FBIST capture to establish layout",
+  "ABCD_debug_delivery": {
+    "result": "PASS",
+    "HEX": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\HSI_TRIM\\PCD102_HSI_TRIM_ABCD_DEBUG_V01_00_20261104\\PCD102_HSI_TRIM_ABCD_DEBUG.hex",
+    "HEX_sha256": "ecf944a1f4e82fffbcb39ca7f90df5eccb013d7fed7006059e902dab72c74f46",
+    "ZIP": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\HSI_TRIM\\PCD102_HSI_TRIM_ABCD_DEBUG_V01_00_20261104.zip",
+    "ZIP_sha256": "66c11118fcf2819314b73e2e05bdd55125a11d12cb073d993fe909383a23676a",
+    "files": 58,
+    "original_files_unchanged": 70,
+    "FlashSave_ARM_bytes_identical": true,
+    "hardware_status": "NOT_TESTED"
+  },
+  "ABCD_debug_v00_user_feedback": {
+    "HH": true,
+    "FBIST_result": "FFFF",
+    "power_or_reset_before_FBIST": "confirmed by user",
+    "software_issue": "v00 automatically re-enters erase/program on every restart; exact interception stage not measured"
+  },
+  "ABCD_debug_v01_delivery": {
+    "result": "PASS",
+    "HEX": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\HSI_TRIM\\PCD102_HSI_TRIM_ABCD_DEBUG_V01_01_20261104\\PCD102_HSI_TRIM_ABCD_KEEP.hex",
+    "HEX_sha256": "af5581cbe76d48fe27302085356a3c54e2673cda36d7683bd31f9887a0bd0433",
+    "ZIP": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\HSI_TRIM\\PCD102_HSI_TRIM_ABCD_DEBUG_V01_01_20261104.zip",
+    "ZIP_sha256": "2b147261e2e644c608e45721ed1967020d74cd568e7c25e3004572fbede9d392",
+    "files": 57,
+    "hardware_status": "NOT_TESTED"
+  },
+  "ABCD_debug_v01_behavior": "Idempotent page-match skip plus post-PG-clear readback; warm reset no-erase verified in model, awaitsATE",
+  "ABCD_debug_v01_user_feedback": "Automatic HH after boot with existing markers takes over SWD and prevents intended FBIST entry; user requests original1kHz trigger",
+  "ABCD_debug_v02_delivery": {
+    "result": "PASS",
+    "HEX": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\HSI_TRIM\\PCD102_HSI_TRIM_ABCD_DEBUG_V01_02_20261104\\PCD102_HSI_TRIM_ABCD_1K.hex",
+    "HEX_sha256": "1d6cf60f93a4faa96a49a45c92bc817410aa9c8a25b7288d1071c7b3bd852f11",
+    "ZIP": "D:\\Codex\\KEIL\\PCD102\\02_开发工程\\HSI_TRIM\\PCD102_HSI_TRIM_ABCD_DEBUG_V01_02_20261104.zip",
+    "ZIP_sha256": "89674a75bfbff65229d47d75faf2203b7aae25203c8bcf7e24256b9173f1dfb1",
+    "files": 57,
+    "hardware_status": "NOT_TESTED"
+  },
+  "ABCD_debug_v02_behavior": "PC5 reference gates both first write and HH on every boot; no reference preserves SWD and existing Flash even when markers already match",
+  "ABCD_capture_hardware_confirmation": {
+    "date": "2026-11-04",
+    "source": "User ATE screenshot and explicit confirmation BADC",
+    "screenshot": "C:\\Users\\39628\\AppData\\Local\\Temp\\codex-clipboard-81cb4125-dff5-497e-b0d2-42d19e4a7062.png",
+    "screenshot_sha256": "c7091b9cc0a30da5114b1253db3557a269a58709f22af8a1ab91bb52e815666c",
+    "screenshot_PAT_label": "PCD102_HSI_TRIM_ABCD_DEBUG",
+    "exact_downloaded_HEX": "Not separately confirmed; all delivered ABCD variants write the same four markers",
+    "CPU_Flash_words_by_address": {
+      "08010000": "0000000A",
+      "08010004": "0000000B",
+      "08010008": "0000000C",
+      "0801000C": "0000000D"
+    },
+    "ATE_printed": {
+      "hs_8m": "000B",
+      "hs_16m": "000A",
+      "hs_24m": "000D",
+      "hs_48m": "000C"
+    },
+    "confirmed_mapping": "Current capture plus decoding produces B,A,D,C; swap the current 8/16 output variables and current 24/48 output variables exactly once before logging and OTP use",
+    "scope": "Confirmed for this four-word HSI result read path. Raw PAT internal mechanism and other capture paths not inspected.",
+    "effect_on_prior_reported_values": {
+      "8MHz": "8117",
+      "16MHz": "8117",
+      "24MHz": "8111",
+      "48MHz": "810A"
+    },
+    "masking_note": "Full TC nibble and ABS bits retained; this is a word-order correction, not byte reversal or a TC change.",
+    "hardware_frequency_after_fix": "PENDING; restore real Trim, correct ATE mapping, rerun Trim and MCO",
+    "firmware_changed_this_turn": false,
+    "ATE_project_changed_this_turn": false
+  }
+}

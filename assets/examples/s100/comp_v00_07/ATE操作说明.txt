@@ -1,0 +1,102 @@
+﻿PT104 FT COMP 三封装共用 V00_07
+
+1. 一个PRG覆盖三个封装
+在三种封装原工程中使用同一份COMP_Test代码，继续使用原checkPortBit及PINA_MAX等掩码。
+不按Sys_PJ_NAME分出三份测试代码；四个COMP代表通道及两对窗口直接选三封装共有引脚。
+外部物理脚覆盖口径按用户最新确认：PA4/PA5作为INP测到即可，不要求再次作为每个COMP的INN重复测试。
+原20个功能组合：R1/C1执行20组；C2执行11组。C2未引出的脚跳过，已引出的7个相关外部脚全部有组合覆盖。
+三封装都执行COMP1～4的两点offset、COMP1～4的延迟、WINDOW12和WINDOW34。
+必测路径缺脚时报告NO_VALID_ROUTE并判失败，提醒工程需另行适配；不会把必测项全跳过后当成测过。
+
+2. 接入
+01替换COMP_Test；02放全局变量区；03追加START_UP（不要重复声明原有同名变量/别名）。
+将本包sd目录的34份SD复制到各自工程的pattern目录，按04追加资源和三组PIN_GROUP；已有同名COMP资源用本包更新。
+05是在TIM的GROUP_1中追加TS_COMP100的内容，选择未占用AC_SET编号。SWD仍用TS_500K，100ns测试用TS_COMP100。
+原TIM/HED未提供，本包不是脱离原工程的完整FT。三种工程各自保留原针脚资源映射。
+包内完整PRG供评审，基于ADC V01_01；用户现场后续ADC读法修正须保留合并。
+包内完整PRJ仅是用户已提供的C1工程评审副本，不能复制它替换R1/C2的资源映射。R1/C2用04片段加到各自原PRJ。
+原Read_UID在BOOKING中先于COMP_Test，并按项目名设置封装掩码。本包不添加OTP操作、不额外调用Read_UID。
+单项调试先保证PINA_MAX等已正确赋值；默认FFFF不能代表真实封装。
+两标志_C_COMP_VOLTAGES_EDITED/_C_COMP_TIMING_READY不是自动检测：改定电压和时序后才置1。任一为0，本项报COMP_SETTING_NOT_READY。
+
+3. 功能及外部引脚覆盖
+保留20个选择码组合，switch中直接配置和设置VIH/VIL，公共处等待后按CASE01_ST/SP～CASE20_ST/SP调用单一FUNC。
+checkPortBit检查实际加压脚、外部参考及PD1，缺脚break退出switch，再记录SKIP并continue，不运行上一case资源。
+内部DAC/TS不传0占位；原checkPortBit遇port=0立即返回1。OPA路径检查实际外部激励脚。
+FUNC保持对齐排版和逐CASE引脚列标。每段208拍、20.8us；不能从整个FUNC的总START跑到总END。
+本版没有宣称每个外部PAD别名到每个COMP的内部通路全部遍历，这不是用户要求的覆盖口径。
+TS的0.700/1.077V、DAC 0x400对应的刺激值均为沿前版的示例，仍须由用户按FT条件改定。
+
+4. OFFSET两点卡限
+COMP1配置COMP2正端PA1，COMP1开WINMODE将正端共享到PA1，COMP1负端选PA0。
+COMP2直接PA1/PA2；COMP3直接PA5/PA6。
+前三个固定负端1.650V，正端1.640V判L、1.660V判H，数值均为示例。
+COMP4正端没有三种封装共用的直接外部输入脚；本版用PB0激励OPA4，OPA4内部输出给COMP4，同时外部输出到PB10。
+PB10用PPMU 0uA测实际正端参考（4次平均），先按示例1.600～1.700V检查参考有效，再C_ASSIGN(GB1,PB10)保存每site自己的实测值。
+PA0负端给GB1-10mV，应H；随后给GB1+10mV，应L。代码通过C_SUB(0.010)再C_ADD(0.020)实现。
+因此不把OPA4自身静态offset直接叠加到COMP4卡限，但仍包含PB10电压测量、PA0加压、内外输出节点差及噪声的不确定度，量产限值需按现场精度确认。
+COMP4参考电压日志是参考实测值，不是COMP offset数值。所有COMP仍只输出两点通过/失败，没有搜索实际翻转点。
+相比旧两点版增加一次参考测量及示例6ms稳定等待；四COMP明写的offset等待合计30ms，不含SWD、PPMU读数和调用开销。
+PPMU测试后断开包括PB10在内的COMP_OFFSET_PINS，再恢复NORMAL进入延迟测试。
+
+5. 延迟
+COMP1 PA1翻转、PA0固定；COMP2 PA1翻转、PA2固定；COMP3 PA5翻转、PA6固定。
+COMP4 PB0固定建立OPA4参考，PA0负端翻转：低输入输出H，上升后输出L，下降后输出H。
+OPA参考提前稳定，测量边沿走PA0直接负输入，不测OPA4的动态延迟。
+输入驱动上升/下降marker均50ns，下一拍PD1单点50ns比较；周期100ns，名义驱动到采样=100ns。
+板级/通道skew、真实阈值穿越及输出负载仍需现场确认。未放宽到200ns。
+在RUN_PATTERN前对刺激脚DRIVE_DISABLE，防止静态驱动覆盖pattern；固定参考继续保持。
+
+6. 窗口
+WINDOW12：PA1正输入共享到COMP1/2，PA0下阈值、PA2上阈值。COMP1输出PD1(AF4)，COMP2输出PA7(AF5)。
+WINDOW34：PB0驱动OPA4正参考节点，COMP4选OPA4，COMP3开WINMODE共享同一正输入；PA6下阈值、PA0上阈值。
+COMP3输出PB2(AF1)，COMP4输出PD1(AF7)。OPA4外部输出在窗口模式关闭，PB10不需要参加窗口测量。
+每组都真正设置WINMODE，三个输入点分别判00、10、11；示例阈值1/2V，输入0.95/1.5/2.05V。
+窗口组34经过OPA4，三个静态区间留有示例50mV裕量；该段只判窗口功能，不用于比较器offset测值或100ns延迟。
+每次窗口配置先释放前一组GPIO输出，OFF释放PA7/PB2/PD1。两组比较PAT每段三次有效比较，末拍XX。
+
+7. 验证与边界
+三种掩码来自原Z_PY32F420A的Read_UID赋值，未自行修改。外部物理引脚统计按用户确认口径。
+GPIO AF来自PY32F420系列数据手册_V0.2，WINMODE和OPA连接来自PT104参考手册_v0.9；PPMU保存PinName到GB沿原S100用法。
+已独立从生成SD解码全部SWD写地址/数据和请求/写数据奇偶校验，核对滤波关闭、高速、迟滞关闭及WIN/OPA选路。
+已核对GPIO模式、三封装共同引脚、窗口切换后输出释放、正负端100ns模型、OPA偏差消除的两点模型和Excel记录。
+主机模型不能证明实际AFE节点、PPMU精度、ATE语法或时序。新共同路径、PB10测量与全部新SD均待上机确认。
+未运行S100/Chroma/Keil编译器，未写OTP/Flash，未修改原工程。除COMP外66个PLAN保持原样。
+
+8. PAT名义时间（按RPT展开；不是机台总测试时间）
+文件 | 向量数 | 周期ns | 完整资源名义us
+PT104_FT_COMP1_PC2_PC3.sd | 1481 | 2000 | 2962
+PT104_FT_COMP1_PC1_DAC1.sd | 1579 | 2000 | 3158
+PT104_FT_COMP1_PC0_DAC2.sd | 1579 | 2000 | 3158
+PT104_FT_COMP1_OPA1_PA0.sd | 1579 | 2000 | 3158
+PT104_FT_COMP1_TS_PA0.sd | 1481 | 2000 | 2962
+PT104_FT_COMP2_PA1_PA2.sd | 1481 | 2000 | 2962
+PT104_FT_COMP2_OPA1_DAC1.sd | 1677 | 2000 | 3354
+PT104_FT_COMP2_OPA2_DAC2.sd | 1677 | 2000 | 3354
+PT104_FT_COMP2_COMP1_INP2_PA0.sd | 1579 | 2000 | 3158
+PT104_FT_COMP2_TS_PA0.sd | 1481 | 2000 | 2962
+PT104_FT_COMP3_PA5_PA6.sd | 1481 | 2000 | 2962
+PT104_FT_COMP3_PA4_DAC1.sd | 1579 | 2000 | 3158
+PT104_FT_COMP3_PD5_DAC2.sd | 1579 | 2000 | 3158
+PT104_FT_COMP3_OPA3_PA0.sd | 1579 | 2000 | 3158
+PT104_FT_COMP3_TS_PA0.sd | 1481 | 2000 | 2962
+PT104_FT_COMP4_PC4_PC5.sd | 1481 | 2000 | 2962
+PT104_FT_COMP4_OPA3_DAC1.sd | 1677 | 2000 | 3354
+PT104_FT_COMP4_OPA4_DAC2.sd | 1677 | 2000 | 3354
+PT104_FT_COMP4_COMP3_INP2_PA0.sd | 1579 | 2000 | 3158
+PT104_FT_COMP4_TS_PA0.sd | 1481 | 2000 | 2962
+PT104_FT_COMP_DELAY2.sd | 127 | 100 | 12.7
+PT104_FT_COMP_DELAY3.sd | 127 | 100 | 12.7
+PT104_FT_COMP_FUNC.sd | 4162 | 100 | 416.2
+PT104_FT_COMP_INIT.sd | 5999 | 2000 | 11998
+PT104_FT_COMP_OFF.sd | 1285 | 2000 | 2570
+PT104_FT_COMP1_WIN_PA1_PA0.sd | 1677 | 2000 | 3354
+PT104_FT_COMP4_OPA4_PA0_REF.sd | 1677 | 2000 | 3354
+PT104_FT_COMP_WIN12_CFG.sd | 1873 | 2000 | 3746
+PT104_FT_COMP_WIN34_CFG.sd | 1971 | 2000 | 3942
+PT104_FT_COMP_DELAY1.sd | 127 | 100 | 12.7
+PT104_FT_COMP_DELAY4.sd | 127 | 100 | 12.7
+PT104_FT_COMP_WIN12_CHECK.sd | 14 | 100 | 1.4
+PT104_FT_COMP_WIN34_CHECK.sd | 14 | 100 | 1.4
+PT104_FT_COMP_OFFSET_CHECK.sd | 34 | 100 | 3.4
+FUNC每case208拍，OFFSET_CHECK每标签段4拍，WIN_CHECK每区间4拍；调用时只跑相应标签范围。

@@ -1,0 +1,581 @@
+@@START_UP_TABLE
+	TEST_DIE      = 8;
+    APG_NAME      = NULL;
+	DSP_PATTERN_NAME=RAMP_3P3.awg,_RT_PMU_AWG1.awg,_RT_PMU_AWG2.awg,_RT_PMU_AWG3.awg,_RT_PMU_AWG4.awg,
+        PT104_FT_COMP1_PC2_PC3.sd,
+        PT104_FT_COMP1_PC1_DAC1.sd,
+        PT104_FT_COMP1_PC0_DAC2.sd,
+        PT104_FT_COMP1_OPA1_PA0.sd,
+        PT104_FT_COMP1_TS_PA0.sd,
+        PT104_FT_COMP2_PA1_PA2.sd,
+        PT104_FT_COMP2_OPA1_DAC1.sd,
+        PT104_FT_COMP2_OPA2_DAC2.sd,
+        PT104_FT_COMP2_COMP1_INP2_PA0.sd,
+        PT104_FT_COMP2_TS_PA0.sd,
+        PT104_FT_COMP3_PA5_PA6.sd,
+        PT104_FT_COMP3_PA4_DAC1.sd,
+        PT104_FT_COMP3_PD5_DAC2.sd,
+        PT104_FT_COMP3_OPA3_PA0.sd,
+        PT104_FT_COMP3_TS_PA0.sd,
+        PT104_FT_COMP4_PC4_PC5.sd,
+        PT104_FT_COMP4_OPA3_DAC1.sd,
+        PT104_FT_COMP4_OPA4_DAC2.sd,
+        PT104_FT_COMP4_COMP3_INP2_PA0.sd,
+        PT104_FT_COMP4_TS_PA0.sd,
+        PT104_FT_COMP_DELAY2.sd,
+        PT104_FT_COMP_DELAY3.sd,
+        PT104_FT_COMP_FUNC.sd,
+        PT104_FT_COMP_INIT.sd,
+        PT104_FT_COMP_OFF.sd,
+        PT104_FT_COMP1_WIN_PA1_PA0.sd,
+        PT104_FT_COMP4_OPA4_PA0_REF.sd,
+        PT104_FT_COMP_WIN12_CFG.sd,
+        PT104_FT_COMP_WIN34_CFG.sd,
+        PT104_FT_COMP_DELAY1.sd,
+        PT104_FT_COMP_DELAY4.sd,
+        PT104_FT_COMP_WIN12_CHECK.sd,
+        PT104_FT_COMP_WIN34_CHECK.sd,
+        PT104_FT_COMP_OFFSET_CHECK.sd;	
+
+    PATTERN_NAME  = 
+					/////////SWD PATTERN/////////////
+					enter_m4_swd_mode.SD,
+                    PT104_FT_ADC_INIT.sd,
+                    PT104_FT_DIFF_CAP.sd,
+                    PT104_FT_DIFF_CFG.sd,
+                    PT104_FT_DUAL_CAP.sd,
+                    PT104_FT_DUAL_CFG.sd,
+
+					enter_sealring_mode.sd,
+					PT104_ADC_TEST_INIT.sd,
+					PT104_ADC2_TEST_INIT.sd,
+					PT104_ADC_CH_CAP.sd,
+					PT104_ADC2_CH_CAP.sd,
+					PT104_SRAM_6000_7950.sd,
+					PT104_SRAM_6000_55AA.sd,
+					PT104_DAC_GPIO_INIT.sd,
+					PT104_DAC_BUFFOFF_PA4_Test.sd,
+					PT104_DAC_BUFFOFF_PA5_Test.sd,
+					PT104_DAC_BUFFOFF_PA7_Test.sd,
+					PT104_DAC_BUFFON_PA4_Test.sd,
+					PT104_DAC_BUFFON_PA5_Test.sd,
+					PT104_DAC_BUFFON_PA7_Test.sd,
+					PT104_DAC_VREF_PA4_Test.sd,
+					PT104_DAC_VREF_PA5_Test.sd,
+					PT104_DAC_VREF_PA7_Test.sd,
+					PT104_DAC_CODE_001.sd,
+					PT104_DAC_CODE_002.sd,
+					PT104_DAC_CODE_004.sd,
+					PT104_DAC_CODE_008.sd,
+					PT104_DAC_CODE_010.sd,
+					PT104_DAC_CODE_020.sd,
+					PT104_DAC_CODE_040.sd,
+					PT104_DAC_CODE_080.sd,
+					PT104_DAC_CODE_100.sd,
+					PT104_DAC_CODE_200.sd,
+					PT104_DAC_CODE_400.sd,
+					PT104_DAC_CODE_800.sd,
+					PT104_DAC_CODE_9C4.sd,
+					PT104_DAC_CODE_C1C.sd,
+					PT104_DAC_CODE_E92.sd,
+					PT104_DAC_CODE_FFF.sd,
+					PT104_OPA_GPIO_INIT.sd,
+					PT104_OPA_FOLLOW_MODE_Test.sd,
+					PT104_OPA_PGA_X2_Test.sd,
+					PT104_OPA_PGA_X4_Test.sd,
+					PT104_OPA_PGA_X8_Test.sd,
+					PT104_OPA_PGA_X16_Test.sd,
+					PT104_OPA_PGA_X32_Test.sd,
+					PT104_OPA_DIFF_X2_Test.sd,
+					PT104_OPA_DIFF_X4_Test.sd,
+					PT104_OPA_DIFF_X8_Test.sd,
+					PT104_OPA_DIFF_X16_Test.sd,
+					PT104_OPA_DIFF_X32_Test.sd,
+					PT104_COMP_INIT2.sd,
+					PT104_COMP1_CASE01_Test.sd,
+					PT104_COMP1_CASE02_Test.sd,
+					PT104_COMP1_CASE03_Test.sd,
+					PT104_COMP1_CASE04_Test.sd,
+					PT104_COMP1_CASE05_Test.sd,
+					PT104_COMP2_CASE01_Test.sd,
+					PT104_COMP2_CASE02_Test.sd,
+					PT104_COMP2_CASE03_Test.sd,
+					PT104_COMP2_CASE04_Test.sd,
+					PT104_COMP2_CASE05_Test.sd,
+					PT104_COMP3_CASE01_Test.sd,
+					PT104_COMP3_CASE02_Test.sd,
+					PT104_COMP3_CASE03_Test.sd,
+					PT104_COMP3_CASE04_Test.sd,
+					PT104_COMP3_CASE05_Test.sd,
+					PT104_COMP4_CASE01_Test.sd,
+					PT104_COMP4_CASE02_Test.sd,
+					PT104_COMP4_CASE03_Test.sd,
+					PT104_COMP4_CASE04_Test.sd,
+					PT104_COMP4_CASE05_Test.sd,
+					PT104_SWD_Leakage_Test.sd,
+					PT104_SWD_VOH_Test.sd,
+					PT104_SWD_VOL_Test.sd,
+					PT104_SWD_RPD_Test.sd,
+					PT104_SWD_RPU_Test.sd,	
+					PT104_HSI_8_PA4_MCO.sd,
+					PT104_HSI_16_PA4_MCO.sd,
+					PT104_HSI_24_PA4_MCO.sd,
+					PT104_HSI_48_PA4_MCO.sd,
+					PT104_SWD_VILVIH_Test.sd,
+					PT104_VILVIH_CAP_L_R1BTH.sd,
+					PT104_VILVIH_CAP_H_R1BTH.sd,
+
+					PT104_VILVIH_CAP_L_C2CT7.sd,
+					PT104_VILVIH_CAP_H_C2CT7.sd,
+					
+					PT104_VILVIH_CAP_L_C1CT7.sd,
+					PT104_VILVIH_CAP_H_C1CT7.sd,
+
+					PT104_PLL_8_X6_PA4_MCO.sd,
+					PT104_PLL_8_X9_PA4_MCO.sd,
+					PT104_PLL_16_X3_PA4_MCO.sd,
+					PT104_PLL_16_X8_PA4_MCO.sd,
+					PT104_PLL_24_X3_PA4_MCO.sd,
+					PT104_PLL_24_X6_PA4_MCO.sd,
+					PT104_PLL_24_X2_PA4_MCO.sd,
+					PT104_PLL_48_X3_PA4_MCO.sd,
+					PT104_LSE_BYPASS_PA4_MCO.sd,
+					PT104_LSE_PA4_MCO.sd,
+					PT104_HSE_BYPASS_PA4_MCO.SD,
+					PT104_HSE_PA4_MCO.SD,
+					PT104_PLL_HSE_X4_PA4_MCO.SD,
+					PT104_ADC1_PB0_AWG_CAP.sl,
+					PT104_ADC1_PB1_AWG_CAP.sl,
+					PT104_ADC1_PA6_AWG_CAP.sl,
+					PT104_CAN_EN.sd,
+					enter_pdr_verify.sd,
+				    enter_vrefbuf1p024_mode.sd,
+				    enter_vrefbuf1p024_verify_mode.sd,
+				    enter_vrefbuf2p048_mode.sd,
+				    enter_vrefbuf2p048_verify_mode.sd,
+				    enter_vrefbuf2p5_mode.sd,
+				    enter_vrefbuf2p5_verify_mode.sd,
+				    enter_vrefbuf2p9_mode.sd,
+				    enter_vrefbuf2p9_verify_mode.sd,
+				    enter_vrefbuf4p096_mode.sd,
+				    enter_vrefbuf4p096_verify_mode.sd,
+				    set_vrefbuf1p024_dac.sd,
+				    set_vrefbuf2p048_dac.sd,
+				    set_vrefbuf2p5_dac.sd,
+				    set_vrefbuf2p9_dac.sd,
+				    set_vrefbuf4p096_dac.sd,
+					enter_mr_vddd_dc_verify_mode.sd,
+					enter_ts_30c_verify_mode.sd,
+					enter_vref0p8_verify_mode.sd,
+					enter_vrefint_verify_mode.sd,
+					enter_iref1u_verify_mode.sd,
+					enter_tp_gpio_mode.sd,
+					set_pdr_dac.sd,
+				    fbist_erase_main_1st_page.sd,
+				    fbist_pgm_main_1st_page.sd,
+					
+					enter_fbist_mode.sd,
+					set_all_final_vposp.sd,
+					exit_fbist_mode.sd,
+					fbist_bulk_erase_nm.sd,
+					fbist_bulk_read_allf_nm.sd,
+					fbist_page_check_cp2_id.sd,
+					fbist_page_erase_factory23.sd,
+					fbist_page_erase_FT.sd,
+					fbist_page_erase_option0.sd,
+					fbist_page_erase_option1.sd,
+					fbist_page_erase_trim0.sd,
+					fbist_page_erase_trim1.sd,
+					fbist_page_erase_uid.sd,
+					fbist_page_erase_user0.sd,
+					fbist_page_erase_user1.sd,
+					fbist_page_prog_ckbd_nm.sd,
+					fbist_page_prog_uid.sd,
+					fbist_page_prog_factory23.sd,
+					fbist_page_prog_FT.sd,
+					fbist_page_prog_ickbd_nm.sd,
+					//fbist_page_prog_option0.sd,
+					fbist_page_prog_option0_PA14_CLK.sd,
+					fbist_page_prog_option0_PA11_CLK.sd,
+					fbist_page_prog_option1.sd,
+					fbist_page_prog_trim0.sd,
+					fbist_page_prog_trim1.sd,
+					fbist_page_read_uid.sd,
+					fbist_page_read_factory23.sd,
+					fbist_page_read_FT.sd,
+					//fbist_page_read_option0.sd,
+					fbist_page_read_option0_PA14_CLK.sd,
+					fbist_page_read_option0_PA11_CLK.sd,
+					fbist_page_read_option1.sd,
+					fbist_page_read_trim0.sd,
+					fbist_page_read_trim1.sd,
+					fbist_capture_nm_bank0.sd,
+					fbist_capture_nm_bank1.sd,
+					factory23_capture.sd,
+					////////////////
+					ac_scan_setup.sd,
+					//ac_scan_chain1_test.sd,
+					ac_scan_scan_test_1.sd,
+					//ac_scan_scan_test_2.sd,
+					//ac_scan_scan_test_3.sd,
+					//ac_scan_scan_test_4.sd,
+					//ac_scan_scan_test_5.sd,
+					//ac_scan_scan_test_6.sd,
+					//ac_scan_scan_test_7.sd,				
+					//ac_scan_scan_test_8.sd,				
+					//ac_scan_scan_test_9.sd,
+					//ac_scan_scan_test_10.sd,				
+					//ac_scan_scan_test_11.sd,				
+					//ac_scan_scan_test_12.sd,			
+					
+					//dc_scan_scan_test_1.sd,
+					//dc_scan_scan_test_2.sd,
+					//dc_scan_scan_test_3.sd,
+					//dc_scan_scan_test_4.sd,	
+					MemoryBist_P1.sd,
+					PY32F420_Btl_260327_V1_0.sd,
+					////////////////
+					//FLASH_RWW_V01_00.sd,
+					//FLASH_V01_00_160M.sd,
+					//FLASH_V01_00_176M.sd,
+					//HSI_Check_V01_00.sd,
+					FLASH_RWW_V01_02.sd,
+					FLASH_V01_02_160M.sd,
+					PWR_V01_01_CP1.sd,
+					SRAM_V02_06_CKB.sd,
+					//Intergration_V01_04.sd,
+					//Intergration_V01_04_get_pin.sd,
+					//Intergration_V01_05.sd,
+					//Intergration_V01_08.sd,
+					Intergration_V01_11.sd,
+					LSI_IWDG_V01_00.sd,
+					NRST_01_5mS.sd,
+					PA11_1010_100uS.sd,
+					PA13_1010_5mS.sd,
+					PA0_01_5mS.sd,
+					Exti_HL.sd,
+					PA11PA13_Cmp_HH.sd,
+					PWR_V01_00_CP1.sd,
+					PWR_V01_00_CP2.sd,
+					PB6_Send_mulX.sd,
+					Standby_Debug.sd,
+					SRAM_V01_00_CKB.sd,
+					SRAM_V01_01_CKB.sd,
+					SRAM_V01_02_CKB.sd,
+					SRAM_V01_03_CKB.sd,
+					SRAM_V01_04_CKB.sd,
+					SRAM_V01_05_CKB.sd,
+					SRAM_V02_00_CKB.sd,
+					SRAM_V01_00_CKBB.sd,
+					SRAM_V02_00_CKBB.sd,
+					read_status_mode.sd,
+					trim0_capture.sd,
+					trim1_capture.sd,
+					uid_capture.sd,
+					Trigger_HL.sd,
+					Trigger_Num.SD,
+					otp_read.sd,
+
+					HSI_TRIM_V01_01.sd,
+					fbist_capture_hsiTrim_bank1.sd,
+					DAC_TRIM_V01_00.sd,
+					PT104_DAC_SRAM_CAP.sd,
+					PA0PA1_Cmp_HH.sd,
+					PA13PA14_Compare_HH.sd,
+					PA13PA14_Compare_LL.sd,				
+					PA13PA14_Compare_LH.sd,
+					PA0_Force_1_0.sd,
+					PA1_101_5mS.sd,
+					PA123_01_1mS.sd,
+					PA14_1KHZ.sd,
+					100KHZ_PA8.sd,
+					MYSUB_100K_PA8.sr,
+					MYSUB_1K_PA14.SR,
+					page_read_nm.sd,
+					//VIL_VIH_case1.sd,
+					//VIL_VIH_case2.sd,
+					PC14_37KHZ.sd,
+					RPC14_37KHZ.sr,
+					PT104_epv_test_nm.sd;
+
+    PROGRAM_NAME  = Z_PY32F420A_C8_25C_V00_50_1SS_FT.prg;
+    PATTERN_HEAD  = Z_PY32F420A_C8_25C_V00_50_1SS_FT.hed;
+    TIMING_NAME   = Z_PY32F420A_C8_25C_V00_50_1SS_FT.tim;
+    SYSTEM_CLK    = 200Mhz;
+    TESTER_TYPE   = 7D;
+    BIN_MAP_TABLE = NEW_HARDWARE_BIN_STYLE;
+
+@@END_START_UP_TABLE
+
+@@PIN_DEFINE_TABLE
+
+	//pin name	type pin number		SITE1	SITE2	SITE3	SITE4	SITE5	SITE6	SITE7	SITE8 
+	PD10		,	IO	,	1	,	99	,	229	,	485	,	613	,	52	,	180	,	436	,	564	;
+	PC13		,	IO	,	2	,	94	,	227	,	483	,	611	,	50	,	178	,	429	,	557	;
+	PC14		,	IO	,	3	,	124	,	254	,	504	,	634	,	24	,	152	,	409	,	538	;
+	PC15		,	IO	,	4	,	126	,	253	,	506	,	637	,	21	,	149	,	412	,	535	;
+	PD0			,	IO	,	5	,	114	,	247	,	512	,	640	,	8	,	136	,	389	,	517	;
+	PD1			,	IO	,	6	,	106	,	244	,	510	,	638	,	5	,	133	,	387	,	520	;
+	NRST		,	IO	,	7	,	92	,	222	,	478	,	606	,	47	,	175	,	434	,	562	;
+	PC0			,	IO	,	8	,	89	,	220	,	476	,	604	,	40	,	168	,	424	,	552	;
+	PC1			,	IO	,	9	,	84	,	215	,	471	,	599	,	45	,	173	,	431	,	559	;
+	PC2			,	IO	,	10	,	87	,	217	,	473	,	601	,	37	,	165	,	421	,	549	;
+	PC3			,	IO	,	11	,	82	,	212	,	468	,	596	,	42	,	170	,	426	,	554	;
+	PA0			,	IO	,	14	,	127	,	256	,	511	,	636	,	1	,	131	,	385	,	515	;
+	PA1			,	IO	,	15	,	79	,	210	,	466	,	594	,	55	,	183	,	439	,	567	;
+	PA2			,	IO	,	16	,	74	,	205	,	461	,	589	,	32	,	160	,	416	,	544	;
+	PA3			,	IO	,	17	,	77	,	207	,	463	,	591	,	53	,	181	,	435	,	565	;
+	PD4			,	IO	,	18	,	75	,	201	,	457	,	585	,	30	,	158	,	414	,	547	;
+	PD5			,	IO	,	19	,	78	,	203	,	459	,	587	,	51	,	179	,	432	,	563	;
+	PA4			,	IO	,	20	,	128	,	255	,	509	,	639	,	19	,	147	,	410	,	530	;
+	PA5			,	IO	,	21	,	101	,	228	,	484	,	612	,	29	,	157	,	437	,	542	;
+	PA6			,	IO	,	22	,	112	,	234	,	495	,	631	,	3	,	129	,	388	,	513	;
+	PA7			,	IO	,	23	,	80	,	206	,	462	,	590	,	48	,	176	,	413	,	541	;
+	PC4			,	IO	,	24	,	73	,	202	,	458	,	586	,	35	,	163	,	419	,	560	;
+	PC5			,	IO	,	25	,	83	,	208	,	464	,	592	,	31	,	159	,	415	,	543	;
+	PB0			,	IO	,	26	,	90	,	216	,	472	,	600	,	33	,	161	,	417	,	545	;
+	PB1			,	IO	,	27	,	85	,	211	,	467	,	595	,	41	,	169	,	425	,	553	;
+	PB2			,	IO	,	28	,	93	,	218	,	474	,	602	,	36	,	164	,	420	,	548	;
+	PB10		,	IO	,	29	,	88	,	213	,	469	,	597	,	43	,	171	,	430	,	558	;
+	PC9			,	IO	,	32	,	97	,	221	,	477	,	605	,	38	,	166	,	422	,	550	;
+	PA8			,	IO	,	33	,	100	,	225	,	481	,	609	,	46	,	174	,	427	,	555	;
+	PA9			,	IO	,	34	,	122	,	248	,	496	,	622	,	4	,	132	,	395	,	516	;
+	PA11		,	IO	,	35	,	117	,	243	,	491	,	619	,	9	,	137	,	400	,	521	;
+	PA13		,	IO	,	36	,	125	,	250	,	499	,	624	,	6	,	134	,	398	,	518	;
+	PA14		,	IO	,	37	,	120	,	245	,	494	,	627	,	11	,	139	,	403	,	523	;
+	PA15		,	IO	,	38	,	121	,	252	,	501	,	632	,	14	,	142	,	405	,	528	;
+	PC10		,	IO	,	39	,	115	,	240	,	489	,	629	,	10	,	138	,	393	,	526	;
+	PC11		,	IO	,	40	,	119	,	249	,	508	,	633	,	16	,	144	,	408	,	531	;
+	PC12		,	IO	,	41	,	110	,	238	,	486	,	617	,	13	,	141	,	390	,	522	;
+	PD2			,	IO	,	42	,	116	,	242	,	505	,	628	,	26	,	154	,	407	,	533	;
+	PB7			,	IO	,	43	,	107	,	235	,	488	,	614	,	15	,	143	,	392	,	525	;
+	PD3			,	IO	,	44	,	104	,	232	,	498	,	621	,	28	,	156	,	404	,	536	;
+	PB8			,	IO	,	45	,	105	,	233	,	490	,	616	,	20	,	146	,	397	,	527	;
+	PB9			,	IO	,	46	,	109	,	237	,	500	,	623	,	25	,	153	,	402	,	540	;
+	PD8			,	IO	,	47	,	102	,	230	,	493	,	618	,	18	,	148	,	394	,	532	;
+	PD9			,	IO	,	48	,	111	,	239	,	503	,	626	,	23	,	151	,	399	,	537	;
+
+	
+	SYS_SHARE_TRIGPIN	,  		I	,   108	,    2		,	 2	,	 2	,	 2	,	 2	,	 2	,	 2	,	  2;
+	SYS_SHARE_AWGT		,   	I	,   126	,   12		,	12	,	12	,	12	,	12	,	 12	,	 12	,	 12;
+
+	VCC				,	pwr	,	65	,	LOGIC_DPS7	,	LOGIC_DPS15	,	LOGIC_DPS31	,	LOGIC_DPS39	,	LOGIC_DPS2	,	LOGIC_DPS10	,	LOGIC_DPS26	,	LOGIC_DPS34;
+	VCCA			,	pwr	,	66	,	LOGIC_DPS5	,	LOGIC_DPS13	,	LOGIC_DPS29	,	LOGIC_DPS37	,	LOGIC_DPS3	,	LOGIC_DPS11	,	LOGIC_DPS27	,	LOGIC_DPS35;
+	BUFFER_pos		,	pwr	,	67	,	MIX_VRS21	,	MIX_VRS21	,	MIX_VRS21	,	MIX_VRS21	,	MIX_VRS17	,	MIX_VRS17	,	MIX_VRS17	,	MIX_VRS17;
+	BUFFER_neg		,	pwr	,	68	,	MIX_VRS22	,	MIX_VRS22	,	MIX_VRS22	,	MIX_VRS22	,	MIX_VRS18	,	MIX_VRS18	,	MIX_VRS18	,	MIX_VRS18;
+	ADC12_AWG		,	pwr	,	69	,	MIX_HR_AWG5	,	MIX_HR_AWG5	,	MIX_HR_AWG5	,	MIX_HR_AWG5	,	MIX_HR_AWG6	,	MIX_HR_AWG6	,	MIX_HR_AWG6	,	MIX_HR_AWG6;
+
+
+
+    // ========== Skip Pins ==========
+    SYS_SKIP_TP   ,       io,     109,          99,99,99,99,99,99,99,99;
+    SYS_SKIP_PB11 ,       io,     110,          99,99,99,99,99,99,99,99;
+    SYS_SKIP_PB12 ,       io,     111,          99,99,99,99,99,99,99,99;
+    SYS_SKIP_PB13 ,       io,     112,          99,99,99,99,99,99,99,99;
+    SYS_SKIP_PB14 ,       io,     113,          99,99,99,99,99,99,99,99;
+    SYS_SKIP_PB15 ,       io,     114,          99,99,99,99,99,99,99,99;
+    SYS_SKIP_PC6  ,       io,     115,          99,99,99,99,99,99,99,99;
+    SYS_SKIP_PC7  ,       io,     116,          99,99,99,99,99,99,99,99;
+    SYS_SKIP_PC8  ,       io,     117,          99,99,99,99,99,99,99,99;
+    SYS_SKIP_PA10 ,       io,     118,          99,99,99,99,99,99,99,99;
+    SYS_SKIP_PA12 ,       io,     119,          99,99,99,99,99,99,99,99;
+    SYS_SKIP_PD6  ,       io,     120,          99,99,99,99,99,99,99,99;
+    SYS_SKIP_PD7  ,       io,     121,          99,99,99,99,99,99,99,99;
+    SYS_SKIP_PB3  ,       io,     122,          99,99,99,99,99,99,99,99;
+    SYS_SKIP_PB4  ,       io,     123,          99,99,99,99,99,99,99,99;
+    SYS_SKIP_PB5  ,       io,     124,          99,99,99,99,99,99,99,99;
+    SYS_SKIP_PB6  ,       io,     125,          99,99,99,99,99,99,99,99;
+@@END_PIN_DEFINE_TABLE
+
+
+@@USER_RELAY_TABLE
+	
+	25	,	19	,	15	,	4	,	71	,	72	,	76	,	67	;//PB1 AWG1
+	40	,	29	,	24	,	92	,	32	,	37	,	22	,	7	;//4M 32M
+	34	,	30	,	14	,	10	,	36	,	38	,	16	,	2	;//PD0 PD1 OSC
+	94	,	93	,	96	,	86	,	31	,	21	,	12	,	3	;//PC14 PC15 OSC32
+	87	,	82	,	81	,	66	,	26	,	17	,	11	,	1	;//DIG
+	35	,	20	,	9	,	5	,	39	,	63	,	61	,	62	;//PB2 AWG2
+	
+	91	,	91	,	77	,	77	,	27	,	27	,	6	,	6	;//PA0 VREFBUF
+	
+
+@@END_USER_RELAY_TABLE
+
+@@PIN_GROUP_TABLE
+    IO_ALLPINS,          [PD10,PC13,PC14,PC15,PD0,PD1,NRST,PC0,PC1,PC2,PC3,PD2,PD6,
+    					  PA0,PA1,PA2,PA3,PD4,PD5,PA4,PA5,PA6,PA7,PC4,PC5,
+    					  PB0,PB1,PB2,PB10,PB11,PB12,PB13,PB14,PB15,PC6,PC7,
+    					  PC8,PC9,PA8,PA9,PA10,PA11,PA12,PA13,PD7,PA14,PA15,PC10,PC11,PC12,TP,
+    					  PB3,PB4,PB5,PB6,PB7,PD3,PB8,PB9,PD8,PD9];
+    ODD_pins,            [PD10,PC13,PC14,PC15,PD0,PD1,NRST,PC0,PC1,PC2,PC3,
+    					  PA0,PA1,PA2,PA3,PD4,PD5,PA4,PA5,PA6,PA7,PC4,PC5,PB0,PB1,PB2,PB10,PB11,PB12,PB13];
+    EVEN_pins,           [PB14,PB15,PC6,PC7,
+    					  PC8,PC9,PA8,PA9,PA10,PA11,PA12,PA13,PD7,PA14,PA15,PC10,PC11,PC12,TP,
+    					  PB3,PB4,PB5,PB6,PB7,PD3,PB8,PB9,PD8,PD9]; 
+    EVEN_pins_N,		 [PD10,PC13,PC14,PC15,PD0,PD1,PC0,PC1,PC2,PC3,
+    					  PA0,PA1,PA2,PA3,PD4,PD5,PA4,PA5,PA6,PA7,PC4,PC5,
+						  PB0,PB1,PB2,PB10,PB11,PB12,PB13];
+    ODD_pins_N,          [PB14,PB15,PC6,PC7,PC8,PC9,PA8,PA9,PA10,PA11,PA12,
+						  PA13,PD7,PA14,PA15,PC10,PC11,PC12,TP,PB3,PB4,PB5,PB6,
+						  PB7,PD3,PB8,PB9,PD8,PD9];
+    FUN_pins,            [PD10,PC13,PC14,PC15,PD0,PD1,NRST,PC0,PC1,PC2,PC3,PD2,PD6,
+    					  PA0,PA1,PA2,PA3,PD4,PD5,PA4,PA5,PA6,PA7,PC4,PC5,
+    					  PB0,PB1,PB2,PB10,PB11,PB12,PB13,PB14,PB15,PC6,PC7,
+    					  PC8,PC9,PA8,PA9,PA10,PA11,PA12,PA13,PD7,PA14,PA15,PC10,PC11,PC12,TP,
+    					  PB3,PB4,PB5,PB6,PB7,PD3,PB8,PB9,PD8,PD9];                                                                                     
+    Leakage,             [PD10,PC13,PC14,PC15,PD0,PD1,PC0,PC1,PC2,PC3,
+    					  PA0,PA1,PA2,PA3,PD4,PD5,PA4,PA5,PA6,PA7,PC4,PC5,
+    					  PB0,PB1,PB2,PB10,PB11,PB12,PB13,PB14,PB15,PC6,PC7,
+    					  PC8,PC9,PA8,PA9,PA10,PA11,PA12,PD7,PA15,PC10,PC11,PC12,
+    					  PB3,PB4,PB5,PB6,PB7,PD3,PB8,PB9,PD8,PD9];                                                                           //-NRST  -OSCIN32  
+    leakage_ODD,         [PD10,PC13,PC14,PC15,PD0,PD1,PC0,PC1,PC2,PC3,
+    											PA0,PA1,PA2,PA3,PD4,PD5,PA4,PA5,PA6,PA7,PC4,PC5,PB0,PB1,PB2,PB10,PB11,PB12,PB13];
+    leakage_EVEN,        [PB14,PB15,PC6,PC7,
+    											PC8,PC9,PA8,PA9,PA10,PA11,PA12,PD7,PA15,PC10,PC11,PC12,
+    											PB3,PB4,PB5,PB6,PB7,PD3,PB8,PB9,PD8,PD9]; 
+    
+	VILVIH_ODD,          [PD0,PD2,PD4,PD6,PD8,PD10,
+    					  PC0,PC2,PC4,PC6,PC8,PC10,PC12,PC14,
+    					  PB0,PB2,PB4,PB6,PB8,PB10,PB12,PB14,
+    					  PA0,PA2,PA4,PA6,PA8,PA10,PA12];     
+
+	VILVIH_EVEN,         [PD1,PD3,PD5,PD7,PD9,
+    					  PC1,PC3,PC5,PC7,PC9,PC11,PC13,PC15,
+    					  PB1,PB3,PB5,PB7,PB9,PB11,PB13,PB15,
+    					  PA1,PA3,PA5,PA7,PA9,PA11,PA15]; 						  
+ 
+    IO_Rpd_Rpu,          [PD10,PC13,PC14,PC15,PD0,PD1,PC0,PC1,PC2,PC3,
+    											PA0,PA1,PA2,PA3,PD4,PD5,PA4,PA5,PA6,PA7,PC4,PC5,
+    											PB0,PB1,PB2,PB10,PB11,PB12,PB13,PB14,PB15,PC6,PC7,
+    											PC8,PC9,PA8,PA9,PA10,PA11,PA12,PD7,PA15,PC10,PC11,PC12,
+    											PB3,PB4,PB5,PB6,PB7,PD3,PB8,PB9,PD8,PD9];  //-NRST  -OSCIN32  
+    IO_Rpd_Rpu_other,    [PD10];                                                                      
+    DC1_pins,            [PD10,PC13,PC14,PC15,PD0,PD1,PC0,PC1,PC2,PC3];
+    DC2_pins,            [PA0,PA1,PA2,PA3,PD4,PD5,PA4,PA5,PA6,PA7,PC4];
+    DC3_pins,            [PC5,PB0,PB1,PB2,PB10,PB11,PB12,PB13,PB14,PB15];//["17-24"];
+    DC4_pins,            [PC6,PC7,PC8,PC9,PA8,PA9,PA10,PA11,PA12];//["24-30"];
+    DC5_pins,            [PD7,PA15,PC10,PC11,PC12,PB3,PB4,PB5,PB6,PD2];
+    DC6_pins,            [PB7,PD3,PB8,PB9,PD8,PD9,PD2];
+
+    DC10_pins,           [PB7,PD2];  
+    ADC_DUAL_SWDP_GROUP, [PD10,PC13,PC14,PC15,PA0,PA7,PC2,PC3,PA1,PA2,PA5,PA6,PB0,PB1,PB2,PB10,PC0,PC1,PA3,PD4,PD5,PA4,PC4,PC5];
+	ADC1_PPMU_GROUP,     [PD10,PC13,PC14,PC15,PA0,PA7,PC2,PC3,PA1,PA2,PA5,PA6,PB0,PB1];  
+	ADC2_PPMU_GROUP,     [PD10,PC13,PC14,PC15,PB2,PB10,PC0,PC1,PA3,PD4,PD5,PA4,PC4,PC5,PC2,PA1,PA5,PB0];      
+
+	DIFF_ADC_PPMU_GROUP, [PC3,PA1,PD4,PD5];   	
+  
+
+    PA13PA14_pins,        [PA13,PA14];   
+    FUN_SCAN,             [PD10];    
+    DC_SCAN,              [PD10]; 
+	
+	//special_mark
+	OPA_INP0,             [PA1,PA5,PB0,PC2];
+	OPA_INP1,             [PA3,PD5,PC0];
+	OPA_INN,              [PA2,PA6,PB1,PC3];
+	OPA_OUT0,             [PC14,PB2,PB10,PC15];
+	OPA_OUT1,             [PC14,PB2,PC15];
+	
+	
+	UR_AWG1,              ["25"]; 
+	UR_AWG2,              ["35"]; 
+	UR_4M_32M,            ["40"]; 
+	UR_OSC,               ["34"];
+	UR_OSC32,             ["94"];
+	UR_DIG,           	  ["87"];
+	UR_VREF,           	  ["91"];
+
+    // ========== 单引脚组（当前封装）==========
+    TP   ,                 	 [TP];
+    PB11 ,					 [PB11]; 
+    PB12 ,					 [PB12]; 
+    PB13 ,					 [PB13]; 
+    PB14 ,					 [PB14]; 
+    PB15 ,					 [PB15]; 
+    PC6  ,					 [PC6 ]; 
+    PC7  ,					 [PC7 ]; 
+    PC8  ,					 [PC8 ]; 
+    PA10 ,					 [PA10]; 
+    PA12 ,					 [PA12]; 
+    PD6  ,					 [PD6 ]; 
+    PD7  ,					 [PD7 ]; 
+    PB3  ,					 [PB3 ]; 
+    PB4  ,					 [PB4 ]; 
+    PB5  ,					 [PB5 ]; 
+    PB6  ,					 [PB6 ]; 
+
+	
+    COMP_STIM_PINS, [PC2,PC3,PC1,PC0,PA0,PA1,PA2,PA5,PA6,PA4,PD5,PC4,PC5,PB0];
+    COMP_ALL_USED, [PC2,PC3,PC1,PC0,PA0,PA1,PA2,PA5,PA6,PA4,PD5,PC4,PC5,PB0,PD1,PA7,PB2,PB10];
+    COMP_OFFSET_PINS, [PA0,PA1,PA2,PA5,PA6,PB0,PB10];
+@@END_PIN_GROUP_TABLE
+@@BIN_MAP
+	//SOFTWARE_BIN    HARDWARE_BIN       fail,     ink/sort
+     1,               0x000000001,             1,                  0;
+     2,               0x000000002,             0,                  1;
+     3,               0x000000004,             0,                  1;
+     4,               0x000000008,             0,                  1;
+     5,               0x000000008,             0,                  1;
+     6,               0x000000008,             0,                  1;
+     7,               0x000000020,             0,                  1;
+     8,               0x000000020,             0,                  1;
+     9,               0x000000020,             0,                  1;
+    10,               0x000000020,             0,                  1;
+    11,               0x000000004,             0,                  1;
+    12,               0x000000040,             0,                  1;
+    13,               0x000000040,             0,                  1;
+    14,               0x000000040,             0,                  1;
+    15,               0x000000040,             0,                  1;
+    16,               0x000000040,             0,                  1;
+    17,               0x000000040,             0,                  1;
+    18,               0x000000040,             0,                  1;
+    19,               0x000000040,             0,                  1;
+    20,               0x000000040,             0,                  1;
+    21,               0x000000040,             0,                  1;
+    22,               0x000000010,             0,                  1;
+    23,               0x000000010,             0,                  1;
+    24,               0x000000010,             0,                  1;
+    25,               0x000000010,             0,                  1;
+    26,               0x000000040,             0,                  1;
+    27,               0x000000040,             0,                  1;
+    28,               0x000000040,             0,                  1;    
+    29,               0x000000040,             0,                  1;
+    30,               0x000000040,             0,                  1;
+    31,               0x000000010,             0,                  1;
+    32,               0x000000040,             0,                  1;
+    33,               0x000000040,             0,                  1;
+    34,               0x000000040,             0,                  1;
+    35,               0x000000040,             0,                  1;
+    36,               0x000000040,             0,                  1;
+    37,               0x000000040,             0,                  1;
+    38,               0x000000040,             0,                  1;
+    39,               0x000000040,             0,                  1;
+    40,               0x000000010,             0,                  1;
+    41,               0x000000010,             0,                  1;
+    42,               0x000000020,             0,                  1;
+    43,               0x000000008,             0,                  1;
+    44,               0x000000020,             0,                  1;
+    45,               0x000000040,             0,                  1;
+    46,               0x000000040,             0,                  1;
+    47,               0x000000040,             0,                  1;
+    48,               0x000000040,             0,                  1;
+    49,               0x000000040,             0,                  1;
+    50,               0x000000040,             0,                  1;
+    51,               0x000000040,             0,                  1;  
+    52,               0x000000040,             0,                  1; 
+    53,               0x000000040,             0,                  1;
+    54,               0x000000040,             0,                  1;  
+    55,               0x000000040,             0,                  1; 
+    56,               0x000000040,             0,                  1; 
+    57,               0x000000040,             0,                  1; 
+    58,               0x000000040,             0,                  1; 
+    59,               0x000000040,             0,                  1;
+    60,               0x000000040,             0,                  1;  
+    61,               0x000000040,             0,                  1; 
+
+@@END_BIN_MAP
+
+@@SOFTWARE_BIN_GOOD_DVC
+    GOOD1=1,2;
+@@END_SOFTWARE_BIN_GOOD_DVC

@@ -1,0 +1,89 @@
+{
+  "version": "V01_04_TS2_RPT_20261124",
+  "source": "D:\\Codex\\KEIL\\PCD102\\05_SWD调试\\SWD_RCC_CONT_V01_03_20261102",
+  "patterns": [
+    {
+      "name": "PCD102_RCC_HCLK_DIV1_PA8",
+      "file": "PCD102_RCC_HCLK_DIV1_PA8.pat",
+      "sha256": "93ed8708ff223fb2cbfb2c71c0e75791c94d89a602a7a3b981a563e0bdae04de",
+      "expanded_TS2_vectors": 1906,
+      "nominal_ms": 3.8120000000000003,
+      "SWCLK_pulses": 869,
+      "instructions": 918,
+      "target_Hz": 187500
+    },
+    {
+      "name": "PCD102_RCC_HCLK_DIV512_PA8",
+      "file": "PCD102_RCC_HCLK_DIV512_PA8.pat",
+      "sha256": "9c82ee710aae630f832c95a08fe1a492ea269af4507fc0268459bab2461724b4",
+      "expanded_TS2_vectors": 7027,
+      "nominal_ms": 14.054,
+      "SWCLK_pulses": 878,
+      "instructions": 1551,
+      "target_Hz": 93750
+    },
+    {
+      "name": "PCD102_RCC_INIT",
+      "file": "PCD102_RCC_INIT.pat",
+      "sha256": "1ef9811f39808e3a7f2f7e0257714021f7d658bf8f4f4770d9a91cd900fa08d4",
+      "expanded_TS2_vectors": 4847,
+      "nominal_ms": 9.694,
+      "SWCLK_pulses": 4845,
+      "instructions": 3942,
+      "target_Hz": null
+    },
+    {
+      "name": "PCD102_RCC_PCLK1_DIV16_PA8",
+      "file": "PCD102_RCC_PCLK1_DIV16_PA8.pat",
+      "sha256": "071d22a03dc818b904f896f51b3cbcc0e135a793fde544f9e0fb374779c0d376",
+      "expanded_TS2_vectors": 1906,
+      "nominal_ms": 3.8120000000000003,
+      "SWCLK_pulses": 869,
+      "instructions": 918,
+      "target_Hz": 187500
+    },
+    {
+      "name": "PCD102_RCC_PCLK1_DIV1_PA8",
+      "file": "PCD102_RCC_PCLK1_DIV1_PA8.pat",
+      "sha256": "013197671a5b1c65a433ba251dfcd9e8622fa179ba6490e957abbd4b5c3a55bf",
+      "expanded_TS2_vectors": 1906,
+      "nominal_ms": 3.8120000000000003,
+      "SWCLK_pulses": 869,
+      "instructions": 918,
+      "target_Hz": 187500
+    },
+    {
+      "name": "PCD102_RCC_PCLK2_DIV16_PA8",
+      "file": "PCD102_RCC_PCLK2_DIV16_PA8.pat",
+      "sha256": "56a26d5cc9639a5125a548ca2f4cf57fcca36f71429a0ec8cb1b493792a6cd75",
+      "expanded_TS2_vectors": 1906,
+      "nominal_ms": 3.8120000000000003,
+      "SWCLK_pulses": 869,
+      "instructions": 918,
+      "target_Hz": 187500
+    },
+    {
+      "name": "PCD102_RCC_PCLK2_DIV1_PA8",
+      "file": "PCD102_RCC_PCLK2_DIV1_PA8.pat",
+      "sha256": "6ef42cd595ad91f676035098a9b8895c65f12a715013e113a5fc080cb6e453a7",
+      "expanded_TS2_vectors": 1906,
+      "nominal_ms": 3.8120000000000003,
+      "SWCLK_pulses": 869,
+      "instructions": 918,
+      "target_Hz": 187500
+    }
+  ],
+  "timeset_period_ns": {
+    "TS2": 2000
+  },
+  "slow_waveform": "9 TS2 periods with PE5=0, then 1 original RZ pulse; no TS3",
+  "total_ms": 42.808,
+  "status": "SOFTWARE_CHECK_PASS",
+  "hardware_test": "NOT_RUN",
+  "pulse_stream_and_protocol_unchanged": true,
+  "INIT_byte_identical": true,
+  "directed_transitions": 36,
+  "permutations": 720,
+  "repeats_per_case": 10,
+  "limits": "Digital replay does not model real AP WAIT, device clock synchronizers or ATE waveform"
+}

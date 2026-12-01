@@ -1,0 +1,46 @@
+{
+  "result": "PASS",
+  "compiler": "ARM6.7",
+  "inputs": 17,
+  "errors": 0,
+  "warnings": 0,
+  "reports": [
+    {
+      "file": "Validation/pvd_cp1_regression.json",
+      "result": "PASS",
+      "AXF_sha256": "29ad949e2369ab7d9c230a6972d5fcf5f02facebd0e6a6417ca10827c9d459d4"
+    },
+    {
+      "file": "Validation/io_wake_time_regression.json",
+      "result": "PASS",
+      "AXF_sha256": "29ad949e2369ab7d9c230a6972d5fcf5f02facebd0e6a6417ca10827c9d459d4"
+    },
+    {
+      "file": "Validation/lptim_wake_regression.json",
+      "result": "PASS",
+      "AXF_sha256": "29ad949e2369ab7d9c230a6972d5fcf5f02facebd0e6a6417ca10827c9d459d4"
+    },
+    {
+      "file": "Validation/iwdg_full_regression.json",
+      "result": "PASS",
+      "AXF_sha256": "29ad949e2369ab7d9c230a6972d5fcf5f02facebd0e6a6417ca10827c9d459d4"
+    },
+    {
+      "file": "Validation/power_run_regression.json",
+      "result": "PASS",
+      "AXF_sha256": "29ad949e2369ab7d9c230a6972d5fcf5f02facebd0e6a6417ca10827c9d459d4"
+    },
+    {
+      "file": "Validation/power_periph_regression.json",
+      "result": "PASS",
+      "AXF_sha256": "29ad949e2369ab7d9c230a6972d5fcf5f02facebd0e6a6417ca10827c9d459d4"
+    },
+    {
+      "file": "Validation/flash_rww_regression.json",
+      "result": "PASS",
+      "AXF_sha256": "29ad949e2369ab7d9c230a6972d5fcf5f02facebd0e6a6417ca10827c9d459d4"
+    }
+  ],
+  "physical_threshold_verified": false,
+  "ATE_compiler_verified": false
+}

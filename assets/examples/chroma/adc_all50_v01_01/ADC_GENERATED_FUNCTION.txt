@@ -1,0 +1,163 @@
+Adc_Test()
+{
+  TEST_NUM=19200;
+  TEST_NO(TEST_NUM);DATALOG_MSG="Adc_Test";
+  int temp_cap_data[1024];
+
+  // ==================== sub: ADC1 ====================
+  // ADC1 session
+  {
+    int adc_data_adc1[MAX_SITE][15]={0};
+    int adc1_channel[15]={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14};
+    int adc1_down[15]={8022,8022,8022,8022,326,4298,5788,7277,8767,10256,11746,13235,5788,5788,5291};
+    int adc1_up[15]={8362,8362,8362,8362,666,4638,6128,7617,9107,10596,12086,13575,6128,6128,5631};
+    char adc1_label[15][32]={"PB0","PB5","PC1","PC11","PD5","PD4","PD3","PD2","PC3","PC2","PD7","PD8","VREFINT","BUFOUT","VCC_DIV3"};
+    char adc1_log[64]={0};
+    POWER_ON(VCC_TYP);
+    RELAY_ON(PB0+PB5+PC1+PC11+PD5+PD4+PD3+PD2+PC3+PC2+PD7+PD8,PPMU_PDCL,2mS);
+    FORCE_V_PPMU(PB0, 1.65V,,@32mA,,2mS);
+    FORCE_V_PPMU(PB5, 1.65V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC1, 1.65V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC11, 1.65V,,@32mA,,2mS);
+    FORCE_V_PPMU(PD5, 0.1V,,@32mA,,2mS);
+    FORCE_V_PPMU(PD4, 0.9V,,@32mA,,2mS);
+    FORCE_V_PPMU(PD3, 1.2V,,@32mA,,2mS);
+    FORCE_V_PPMU(PD2, 1.5V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC3, 1.8V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC2, 2.1V,,@32mA,,2mS);
+    FORCE_V_PPMU(PD7, 2.4V,,@32mA,,2mS);
+    FORCE_V_PPMU(PD8, 2.7V,,@32mA,,2mS);
+
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_SWD_ADC1_ALL";
+    JUDGE_PAT(PCD102_SWD_ADC1_ALL,__PCD102_SWD_ADC1_ALL);
+
+    SOCKET_INC(FRZ_OFF)
+    {
+      SET_CAPTURE_MEM_MODE(PE3, PEL_K, ON, 32K);
+      TEST_NUM++;
+      TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_ADC1_ALL_capture";
+      JUDGE_PAT(PCD102_ADC1_ALL_capture,__PCD102_ADC1_ALL_capture);
+      READ_CAPTURE_MEM_BLOCK(SOCKET, PE3, 0, 239, temp_cap_data);
+      for(K=0;K<15;K++)
+      {
+        adc_data_adc1[SOCKET][K]=0;
+        for(J=0;J<16;J++)
+        adc_data_adc1[SOCKET][K] += temp_cap_data[16*K+J]<<(J);
+      }
+      for(int item=0;item<15;item++)
+      {
+        sprintf(adc1_log,"ADC1_CH%d_%s_Verify",adc1_channel[item],adc1_label[item]);
+        JUDGE_VARIABLE(SOCKET,adc_data_adc1[SOCKET][adc1_channel[item]],adc1_down[item],adc1_up[item],adc1_log);
+      }
+      SET_CAPTURE_MEM_MODE(PE3, PEL_K, OFF, 32K);
+    }
+    RELAY_OFF(PB0+PB5+PC1+PC11+PD5+PD4+PD3+PD2+PC3+PC2+PD7+PD8,PPMU_PDCL,2mS);
+    POWER_OFF();
+  }
+
+  // ==================== sub: ADC2 ====================
+  // ADC2 session
+  {
+    int adc_data_adc2[MAX_SITE][15]={0};
+    int adc2_channel[15]={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14};
+    int adc2_down[15]={8022,8022,8022,8022,326,12242,14725,3305,5788,5788,5291,8022,9998,9997,3611};
+    int adc2_up[15]={8362,8362,8362,8362,666,12582,15065,3645,6128,6128,5631,8362,10338,10339,3955};
+    char adc2_label[15][32]={"PB0","PB5","PC1","PC11","PD1","PD0","PC15","PC14","PD9","DAC1_CH1","DAC1_CH2","DAC2_CH1","DAC2_CH2","VREFBUF","TS"};
+    char adc2_log[64]={0};
+    POWER_ON(VCC_TYP);
+    RELAY_ON(PB0+PB5+PC1+PC11+PD1+PD0+PC15+PC14+PD9,PPMU_PDCL,2mS);
+    FORCE_V_PPMU(PB0, 1.65V,,@32mA,,2mS);
+    FORCE_V_PPMU(PB5, 1.65V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC1, 1.65V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC11, 1.65V,,@32mA,,2mS);
+    FORCE_V_PPMU(PD1, 0.1V,,@32mA,,2mS);
+    FORCE_V_PPMU(PD0, 2.5V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC15, 3V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC14, 0.7V,,@32mA,,2mS);
+    FORCE_V_PPMU(PD9, 1.2V,,@32mA,,2mS);
+
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_SWD_ADC2_ALL";
+    JUDGE_PAT(PCD102_SWD_ADC2_ALL,__PCD102_SWD_ADC2_ALL);
+
+    SOCKET_INC(FRZ_OFF)
+    {
+      SET_CAPTURE_MEM_MODE(PE3, PEL_K, ON, 32K);
+      TEST_NUM++;
+      TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_ADC2_ALL_capture";
+      JUDGE_PAT(PCD102_ADC2_ALL_capture,__PCD102_ADC2_ALL_capture);
+      READ_CAPTURE_MEM_BLOCK(SOCKET, PE3, 0, 239, temp_cap_data);
+      for(K=0;K<15;K++)
+      {
+        adc_data_adc2[SOCKET][K]=0;
+        for(J=0;J<16;J++)
+        adc_data_adc2[SOCKET][K] += temp_cap_data[16*K+J]<<(J);
+      }
+      for(int item=0;item<15;item++)
+      {
+        sprintf(adc2_log,"ADC2_CH%d_%s_Verify",adc2_channel[item],adc2_label[item]);
+        JUDGE_VARIABLE(SOCKET,adc_data_adc2[SOCKET][adc2_channel[item]],adc2_down[item],adc2_up[item],adc2_log);
+      }
+      SET_CAPTURE_MEM_MODE(PE3, PEL_K, OFF, 32K);
+    }
+    RELAY_OFF(PB0+PB5+PC1+PC11+PD1+PD0+PC15+PC14+PD9,PPMU_PDCL,2mS);
+    POWER_OFF();
+  }
+
+  // ==================== sub: ADC3 ====================
+  // ADC3 session
+  {
+    int adc_data_adc3[MAX_SITE][20]={0};
+    int adc3_channel[20]={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19};
+    int adc3_down[20]={8022,8022,12242,326,326,1319,2312,3802,4795,5788,7277,8767,9760,10753,12242,13732,14725,15718,5788,5291};
+    int adc3_up[20]={8362,8362,12582,666,666,1659,2652,4142,5135,6128,7617,9107,10100,11093,12582,14072,15065,16058,6128,5631};
+    char adc3_label[20][32]={"PB0","PB5","PC1","PC11","PC11","PC10","PC9","PC8","PC13","PC12","PC7","PC6","PC5","PC4","PC1","PC0","PB15","PB14","BUFOUT","VCC_DIV3"};
+    char adc3_log[64]={0};
+    POWER_ON(VCC_TYP);
+    RELAY_ON(PB0+PB5+PC1+PC11+PC10+PC9+PC8+PC13+PC12+PC7+PC6+PC5+PC4+PC0+PB15+PB14,PPMU_PDCL,2mS);
+    FORCE_V_PPMU(PB0, 1.65V,,@32mA,,2mS);
+    FORCE_V_PPMU(PB5, 1.65V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC1, 2.5V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC11, 0.1V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC10, 0.3V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC9, 0.5V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC8, 0.8V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC13, 1V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC12, 1.2V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC7, 1.5V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC6, 1.8V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC5, 2V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC4, 2.2V,,@32mA,,2mS);
+    FORCE_V_PPMU(PC0, 2.8V,,@32mA,,2mS);
+    FORCE_V_PPMU(PB15, 3V,,@32mA,,2mS);
+    FORCE_V_PPMU(PB14, 3.2V,,@32mA,,2mS);
+
+    TEST_NUM++;
+    TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_SWD_ADC3_ALL";
+    JUDGE_PAT(PCD102_SWD_ADC3_ALL,__PCD102_SWD_ADC3_ALL);
+
+    SOCKET_INC(FRZ_OFF)
+    {
+      SET_CAPTURE_MEM_MODE(PE3, PEL_K, ON, 32K);
+      TEST_NUM++;
+      TEST_NO(TEST_NUM); DATALOG_MSG="PCD102_ADC3_ALL_capture";
+      JUDGE_PAT(PCD102_ADC3_ALL_capture,__PCD102_ADC3_ALL_capture);
+      READ_CAPTURE_MEM_BLOCK(SOCKET, PE3, 0, 319, temp_cap_data);
+      for(K=0;K<20;K++)
+      {
+        adc_data_adc3[SOCKET][K]=0;
+        for(J=0;J<16;J++)
+        adc_data_adc3[SOCKET][K] += temp_cap_data[16*K+J]<<(J);
+      }
+      for(int item=0;item<20;item++)
+      {
+        sprintf(adc3_log,"ADC3_CH%d_%s_Verify",adc3_channel[item],adc3_label[item]);
+        JUDGE_VARIABLE(SOCKET,adc_data_adc3[SOCKET][adc3_channel[item]],adc3_down[item],adc3_up[item],adc3_log);
+      }
+      SET_CAPTURE_MEM_MODE(PE3, PEL_K, OFF, 32K);
+    }
+    RELAY_OFF(PB0+PB5+PC1+PC11+PC10+PC9+PC8+PC13+PC12+PC7+PC6+PC5+PC4+PC0+PB15+PB14,PPMU_PDCL,2mS);
+    POWER_OFF();
+  }
+}

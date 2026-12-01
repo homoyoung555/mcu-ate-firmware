@@ -1,0 +1,172 @@
+{
+  "status": "STATIC_CHECKS_PASS",
+  "compiler_run": false,
+  "hardware_verified": false,
+  "SD_count": 34,
+  "package_coverage": {
+    "L_PY32F420AC2CT7_25C_V00_50_8SS100_FT.PJ": {
+      "function_cases": [
+        5,
+        6,
+        8,
+        10,
+        11,
+        12,
+        14,
+        15,
+        17,
+        18,
+        20
+      ],
+      "bonded_external_inputs": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PB0"
+      ],
+      "offset_COMP": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "delay_COMP": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "window_pairs": [
+        12,
+        34
+      ]
+    },
+    "Y_PY32F420AR1BTH_25C_V00_50_8SS100_FT.PJ": {
+      "function_cases": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "bonded_external_inputs": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PB0",
+        "PC0",
+        "PC1",
+        "PC2",
+        "PC3",
+        "PC4",
+        "PC5",
+        "PD5"
+      ],
+      "offset_COMP": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "delay_COMP": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "window_pairs": [
+        12,
+        34
+      ]
+    },
+    "L_PY32F420AC1CT7_25C_V00_50_8SS100_FT.PJ": {
+      "function_cases": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "bonded_external_inputs": [
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PB0",
+        "PC0",
+        "PC1",
+        "PC2",
+        "PC3",
+        "PC4",
+        "PC5",
+        "PD5"
+      ],
+      "offset_COMP": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "delay_COMP": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "window_pairs": [
+        12,
+        34
+      ]
+    }
+  },
+  "checks": [
+    "all SWD writes independently decoded with parity",
+    "GPIO modes/AF compared to datasheet",
+    "window12 -> window34 -> OFF output release",
+    "100ns positive/negative delay models",
+    "COMP4 measured-reference cancellation model",
+    "all three masks retain four offsets/four delays/two windows",
+    "physical-pad coverage matches user definition",
+    "register workbook exact match",
+    "other 66 PLANs unchanged"
+  ],
+  "limits": "Source/vector models only. New WIN sharing, OPA reference measurement and actual ATE analog/timing accuracy remain to be verified on machine."
+}

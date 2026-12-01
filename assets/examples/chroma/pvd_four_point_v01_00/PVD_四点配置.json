@@ -1,0 +1,309 @@
+{
+  "source_workbook": "D:\\Codex\\MCU\\MCU_Workbench_WORKSPACE\\input\\workbook\\program_PCD102_V0.8.xlsx",
+  "source_sha256": "1d37c59a441a2e5f33ca724e916d0c1339cfdf00cc6621efbee2cc01adc99c59",
+  "source_sheet": "PVD!A4:H17",
+  "flow_reference": "FLOW row229, CP3 Pvd_Test",
+  "route": "CP3 collection V01_14: 01 0E level; triggerPA0, resultPE3/PE5",
+  "method": "existing generator four point qualification",
+  "p1": "down.max-down.guard, LL",
+  "p2": "down.min+down.guard, HH",
+  "p3": "up.min+up.guard, HH",
+  "p4": "up.max-up.guard, LL",
+  "analog_limits_status": "Preserved existing workbook values; not newly design-confirmed",
+  "cases": [
+    {
+      "level": 1,
+      "source_rows": [
+        5,
+        4
+      ],
+      "down": {
+        "case": 1,
+        "direction": "down",
+        "min": 2.7,
+        "typ": 2.8,
+        "max": 2.9,
+        "guard": "30mV",
+        "expect": "HH",
+        "step": 1,
+        "excel_row": 5
+      },
+      "up": {
+        "case": 1,
+        "direction": "up",
+        "min": 2.8,
+        "typ": 2.9,
+        "max": 3,
+        "guard": "30mV",
+        "expect": "LL",
+        "step": 1,
+        "excel_row": 4
+      },
+      "voltages": [
+        2.87,
+        2.73,
+        2.83,
+        2.97
+      ],
+      "expect": [
+        "LL",
+        "HH",
+        "HH",
+        "LL"
+      ],
+      "frame": "01 0E 01"
+    },
+    {
+      "level": 2,
+      "source_rows": [
+        7,
+        6
+      ],
+      "down": {
+        "case": 2,
+        "direction": "down",
+        "min": 2.85,
+        "typ": 2.95,
+        "max": 3.05,
+        "guard": "30mV",
+        "expect": "HH",
+        "step": 2,
+        "excel_row": 7
+      },
+      "up": {
+        "case": 2,
+        "direction": "up",
+        "min": 2.95,
+        "typ": 3.05,
+        "max": 3.15,
+        "guard": "30mV",
+        "expect": "LL",
+        "step": 2,
+        "excel_row": 6
+      },
+      "voltages": [
+        3.02,
+        2.88,
+        2.98,
+        3.12
+      ],
+      "expect": [
+        "LL",
+        "HH",
+        "HH",
+        "LL"
+      ],
+      "frame": "01 0E 02"
+    },
+    {
+      "level": 3,
+      "source_rows": [
+        9,
+        8
+      ],
+      "down": {
+        "case": 3,
+        "direction": "down",
+        "min": 3.1,
+        "typ": 3.2,
+        "max": 3.3,
+        "guard": "30mV",
+        "expect": "HH",
+        "step": 3,
+        "excel_row": 9
+      },
+      "up": {
+        "case": 3,
+        "direction": "up",
+        "min": 3.2,
+        "typ": 3.3,
+        "max": 3.4,
+        "guard": "30mV",
+        "expect": "LL",
+        "step": 3,
+        "excel_row": 8
+      },
+      "voltages": [
+        3.27,
+        3.13,
+        3.23,
+        3.37
+      ],
+      "expect": [
+        "LL",
+        "HH",
+        "HH",
+        "LL"
+      ],
+      "frame": "01 0E 03"
+    },
+    {
+      "level": 4,
+      "source_rows": [
+        11,
+        10
+      ],
+      "down": {
+        "case": 4,
+        "direction": "down",
+        "min": 3.55,
+        "typ": 3.65,
+        "max": 3.75,
+        "guard": "30mV",
+        "expect": "HH",
+        "step": 4,
+        "excel_row": 11
+      },
+      "up": {
+        "case": 4,
+        "direction": "up",
+        "min": 3.65,
+        "typ": 3.75,
+        "max": 3.85,
+        "guard": "30mV",
+        "expect": "LL",
+        "step": 4,
+        "excel_row": 10
+      },
+      "voltages": [
+        3.72,
+        3.58,
+        3.68,
+        3.82
+      ],
+      "expect": [
+        "LL",
+        "HH",
+        "HH",
+        "LL"
+      ],
+      "frame": "01 0E 04"
+    },
+    {
+      "level": 5,
+      "source_rows": [
+        13,
+        12
+      ],
+      "down": {
+        "case": 5,
+        "direction": "down",
+        "min": 3.8,
+        "typ": 3.9,
+        "max": 4,
+        "guard": "30mV",
+        "expect": "HH",
+        "step": 5,
+        "excel_row": 13
+      },
+      "up": {
+        "case": 5,
+        "direction": "up",
+        "min": 3.9,
+        "typ": 4,
+        "max": 4.1,
+        "guard": "30mV",
+        "expect": "LL",
+        "step": 5,
+        "excel_row": 12
+      },
+      "voltages": [
+        3.97,
+        3.83,
+        3.93,
+        4.07
+      ],
+      "expect": [
+        "LL",
+        "HH",
+        "HH",
+        "LL"
+      ],
+      "frame": "01 0E 05"
+    },
+    {
+      "level": 6,
+      "source_rows": [
+        15,
+        14
+      ],
+      "down": {
+        "case": 6,
+        "direction": "down",
+        "min": 4.05,
+        "typ": 4.15,
+        "max": 4.25,
+        "guard": "30mV",
+        "expect": "HH",
+        "step": 6,
+        "excel_row": 15
+      },
+      "up": {
+        "case": 6,
+        "direction": "up",
+        "min": 4.15,
+        "typ": 4.25,
+        "max": 4.35,
+        "guard": "30mV",
+        "expect": "LL",
+        "step": 6,
+        "excel_row": 14
+      },
+      "voltages": [
+        4.22,
+        4.08,
+        4.18,
+        4.32
+      ],
+      "expect": [
+        "LL",
+        "HH",
+        "HH",
+        "LL"
+      ],
+      "frame": "01 0E 06"
+    },
+    {
+      "level": 7,
+      "source_rows": [
+        17,
+        16
+      ],
+      "down": {
+        "case": 7,
+        "direction": "down",
+        "min": 4.3,
+        "typ": 4.4,
+        "max": 4.5,
+        "guard": "30mV",
+        "expect": "HH",
+        "step": 7,
+        "excel_row": 17
+      },
+      "up": {
+        "case": 7,
+        "direction": "up",
+        "min": 4.4,
+        "typ": 4.5,
+        "max": 4.6,
+        "guard": "30mV",
+        "expect": "LL",
+        "step": 7,
+        "excel_row": 16
+      },
+      "voltages": [
+        4.47,
+        4.33,
+        4.43,
+        4.57
+      ],
+      "expect": [
+        "LL",
+        "HH",
+        "HH",
+        "LL"
+      ],
+      "frame": "01 0E 07"
+    }
+  ]
+}

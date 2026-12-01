@@ -1,0 +1,486 @@
+{
+  "result": "PASS",
+  "patterns": [
+    {
+      "name": "PCD102_HSI8M_PA8_AUTO",
+      "vectors": 1873,
+      "time_ms_at_TS2": 3.746,
+      "packets": 32,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI16M_PA8_AUTO",
+      "vectors": 4443,
+      "time_ms_at_TS2": 8.886000000000001,
+      "packets": 74,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI24M_PA8_AUTO",
+      "vectors": 4443,
+      "time_ms_at_TS2": 8.886000000000001,
+      "packets": 74,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI48M_PA8_AUTO",
+      "vectors": 4443,
+      "time_ms_at_TS2": 8.886000000000001,
+      "packets": 74,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSE_BYPASS_PA8",
+      "vectors": 2299,
+      "time_ms_at_TS2": 4.598,
+      "packets": 34,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSE_XTAL_PA8",
+      "vectors": 2299,
+      "time_ms_at_TS2": 4.598,
+      "packets": 34,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSI_PA8",
+      "vectors": 4486,
+      "time_ms_at_TS2": 8.972,
+      "packets": 75,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSE_BYPASS_PA8",
+      "vectors": 5978,
+      "time_ms_at_TS2": 11.956,
+      "packets": 95,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSE_XTAL_PA8",
+      "vectors": 5978,
+      "time_ms_at_TS2": 11.956,
+      "packets": 95,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_PLL_HSI4_X10_PA8",
+      "vectors": 2550,
+      "time_ms_at_TS2": 5.1000000000000005,
+      "packets": 39,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_PLL_HSI8_X3_PA8",
+      "vectors": 2550,
+      "time_ms_at_TS2": 5.1000000000000005,
+      "packets": 39,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_PLL_HSI16_X12_PA8",
+      "vectors": 5469,
+      "time_ms_at_TS2": 10.938,
+      "packets": 88,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_PLL_HSE15_X2_PA8",
+      "vectors": 2550,
+      "time_ms_at_TS2": 5.1000000000000005,
+      "packets": 39,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_PLL_HSE12_X16_PA8",
+      "vectors": 2899,
+      "time_ms_at_TS2": 5.798,
+      "packets": 46,
+      "result": "PASS"
+    }
+  ],
+  "actual_byte_M33_cases": [
+    {
+      "name": "PCD102_HSI16M_PA8_AUTO",
+      "UID": 0,
+      "LSI_trim": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI16M_PA8_AUTO",
+      "UID": 0,
+      "LSI_trim": 256,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI16M_PA8_AUTO",
+      "UID": 0,
+      "LSI_trim": 511,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI16M_PA8_AUTO",
+      "UID": 33280,
+      "LSI_trim": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI16M_PA8_AUTO",
+      "UID": 33280,
+      "LSI_trim": 256,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI16M_PA8_AUTO",
+      "UID": 33280,
+      "LSI_trim": 511,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI16M_PA8_AUTO",
+      "UID": 3203339095,
+      "LSI_trim": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI16M_PA8_AUTO",
+      "UID": 3203339095,
+      "LSI_trim": 256,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI16M_PA8_AUTO",
+      "UID": 3203339095,
+      "LSI_trim": 511,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI24M_PA8_AUTO",
+      "UID": 0,
+      "LSI_trim": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI24M_PA8_AUTO",
+      "UID": 0,
+      "LSI_trim": 256,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI24M_PA8_AUTO",
+      "UID": 0,
+      "LSI_trim": 511,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI24M_PA8_AUTO",
+      "UID": 33280,
+      "LSI_trim": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI24M_PA8_AUTO",
+      "UID": 33280,
+      "LSI_trim": 256,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI24M_PA8_AUTO",
+      "UID": 33280,
+      "LSI_trim": 511,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI24M_PA8_AUTO",
+      "UID": 3203339095,
+      "LSI_trim": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI24M_PA8_AUTO",
+      "UID": 3203339095,
+      "LSI_trim": 256,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI24M_PA8_AUTO",
+      "UID": 3203339095,
+      "LSI_trim": 511,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI48M_PA8_AUTO",
+      "UID": 0,
+      "LSI_trim": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI48M_PA8_AUTO",
+      "UID": 0,
+      "LSI_trim": 256,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI48M_PA8_AUTO",
+      "UID": 0,
+      "LSI_trim": 511,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI48M_PA8_AUTO",
+      "UID": 33280,
+      "LSI_trim": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI48M_PA8_AUTO",
+      "UID": 33280,
+      "LSI_trim": 256,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI48M_PA8_AUTO",
+      "UID": 33280,
+      "LSI_trim": 511,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI48M_PA8_AUTO",
+      "UID": 3203339095,
+      "LSI_trim": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI48M_PA8_AUTO",
+      "UID": 3203339095,
+      "LSI_trim": 256,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_HSI48M_PA8_AUTO",
+      "UID": 3203339095,
+      "LSI_trim": 511,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSI_PA8",
+      "UID": 0,
+      "LSI_trim": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSI_PA8",
+      "UID": 0,
+      "LSI_trim": 256,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSI_PA8",
+      "UID": 0,
+      "LSI_trim": 511,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSI_PA8",
+      "UID": 33280,
+      "LSI_trim": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSI_PA8",
+      "UID": 33280,
+      "LSI_trim": 256,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSI_PA8",
+      "UID": 33280,
+      "LSI_trim": 511,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSI_PA8",
+      "UID": 3203339095,
+      "LSI_trim": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSI_PA8",
+      "UID": 3203339095,
+      "LSI_trim": 256,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSI_PA8",
+      "UID": 3203339095,
+      "LSI_trim": 511,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSE_BYPASS_PA8",
+      "UID": 0,
+      "LSI_trim": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSE_BYPASS_PA8",
+      "UID": 0,
+      "LSI_trim": 256,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSE_BYPASS_PA8",
+      "UID": 0,
+      "LSI_trim": 511,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSE_BYPASS_PA8",
+      "UID": 33280,
+      "LSI_trim": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSE_BYPASS_PA8",
+      "UID": 33280,
+      "LSI_trim": 256,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSE_BYPASS_PA8",
+      "UID": 33280,
+      "LSI_trim": 511,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSE_BYPASS_PA8",
+      "UID": 3203339095,
+      "LSI_trim": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSE_BYPASS_PA8",
+      "UID": 3203339095,
+      "LSI_trim": 256,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSE_BYPASS_PA8",
+      "UID": 3203339095,
+      "LSI_trim": 511,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSE_XTAL_PA8",
+      "UID": 0,
+      "LSI_trim": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSE_XTAL_PA8",
+      "UID": 0,
+      "LSI_trim": 256,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSE_XTAL_PA8",
+      "UID": 0,
+      "LSI_trim": 511,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSE_XTAL_PA8",
+      "UID": 33280,
+      "LSI_trim": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSE_XTAL_PA8",
+      "UID": 33280,
+      "LSI_trim": 256,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSE_XTAL_PA8",
+      "UID": 33280,
+      "LSI_trim": 511,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSE_XTAL_PA8",
+      "UID": 3203339095,
+      "LSI_trim": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSE_XTAL_PA8",
+      "UID": 3203339095,
+      "LSI_trim": 256,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_LSE_XTAL_PA8",
+      "UID": 3203339095,
+      "LSI_trim": 511,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_PLL_HSI16_X12_PA8",
+      "UID": 0,
+      "LSI_trim": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_PLL_HSI16_X12_PA8",
+      "UID": 0,
+      "LSI_trim": 256,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_PLL_HSI16_X12_PA8",
+      "UID": 0,
+      "LSI_trim": 511,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_PLL_HSI16_X12_PA8",
+      "UID": 33280,
+      "LSI_trim": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_PLL_HSI16_X12_PA8",
+      "UID": 33280,
+      "LSI_trim": 256,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_PLL_HSI16_X12_PA8",
+      "UID": 33280,
+      "LSI_trim": 511,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_PLL_HSI16_X12_PA8",
+      "UID": 3203339095,
+      "LSI_trim": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_PLL_HSI16_X12_PA8",
+      "UID": 3203339095,
+      "LSI_trim": 256,
+      "result": "PASS"
+    },
+    {
+      "name": "PCD102_PLL_HSI16_X12_PA8",
+      "UID": 3203339095,
+      "LSI_trim": 511,
+      "result": "PASS"
+    }
+  ],
+  "tested": "activation preserved; parity/ACK framing; posted reads; final sticky status; chip fields; no per-word readbacks; CPU dataflow and no stack writes",
+  "ATE_compilation": "NOT RUN",
+  "hardware_test": "NOT RUN"
+}

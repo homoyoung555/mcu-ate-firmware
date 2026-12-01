@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "entries": 7,
+  "frames": "01 0E 01..07",
+  "header": "PD10",
+  "TS1_ns": 200,
+  "entry_duration_ns": 4166000,
+  "word_order": "1010 preamble,8bit MSB,tail low,X release",
+  "native_CRAFT_compiled": false
+}

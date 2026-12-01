@@ -1,0 +1,50 @@
+{
+  "version": "V01_10",
+  "date": "2026-11-27",
+  "stage": "CP1 PVD数据收集",
+  "base": "V01_09",
+  "firmware": "Firmware\\ATE_430_CP1_PVD_V01_10_20261127",
+  "HEX": "CP1_PVD_SWEEP_V01_10.hex",
+  "HEX_sha256": "35a482572847c584ac2fdfc87dbde3c2a0827d6e2dd99a7ab12ccf24bee980fd",
+  "AXF_sha256": "29ad949e2369ab7d9c230a6972d5fcf5f02facebd0e6a6417ca10827c9d459d4",
+  "interface": "PD10 send;01 0E level01..07;PD10/PC1 continuous HH/LL",
+  "not_production_limit_approval": true,
+  "reports": [
+    {
+      "file": "Validation/pvd_cp1_regression.json",
+      "result": "PASS",
+      "AXF_sha256": "29ad949e2369ab7d9c230a6972d5fcf5f02facebd0e6a6417ca10827c9d459d4"
+    },
+    {
+      "file": "Validation/io_wake_time_regression.json",
+      "result": "PASS",
+      "AXF_sha256": "29ad949e2369ab7d9c230a6972d5fcf5f02facebd0e6a6417ca10827c9d459d4"
+    },
+    {
+      "file": "Validation/lptim_wake_regression.json",
+      "result": "PASS",
+      "AXF_sha256": "29ad949e2369ab7d9c230a6972d5fcf5f02facebd0e6a6417ca10827c9d459d4"
+    },
+    {
+      "file": "Validation/iwdg_full_regression.json",
+      "result": "PASS",
+      "AXF_sha256": "29ad949e2369ab7d9c230a6972d5fcf5f02facebd0e6a6417ca10827c9d459d4"
+    },
+    {
+      "file": "Validation/power_run_regression.json",
+      "result": "PASS",
+      "AXF_sha256": "29ad949e2369ab7d9c230a6972d5fcf5f02facebd0e6a6417ca10827c9d459d4"
+    },
+    {
+      "file": "Validation/power_periph_regression.json",
+      "result": "PASS",
+      "AXF_sha256": "29ad949e2369ab7d9c230a6972d5fcf5f02facebd0e6a6417ca10827c9d459d4"
+    },
+    {
+      "file": "Validation/flash_rww_regression.json",
+      "result": "PASS",
+      "AXF_sha256": "29ad949e2369ab7d9c230a6972d5fcf5f02facebd0e6a6417ca10827c9d459d4"
+    }
+  ],
+  "ATE_status": "未测试"
+}
